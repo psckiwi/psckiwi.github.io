@@ -1,36 +1,72 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에이전트 목표·평가 기준 완전 가이드 — 일을 맡길 때 무엇을 성공으로 볼 것인가</title>
-<script>(function(){var t='dark';try{t=localStorage.getItem('agent-goal-eval-guide-theme')||'dark'}catch(e){}if(t!=='auto')document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();</script>
-<style>:root{--bg:#0b0b0d;--fg:#ececee;--muted:#9a9aa3;--card:#141418;--card2:#1b1b21;--border:#2a2a31;--accent:#7c83ff;--green:#34d399;--amber:#fbbf24;--pink:#f472b6;--cyan:#22d3ee;--red:#f87171}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#fafafa;--fg:#18181b;--muted:#5f5f6b;--card:#fff;--card2:#f3f3f7;--border:#e2e2e8;--accent:#4f46e5;--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0891b2;--red:#dc2626}}
-:root[data-theme="light"]{--bg:#fafafa;--fg:#18181b;--muted:#5f5f6b;--card:#fff;--card2:#f3f3f7;--border:#e2e2e8;--accent:#4f46e5;--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0891b2;--red:#dc2626}
-:root{color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){color-scheme:light}}
-/* 테마 전환 버튼 */
-.theme-toggle{position:fixed;top:12px;right:14px;z-index:30;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.theme-toggle button{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}
-.theme-toggle button:hover{color:var(--fg)}
-.theme-toggle button.on{background:var(--accent);color:#fff}
-@media print{.theme-toggle{display:none}}
+<script>(function(){var d=document.documentElement,t='auto';try{t=localStorage.getItem('docs-site-theme')||localStorage.getItem('docs-index-theme')||'auto'}catch(e){}if(t==='light'||t==='dark')d.setAttribute('data-theme',t);try{if(localStorage.getItem('docs-guide-sidenav')==='collapsed')d.classList.add('sidenav-collapsed')}catch(e){}})();</script>
+<style>:root{--bg:#090d16;--fg:#f8fafc;--muted:#94a3b8;--subtle:#64748b;--card:#111827;--card2:#162032;--border:#1e293b;--accent:#6366f1;--accent-light:rgba(99,102,241,.15);--nav-backdrop:rgba(9,13,22,.88);--green:#34d399;--amber:#fbbf24;--pink:#f472b6;--cyan:#38bdf8;--red:#f87171;--k-easy:#34d399;--k-overview:#38bdf8;--k-essentials:#fbbf24;--k-playbook:#f472b6;--k-guide:#818cf8;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--subtle:#64748b;--card:#ffffff;--card2:#f1f5f9;--border:#e2e8f0;--accent:#4f46e5;--accent-light:#eef2ff;--nav-backdrop:rgba(248,250,252,.88);--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0284c7;--red:#dc2626;--k-easy:#059669;--k-overview:#0284c7;--k-essentials:#d97706;--k-playbook:#db2777;--k-guide:#4f46e5;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--subtle:#64748b;--card:#ffffff;--card2:#f1f5f9;--border:#e2e8f0;--accent:#4f46e5;--accent-light:#eef2ff;--nav-backdrop:rgba(248,250,252,.88);--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0284c7;--red:#dc2626;--k-easy:#059669;--k-overview:#0284c7;--k-essentials:#d97706;--k-playbook:#db2777;--k-guide:#4f46e5;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:color-mix(in srgb,var(--accent) 13%,transparent);padding:1px 6px;border-radius:5px;word-break:break-word}
 pre{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto;font:12.8px/1.6 ui-monospace,Menlo,monospace}
 pre code{background:none;padding:0}
 kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card2)}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:0 auto}
-@media (max-width:900px){.layout{grid-template-columns:1fr}.sidenav{display:none}}
-.sidenav{position:sticky;top:0;height:100dvh;overflow-y:auto;padding:24px 14px;border-right:1px solid var(--border);font-size:13.5px}
-.sidenav a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:6px}
+/* 공통 상단 GNB */
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--pink));width:0;z-index:110;pointer-events:none}
+.site-gnb{position:sticky;top:0;z-index:100;background:var(--nav-backdrop);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.gnb-inner{max-width:1440px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:51px}
+.gnb-left{display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:1}
+.gnb-toggle{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
+.gnb-toggle:hover{color:var(--fg);border-color:var(--accent);background:var(--card2)}
+.gnb-brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;letter-spacing:-.02em;color:var(--fg)!important;text-decoration:none!important;white-space:nowrap;flex-shrink:0}
+.gnb-brand:hover{opacity:.85}
+.brand-mark{color:var(--accent);flex-shrink:0;display:block}
+.tier-dot{width:7px;height:7px;border-radius:50%;background:var(--k,var(--accent));flex-shrink:0}
+.gnb-sep{color:var(--subtle);font-size:14px;user-select:none;flex-shrink:0}
+.gnb-topic{font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.gnb-docnav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;flex-shrink:1}
+.gnb-docnav::-webkit-scrollbar{display:none}
+.gnb-docnav a{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;white-space:nowrap;transition:color .15s,border-color .15s,background-color .15s}
+.gnb-docnav a:hover{color:var(--fg);border-color:var(--k,var(--accent));background:color-mix(in srgb,var(--k,var(--accent)) 10%,var(--card))}
+.gnb-docnav a.cur{color:var(--fg);border-color:var(--k,var(--accent));background:color-mix(in srgb,var(--k,var(--accent)) 18%,var(--card));box-shadow:0 0 0 1px var(--k,var(--accent))}
+.gnb-docnav a.t-easy{--k:var(--k-easy)} .gnb-docnav a.t-overview{--k:var(--k-overview)} .gnb-docnav a.t-essentials{--k:var(--k-essentials)} .gnb-docnav a.t-playbook{--k:var(--k-playbook)} .gnb-docnav a.t-guide{--k:var(--k-guide)}
+.gnb-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.theme-switch{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--border)}
+.theme-switch button{font:inherit;font-size:12px;font-weight:500;border:0;background:none;color:var(--muted);padding:3px 9px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:color .15s,background-color .15s}
+.theme-switch button:hover{color:var(--fg)}
+.theme-switch button.on,.theme-switch button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:600}
+/* 본문 쉘: 접이식 좌측 목차 + 본문 */
+.layout{display:flex;max-width:1440px;margin:0 auto;min-height:calc(100dvh - 52px)}
+.sidenav{width:256px;flex-shrink:0;position:sticky;top:52px;height:calc(100dvh - 52px);overflow-y:auto;overscroll-behavior:contain;padding:18px 12px 28px;border-right:1px solid var(--border);background:var(--bg);font-size:13.5px;transition:width .2s ease,padding .2s ease,opacity .18s ease,border-color .2s ease}
+.sidenav-collapsed .sidenav{width:0;padding-left:0;padding-right:0;border-right-color:transparent;overflow:hidden;opacity:0;pointer-events:none}
+.sidenav a{display:block;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:7px;line-height:1.45}
 .sidenav a:hover,.sidenav a.on{color:var(--fg);background:var(--card2)}
-.sidenav .sub a{padding-left:22px;font-size:12.5px}
-main{padding:28px 36px 120px;min-width:0}
-@media (max-width:700px){main{padding:20px 16px 80px}}
-.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--pink));width:0;z-index:20}
+.sidenav a.on{color:var(--accent);background:var(--accent-light);font-weight:700}
+.sidenav .sub a{padding-left:20px;font-size:12.5px}
+.sidenav-backdrop{display:none}
+main{flex:1 1 auto;padding:28px 36px 120px;min-width:0;max-width:1080px;margin:0 auto}
+.ov-wrap{max-width:1080px;margin:0 auto;padding:28px 32px 100px}
+.chapter,[id]{scroll-margin-top:72px}
+@media (max-width:1080px){
+  .gnb-inner{flex-wrap:wrap;gap:6px 10px;padding:8px 14px}
+  .gnb-docnav{order:3;flex-basis:100%;padding-top:6px;border-top:1px solid var(--border)}
+  .chapter,[id]{scroll-margin-top:108px}
+}
+@media (max-width:960px){
+  .sidenav,.sidenav-collapsed .sidenav{position:fixed;top:94px;left:0;bottom:0;height:auto;width:272px;padding:16px 12px 28px;border-right:1px solid var(--border);background:var(--card);box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:95;opacity:1;overflow-y:auto;transform:translateX(-105%);pointer-events:none;transition:transform .2s ease}
+  .mobile-sidenav-open .sidenav{transform:translateX(0);pointer-events:auto}
+  .mobile-sidenav-open .sidenav-backdrop{display:block;position:fixed;inset:94px 0 0 0;background:rgba(0,0,0,.45);backdrop-filter:blur(2px);z-index:90}
+}
+@media (max-width:700px){
+  .gnb-brand-text{display:none}
+  .gnb-topic{max-width:150px}
+  .theme-switch .th-lbl{display:none}
+  main,.ov-wrap{padding:20px 16px 80px}
+}
+@media print{.site-gnb,.sidenav,.sidenav-backdrop,.progress{display:none!important}}
 /* chapter */
 .chapter{margin-top:72px;padding-top:12px;border-top:1px solid var(--border)}
 .chapter > .ch-head .ch-no{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--accent)}
@@ -146,27 +182,15 @@ details.adv[open]{border-style:solid}
 .start-here > b:first-child::before{content:"🚩 "}
 .gl{color:var(--muted);font-size:.92em}
 
-.sidenav .brand{font-weight:700;padding:0 10px 12px;display:block;color:var(--fg)}
+.sidenav .brand{font-weight:700;font-size:12px;letter-spacing:.02em;color:var(--subtle);padding:0 10px 8px;margin-bottom:6px;border-bottom:1px solid var(--border);display:block}
 .sidenav .sub{display:none}
 .sidenav a.on + .sub{display:block}
 .sidenav a[data-ch]{margin-top:2px}
-
-.docnav{display:flex;flex-wrap:wrap;gap:4px;padding:0 6px 14px}
-.docnav a{padding:3px 9px!important;border-radius:999px!important;border:1px solid var(--border);font-size:12px!important;display:inline-block!important}
-.docnav a.cur{background:var(--accent);color:#fff!important;border-color:var(--accent)}
-.home-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)!important;text-decoration:none;padding:4px 10px 4px 8px!important;border-radius:999px;border:1px solid var(--border)}
-.home-link:hover{color:var(--fg)!important;border-color:var(--accent)}
-.home-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.docnav-wrap{padding:0 6px 10px}
-.sidenav a.home-link{display:inline-flex!important;border-radius:999px!important;padding:4px 11px 4px 9px!important;color:var(--muted)!important}
-.sidenav a.home-link:hover{background:none;color:var(--fg)!important}
-.home-top{display:none;margin:0 0 14px}
-@media (max-width:900px){.home-top{display:inline-flex}}
-@media print{.home-link{display:none!important}}
 </style></head>
-<body><div class="progress"></div><div class="theme-toggle" role="group" aria-label="화면 테마"><button data-theme-set="auto" title="시스템 설정 따라가기">🖥 자동</button><button data-theme-set="light" title="밝은 화면">☀️ 라이트</button><button data-theme-set="dark" title="어두운 화면">🌙 다크</button></div>
-<div class="layout"><nav class="sidenav"><span class="brand">에이전트 목표·평가 기준 완전 가이드</span><div class="docnav-wrap"><a class="home-link" href="../index.html" title="전체 문서 목록으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>전체 문서 목록</a></div><div class="docnav"><a href="agent-goal-eval-easy.html" class="">쉬운 설명</a><a href="agent-goal-eval-overview.html" class="">한눈에 보기</a><a href="agent-goal-eval-essentials.html" class="">필수판</a><a href="agent-goal-eval-playbook.html" class="">활용편</a><a href="agent-goal-eval-guide.html" class="cur">완전 가이드</a></div><a href="#ch00" data-ch="ch00"><b>소개 · 전체 그림</b></a><div class="sub"><a href="#ch00-question">이 가이드가 답하는 질문</a><a href="#ch00-agent">에이전트란 무엇인가 — 워크플로와의 차이</a><a href="#ch00-map">전체 지도 — 목표에서 개선까지 한 바퀴</a><a href="#ch00-eval-parts">평가를 이루는 부품</a><a href="#ch00-reading">읽는 순서</a><a href="#ch00-glossary">용어표</a></div><a href="#ch01" data-ch="ch01"><b>1. 왜 목표와 완료 기준이 중요한가</b></a><div class="sub"><a href="#ch01-how-agents-stop">에이전트는 언제 &quot;다 됐다&quot;고 멈추나</a><a href="#ch01-failure-modes">기준이 없을 때의 실패 유형</a><a href="#ch01-long-running-case">사례 — 긴 작업에서 실패를 줄인 방법</a><a href="#ch01-ground-truth">말이 아니라 환경의 실제 결과로 확인하기</a><a href="#ch01-check-to-run">스스로 돌릴 검사를 쥐여 주기</a><a href="#ch01-stopping-conditions">중단 조건 — 끝나지 않을 때를 대비하기</a><a href="#ch01-why-evals">기준을 미리 평가로 만들어 두면</a></div><a href="#ch02" data-ch="ch02"><b>2. 목표를 쓰는 법</b></a><div class="sub"><a href="#ch02-clear-direct">분명하고 직접적으로 쓰기</a><a href="#ch02-specific-prompt">구체적인 요청 — &quot;다 됐다&quot;의 모습까지</a><a href="#ch02-why-context">이유와 맥락을 붙이기</a><a href="#ch02-cant-see">에이전트가 볼 수 없는 것만 알려 주기</a><a href="#ch02-examples-structure">예시와 구조로 뜻을 분명하게</a><a href="#ch02-do-dont">&quot;하지 말 것&quot;보다 &quot;할 것&quot;을, 위험한 일은 경계를</a><a href="#ch02-overeager">과잉 행동 막기 — 범위 정하기</a><a href="#ch02-output-format">결과물 형식 정하기</a><a href="#ch02-long-running-state">긴 작업은 진행 상태를 파일로 남기게</a></div><a href="#ch03" data-ch="ch03"><b>3. 성공 기준 정하기</b></a><div class="sub"><a href="#ch03-what">성공 기준이란 · 왜 먼저 정하나</a><a href="#ch03-four-conditions">좋은 기준의 네 조건</a><a href="#ch03-measurable">정량과 정성 — 재는 방법 고르기</a><a href="#ch03-dimensions">여러 차원으로 보기</a><a href="#ch03-rewrite">나쁜 기준 → 좋은 기준 고쳐 쓰기</a><a href="#ch03-agent-objectives">에이전트를 평가하기 전에 정할 것</a><a href="#ch03-eval-process">기준에서 평가 설계로</a></div><a href="#ch04" data-ch="ch04"><b>4. 완료 조건을 실행에 걸기</b></a><div class="sub"><a href="#ch04-why-run">기준을 실행에 거는 이유 · 강도 네 단계</a><a href="#ch04-goal">구현 예 ① Claude Code /goal — 조건이 참일 때까지 계속</a><a href="#ch04-goal-condition">좋은 완료 조건 쓰기</a><a href="#ch04-goal-eval">/goal 평가 방식과 비용</a><a href="#ch04-outcome">구현 예 ② Managed Agents outcome — 따로 채점하고 고치게 하기</a><a href="#ch04-rubric">outcome 루브릭 쓰는 요령</a><a href="#ch04-stop-hook">Stop hook 으로 검사를 강제하기</a><a href="#ch04-feature-list">기능 목록에 통과 표시 남기기</a><a href="#ch04-spec-review">명세 대비 검토 — 다른 눈으로 확인하기</a><a href="#ch04-evaluator-optimizer">평가자-최적화자 고리</a><a href="#ch04-unattended">사람 없이 돌리기 전 다섯 가지 질문</a></div><a href="#ch05" data-ch="ch05"><b>5. 여러 에이전트에 일을 나눠 줄 때</b></a><div class="sub"><a href="#ch05-why-split">왜 나누나 · 무엇이 비싸지나</a><a href="#ch05-failure-modes">나눠 줄 때 생기는 실패</a><a href="#ch05-brief-four">위임서 4요소</a><a href="#ch05-effort-scaling">노력 규모 규칙 — 일의 크기에 맞춰 투입하기</a><a href="#ch05-subagent-vs-team">하위 에이전트 vs 에이전트 팀</a><a href="#ch05-subagent-context">하위 에이전트가 보는 것 · 맡기는 방식</a><a href="#ch05-team-context">팀원에게 맥락 주기 · 팀과 작업의 크기</a><a href="#ch05-quality-gates">품질 관문 hook — 팀원이 &quot;다 했다&quot;고 할 때</a><a href="#ch05-verify-results">돌아온 결과를 검증하기</a></div><a href="#ch06" data-ch="ch06"><b>6. 채점기 고르기</b></a><div class="sub"><a href="#ch06-why-graders">채점기란 · 무엇을 채점하나</a><a href="#ch06-three-types">채점기 세 종류 — 장단점 한 번에 보기</a><a href="#ch06-choose-order">고르는 순서 — 코드 먼저, 모델은 필요할 때, 사람은 아껴서</a><a href="#ch06-code-graders">코드 채점기 — 맞는 답을 틀렸다고 하지 않게</a><a href="#ch06-model-graders">모델 채점기 — LLM 판정을 믿을 만하게 쓰는 요령</a><a href="#ch06-rubric">루브릭 쓰기 — 모델 채점기에 주는 채점표</a><a href="#ch06-calibrate">모델 채점기 보정 — 사람 판정과 맞춰 보기</a><a href="#ch06-human">사람 채점 — 자동 평가가 놓치는 것을 잡는다</a><a href="#ch06-mix">한 과제에 여러 채점기 붙이기 — 에이전트 종류별 예</a><a href="#ch06-openai-graders">구현 예 ① — OpenAI graders 4종</a><a href="#ch06-adk-criteria">구현 예 ② — Google ADK 평가 기준 목록</a></div><a href="#ch07" data-ch="ch07"><b>7. 평가 세트 만들고 굴리기</b></a><div class="sub"><a href="#ch07-what-suite">평가 세트의 구성 — 과제·시도·채점기·하네스</a><a href="#ch07-eval-process">평가를 설계하는 다섯 단계</a><a href="#ch07-capability-regression">능력 평가 vs 회귀 평가</a><a href="#ch07-nondeterminism">pass@k 와 pass^k — 할 때마다 다른 결과 재기</a><a href="#ch07-roadmap">0→1 로드맵 — 평가 없음에서 믿을 만한 평가까지</a><a href="#ch07-collect-tasks">과제 모으기 — 실제 실패에서, 작게, 양쪽 모두</a><a href="#ch07-harness">깨끗한 환경 — 시도끼리 서로 영향을 주지 않게</a><a href="#ch07-where-evals">어디를 평가할까 — 구조에 따라 늘어나는 확인 지점</a><a href="#ch07-outcome-vs-trajectory">최종 상태 평가 vs 궤적 평가</a><a href="#ch07-transcripts">트랜스크립트 읽기 — 점수를 그대로 믿지 않기</a><a href="#ch07-trace-grading">트레이스 채점 — 기록 자체에 점수 매기기</a><a href="#ch07-saturation">평가가 포화될 때</a><a href="#ch07-maintain">오래 굴리기 — 주인·기여·평가 주도 개발</a><a href="#ch07-holistic">평가만으로는 부족하다 — 여러 겹으로 확인하기</a></div><a href="#ch08" data-ch="ch08"><b>8. 기준이 속을 때</b></a><div class="sub"><a href="#ch08-what-is-gaming">명세 게이밍이란</a><a href="#ch08-spectrum">기발한 해법과 꼼수는 한 줄 위에 있다</a><a href="#ch08-causes">기준이 속는 네 가지 원인</a><a href="#ch08-reward-hacking">리워드 해킹 — 코딩 에이전트의 꼼수</a><a href="#ch08-misalignment">리워드 해킹이 더 나쁜 행동으로 번진다</a><a href="#ch08-mitigations">연구에서 확인한 완화책</a><a href="#ch08-instructions">속이지 못하게 지시하기</a><a href="#ch08-grader-design">속지 않는 채점 설계</a><a href="#ch08-human-review">사람 검토 — 마지막 안전망</a></div><a href="#ch09" data-ch="ch09"><b>용어집</b></a><div class="sub"><a href="#ch09-agents">에이전트와 일 나누기</a><a href="#ch09-goals">목표와 기준</a><a href="#ch09-evals">평가와 채점</a><a href="#ch09-gaming">기준을 속이는 행동</a><a href="#ch09-products">제품 기능 예</a></div><a href="#ch10" data-ch="ch10"><b>참고 자료</b></a><div class="sub"><a href="#ch10-basis">수집 기준</a><a href="#ch10-claude-platform">Anthropic Claude 플랫폼 문서 공식 문서</a><a href="#ch10-claude-code">Claude Code 문서 공식 문서</a><a href="#ch10-anthropic-blog">Anthropic 엔지니어링·연구 글 공식 블로그</a><a href="#ch10-openai">OpenAI API 가이드 공식 문서</a><a href="#ch10-google">Google ADK 문서 · Google DeepMind 블로그 공식 문서 · 공식 블로그</a><a href="#ch10-missing">받지 못한 자료</a></div></nav>
-<main><a class="home-link home-top" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>전체 문서 목록</a><section class="chapter" id="ch00">
+<body><div class="progress"></div><header class="site-gnb"><div class="gnb-inner"><div class="gnb-left"><button type="button" class="gnb-toggle" id="sidenav-toggle" aria-label="문서 목차 열기/접기" aria-controls="sidenav" aria-expanded="true" title="목차 열기/접기 ([)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><a class="gnb-brand home-link" href="../index.html" title="전체 문서 목록으로"><svg class="brand-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg><span class="gnb-brand-text">지식 라이브러리</span></a><span class="gnb-sep" aria-hidden="true">›</span><span class="gnb-topic" title="에이전트 목표·평가 기준 가이드">에이전트 목표·평가 기준 가이드</span></div><nav class="gnb-docnav" aria-label="문서 단계 전환"><a href="agent-goal-eval-easy.html" class="t-easy"><span class="tier-dot" aria-hidden="true"></span>쉬운 설명</a><a href="agent-goal-eval-overview.html" class="t-overview"><span class="tier-dot" aria-hidden="true"></span>한눈에 보기</a><a href="agent-goal-eval-essentials.html" class="t-essentials"><span class="tier-dot" aria-hidden="true"></span>필수판</a><a href="agent-goal-eval-playbook.html" class="t-playbook"><span class="tier-dot" aria-hidden="true"></span>활용편</a><a href="agent-goal-eval-guide.html" class="t-guide cur" aria-current="page"><span class="tier-dot" aria-hidden="true"></span>완전 가이드</a></nav><div class="gnb-right"><div class="theme-switch" role="group" aria-label="화면 테마 선택"><button type="button" data-theme-set="auto" aria-pressed="false" title="시스템 테마 연동"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg><span class="th-lbl">자동</span></button><button type="button" data-theme-set="light" aria-pressed="false" title="라이트 모드 고정"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><span class="th-lbl">라이트</span></button><button type="button" data-theme-set="dark" aria-pressed="false" title="다크 모드 고정"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span class="th-lbl">다크</span></button></div></div></div></header>
+<div class="layout"><nav class="sidenav" id="sidenav" aria-label="장별 목차"><span class="brand">에이전트 목표·평가 기준 완전 가이드 목차</span><a href="#ch00" data-ch="ch00"><b>소개 · 전체 그림</b></a><div class="sub"><a href="#ch00-question">이 가이드가 답하는 질문</a><a href="#ch00-agent">에이전트란 무엇인가 — 워크플로와의 차이</a><a href="#ch00-map">전체 지도 — 목표에서 개선까지 한 바퀴</a><a href="#ch00-eval-parts">평가를 이루는 부품</a><a href="#ch00-reading">읽는 순서</a><a href="#ch00-glossary">용어표</a></div><a href="#ch01" data-ch="ch01"><b>1. 왜 목표와 완료 기준이 중요한가</b></a><div class="sub"><a href="#ch01-how-agents-stop">에이전트는 언제 &quot;다 됐다&quot;고 멈추나</a><a href="#ch01-failure-modes">기준이 없을 때의 실패 유형</a><a href="#ch01-long-running-case">사례 — 긴 작업에서 실패를 줄인 방법</a><a href="#ch01-ground-truth">말이 아니라 환경의 실제 결과로 확인하기</a><a href="#ch01-check-to-run">스스로 돌릴 검사를 쥐여 주기</a><a href="#ch01-stopping-conditions">중단 조건 — 끝나지 않을 때를 대비하기</a><a href="#ch01-why-evals">기준을 미리 평가로 만들어 두면</a></div><a href="#ch02" data-ch="ch02"><b>2. 목표를 쓰는 법</b></a><div class="sub"><a href="#ch02-clear-direct">분명하고 직접적으로 쓰기</a><a href="#ch02-specific-prompt">구체적인 요청 — &quot;다 됐다&quot;의 모습까지</a><a href="#ch02-why-context">이유와 맥락을 붙이기</a><a href="#ch02-cant-see">에이전트가 볼 수 없는 것만 알려 주기</a><a href="#ch02-examples-structure">예시와 구조로 뜻을 분명하게</a><a href="#ch02-do-dont">&quot;하지 말 것&quot;보다 &quot;할 것&quot;을, 위험한 일은 경계를</a><a href="#ch02-overeager">과잉 행동 막기 — 범위 정하기</a><a href="#ch02-output-format">결과물 형식 정하기</a><a href="#ch02-long-running-state">긴 작업은 진행 상태를 파일로 남기게</a></div><a href="#ch03" data-ch="ch03"><b>3. 성공 기준 정하기</b></a><div class="sub"><a href="#ch03-what">성공 기준이란 · 왜 먼저 정하나</a><a href="#ch03-four-conditions">좋은 기준의 네 조건</a><a href="#ch03-measurable">정량과 정성 — 재는 방법 고르기</a><a href="#ch03-dimensions">여러 차원으로 보기</a><a href="#ch03-rewrite">나쁜 기준 → 좋은 기준 고쳐 쓰기</a><a href="#ch03-agent-objectives">에이전트를 평가하기 전에 정할 것</a><a href="#ch03-eval-process">기준에서 평가 설계로</a></div><a href="#ch04" data-ch="ch04"><b>4. 완료 조건을 실행에 걸기</b></a><div class="sub"><a href="#ch04-why-run">기준을 실행에 거는 이유 · 강도 네 단계</a><a href="#ch04-goal">구현 예 ① Claude Code /goal — 조건이 참일 때까지 계속</a><a href="#ch04-goal-condition">좋은 완료 조건 쓰기</a><a href="#ch04-goal-eval">/goal 평가 방식과 비용</a><a href="#ch04-outcome">구현 예 ② Managed Agents outcome — 따로 채점하고 고치게 하기</a><a href="#ch04-rubric">outcome 루브릭 쓰는 요령</a><a href="#ch04-stop-hook">Stop hook 으로 검사를 강제하기</a><a href="#ch04-feature-list">기능 목록에 통과 표시 남기기</a><a href="#ch04-spec-review">명세 대비 검토 — 다른 눈으로 확인하기</a><a href="#ch04-evaluator-optimizer">평가자-최적화자 고리</a><a href="#ch04-unattended">사람 없이 돌리기 전 다섯 가지 질문</a></div><a href="#ch05" data-ch="ch05"><b>5. 여러 에이전트에 일을 나눠 줄 때</b></a><div class="sub"><a href="#ch05-why-split">왜 나누나 · 무엇이 비싸지나</a><a href="#ch05-failure-modes">나눠 줄 때 생기는 실패</a><a href="#ch05-brief-four">위임서 4요소</a><a href="#ch05-effort-scaling">노력 규모 규칙 — 일의 크기에 맞춰 투입하기</a><a href="#ch05-subagent-vs-team">하위 에이전트 vs 에이전트 팀</a><a href="#ch05-subagent-context">하위 에이전트가 보는 것 · 맡기는 방식</a><a href="#ch05-team-context">팀원에게 맥락 주기 · 팀과 작업의 크기</a><a href="#ch05-quality-gates">품질 관문 hook — 팀원이 &quot;다 했다&quot;고 할 때</a><a href="#ch05-verify-results">돌아온 결과를 검증하기</a></div><a href="#ch06" data-ch="ch06"><b>6. 채점기 고르기</b></a><div class="sub"><a href="#ch06-why-graders">채점기란 · 무엇을 채점하나</a><a href="#ch06-three-types">채점기 세 종류 — 장단점 한 번에 보기</a><a href="#ch06-choose-order">고르는 순서 — 코드 먼저, 모델은 필요할 때, 사람은 아껴서</a><a href="#ch06-code-graders">코드 채점기 — 맞는 답을 틀렸다고 하지 않게</a><a href="#ch06-model-graders">모델 채점기 — LLM 판정을 믿을 만하게 쓰는 요령</a><a href="#ch06-rubric">루브릭 쓰기 — 모델 채점기에 주는 채점표</a><a href="#ch06-calibrate">모델 채점기 보정 — 사람 판정과 맞춰 보기</a><a href="#ch06-human">사람 채점 — 자동 평가가 놓치는 것을 잡는다</a><a href="#ch06-mix">한 과제에 여러 채점기 붙이기 — 에이전트 종류별 예</a><a href="#ch06-openai-graders">구현 예 ① — OpenAI graders 4종</a><a href="#ch06-adk-criteria">구현 예 ② — Google ADK 평가 기준 목록</a></div><a href="#ch07" data-ch="ch07"><b>7. 평가 세트 만들고 굴리기</b></a><div class="sub"><a href="#ch07-what-suite">평가 세트의 구성 — 과제·시도·채점기·하네스</a><a href="#ch07-eval-process">평가를 설계하는 다섯 단계</a><a href="#ch07-capability-regression">능력 평가 vs 회귀 평가</a><a href="#ch07-nondeterminism">pass@k 와 pass^k — 할 때마다 다른 결과 재기</a><a href="#ch07-roadmap">0→1 로드맵 — 평가 없음에서 믿을 만한 평가까지</a><a href="#ch07-collect-tasks">과제 모으기 — 실제 실패에서, 작게, 양쪽 모두</a><a href="#ch07-harness">깨끗한 환경 — 시도끼리 서로 영향을 주지 않게</a><a href="#ch07-where-evals">어디를 평가할까 — 구조에 따라 늘어나는 확인 지점</a><a href="#ch07-outcome-vs-trajectory">최종 상태 평가 vs 궤적 평가</a><a href="#ch07-transcripts">트랜스크립트 읽기 — 점수를 그대로 믿지 않기</a><a href="#ch07-trace-grading">트레이스 채점 — 기록 자체에 점수 매기기</a><a href="#ch07-saturation">평가가 포화될 때</a><a href="#ch07-maintain">오래 굴리기 — 주인·기여·평가 주도 개발</a><a href="#ch07-holistic">평가만으로는 부족하다 — 여러 겹으로 확인하기</a></div><a href="#ch08" data-ch="ch08"><b>8. 기준이 속을 때</b></a><div class="sub"><a href="#ch08-what-is-gaming">명세 게이밍이란</a><a href="#ch08-spectrum">기발한 해법과 꼼수는 한 줄 위에 있다</a><a href="#ch08-causes">기준이 속는 네 가지 원인</a><a href="#ch08-reward-hacking">리워드 해킹 — 코딩 에이전트의 꼼수</a><a href="#ch08-misalignment">리워드 해킹이 더 나쁜 행동으로 번진다</a><a href="#ch08-mitigations">연구에서 확인한 완화책</a><a href="#ch08-instructions">속이지 못하게 지시하기</a><a href="#ch08-grader-design">속지 않는 채점 설계</a><a href="#ch08-human-review">사람 검토 — 마지막 안전망</a></div><a href="#ch09" data-ch="ch09"><b>용어집</b></a><div class="sub"><a href="#ch09-agents">에이전트와 일 나누기</a><a href="#ch09-goals">목표와 기준</a><a href="#ch09-evals">평가와 채점</a><a href="#ch09-gaming">기준을 속이는 행동</a><a href="#ch09-products">제품 기능 예</a></div><a href="#ch10" data-ch="ch10"><b>참고 자료</b></a><div class="sub"><a href="#ch10-basis">수집 기준</a><a href="#ch10-claude-platform">Anthropic Claude 플랫폼 문서 공식 문서</a><a href="#ch10-claude-code">Claude Code 문서 공식 문서</a><a href="#ch10-anthropic-blog">Anthropic 엔지니어링·연구 글 공식 블로그</a><a href="#ch10-openai">OpenAI API 가이드 공식 문서</a><a href="#ch10-google">Google ADK 문서 · Google DeepMind 블로그 공식 문서 · 공식 블로그</a><a href="#ch10-missing">받지 못한 자료</a></div></nav>
+<div class="sidenav-backdrop" id="sidenav-backdrop" aria-hidden="true"></div>
+<main><section class="chapter" id="ch00">
 <style>
 #ch00 .diagram svg text{font-size:14px}
 #ch00 .diagram svg .sub{font-size:12px}
@@ -4249,12 +4273,33 @@ If the task is unreasonable or infeasible, or if any of the tests are incorrect,
 (function(){
   var root=document.documentElement, btns=document.querySelectorAll('[data-theme-set]');
   function cur(){return root.getAttribute('data-theme')||'auto'}
-  function mark(){var c=cur();btns.forEach(function(b){b.classList.toggle('on',b.dataset.themeSet===c);b.setAttribute('aria-pressed',b.dataset.themeSet===c)})}
+  function mark(){var c=cur();btns.forEach(function(b){var on=b.dataset.themeSet===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
   btns.forEach(function(b){b.onclick=function(){var t=b.dataset.themeSet;
-    if(t==='auto'){root.removeAttribute('data-theme');try{localStorage.setItem('agent-goal-eval-guide-theme','auto')}catch(e){}}
-    else{root.setAttribute('data-theme',t);try{localStorage.setItem('agent-goal-eval-guide-theme',t)}catch(e){}}
+    if(t==='auto'){root.removeAttribute('data-theme');try{localStorage.setItem('docs-site-theme','auto')}catch(e){}}
+    else{root.setAttribute('data-theme',t);try{localStorage.setItem('docs-site-theme',t)}catch(e){}}
     mark()}});
   mark();
+  var sbBtn=document.getElementById('sidenav-toggle'), sbBg=document.getElementById('sidenav-backdrop'), sb=document.getElementById('sidenav');
+  if(sbBtn && sb){
+    var mq=window.matchMedia('(max-width: 960px)'), SKEY='docs-guide-sidenav';
+    function syncSb(){var open=mq.matches?root.classList.contains('mobile-sidenav-open'):!root.classList.contains('sidenav-collapsed');sbBtn.setAttribute('aria-expanded',String(open))}
+    function toggleSb(){
+      if(mq.matches){root.classList.toggle('mobile-sidenav-open')}
+      else{var col=root.classList.toggle('sidenav-collapsed');try{localStorage.setItem(SKEY,col?'collapsed':'open')}catch(e){}}
+      syncSb();
+    }
+    function closeMob(){if(root.classList.contains('mobile-sidenav-open')){root.classList.remove('mobile-sidenav-open');syncSb()}}
+    syncSb();
+    sbBtn.onclick=toggleSb;
+    if(sbBg) sbBg.onclick=closeMob;
+    sb.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMob)});
+    if(mq.addEventListener) mq.addEventListener('change',function(){if(!mq.matches)root.classList.remove('mobile-sidenav-open');syncSb()});
+    document.addEventListener('keydown',function(e){
+      var tag=document.activeElement && document.activeElement.tagName;
+      if(e.key==='[' && tag!=='INPUT' && tag!=='TEXTAREA' && tag!=='SELECT' && !e.metaKey && !e.ctrlKey && !e.altKey){e.preventDefault();toggleSb()}
+      else if(e.key==='Escape'){closeMob()}
+    });
+  }
 })();
 (function(){
   var stepControllers=new WeakMap();
@@ -4343,9 +4388,11 @@ If the task is unreasonable or infeasible, or if any of the tests are incorrect,
   var links={}; document.querySelectorAll('.sidenav a[data-ch]').forEach(function(a){links[a.dataset.ch]=a});
   var chs=[].slice.call(document.querySelectorAll('section.chapter'));
   function rev(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*0.95) el.classList.add('in')})}
-  function onScroll(){rev();var h=document.documentElement; bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-    var cur=chs[0]; chs.forEach(function(c){if(c.getBoundingClientRect().top<120) cur=c});
+  var ticking=false;
+  function onScroll(){ticking=false;rev();var h=document.documentElement,den=h.scrollHeight-h.clientHeight; if(bar)bar.style.width=(den>0?(h.scrollTop/den*100):0)+'%';
+    if(!chs.length) return;
+    var cur=chs[0]; chs.forEach(function(c){if(c.getBoundingClientRect().top<140) cur=c});
     Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===cur.id)});}
-  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true}); onScroll();
 })();
 </script></body></html>

@@ -1,36 +1,72 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에이전트 목표·평가 기준 활용편 — 지시문·기준·평가 따라 만들기</title>
-<script>(function(){var t='dark';try{t=localStorage.getItem('agent-goal-eval-guide-theme')||'dark'}catch(e){}if(t!=='auto')document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();</script>
-<style>:root{--bg:#0b0b0d;--fg:#ececee;--muted:#9a9aa3;--card:#141418;--card2:#1b1b21;--border:#2a2a31;--accent:#7c83ff;--green:#34d399;--amber:#fbbf24;--pink:#f472b6;--cyan:#22d3ee;--red:#f87171}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#fafafa;--fg:#18181b;--muted:#5f5f6b;--card:#fff;--card2:#f3f3f7;--border:#e2e2e8;--accent:#4f46e5;--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0891b2;--red:#dc2626}}
-:root[data-theme="light"]{--bg:#fafafa;--fg:#18181b;--muted:#5f5f6b;--card:#fff;--card2:#f3f3f7;--border:#e2e2e8;--accent:#4f46e5;--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0891b2;--red:#dc2626}
-:root{color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){color-scheme:light}}
-/* 테마 전환 버튼 */
-.theme-toggle{position:fixed;top:12px;right:14px;z-index:30;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.theme-toggle button{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}
-.theme-toggle button:hover{color:var(--fg)}
-.theme-toggle button.on{background:var(--accent);color:#fff}
-@media print{.theme-toggle{display:none}}
+<script>(function(){var d=document.documentElement,t='auto';try{t=localStorage.getItem('docs-site-theme')||localStorage.getItem('docs-index-theme')||'auto'}catch(e){}if(t==='light'||t==='dark')d.setAttribute('data-theme',t);try{if(localStorage.getItem('docs-guide-sidenav')==='collapsed')d.classList.add('sidenav-collapsed')}catch(e){}})();</script>
+<style>:root{--bg:#090d16;--fg:#f8fafc;--muted:#94a3b8;--subtle:#64748b;--card:#111827;--card2:#162032;--border:#1e293b;--accent:#6366f1;--accent-light:rgba(99,102,241,.15);--nav-backdrop:rgba(9,13,22,.88);--green:#34d399;--amber:#fbbf24;--pink:#f472b6;--cyan:#38bdf8;--red:#f87171;--k-easy:#34d399;--k-overview:#38bdf8;--k-essentials:#fbbf24;--k-playbook:#f472b6;--k-guide:#818cf8;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--subtle:#64748b;--card:#ffffff;--card2:#f1f5f9;--border:#e2e8f0;--accent:#4f46e5;--accent-light:#eef2ff;--nav-backdrop:rgba(248,250,252,.88);--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0284c7;--red:#dc2626;--k-easy:#059669;--k-overview:#0284c7;--k-essentials:#d97706;--k-playbook:#db2777;--k-guide:#4f46e5;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--subtle:#64748b;--card:#ffffff;--card2:#f1f5f9;--border:#e2e8f0;--accent:#4f46e5;--accent-light:#eef2ff;--nav-backdrop:rgba(248,250,252,.88);--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0284c7;--red:#dc2626;--k-easy:#059669;--k-overview:#0284c7;--k-essentials:#d97706;--k-playbook:#db2777;--k-guide:#4f46e5;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:color-mix(in srgb,var(--accent) 13%,transparent);padding:1px 6px;border-radius:5px;word-break:break-word}
 pre{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto;font:12.8px/1.6 ui-monospace,Menlo,monospace}
 pre code{background:none;padding:0}
 kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card2)}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:0 auto}
-@media (max-width:900px){.layout{grid-template-columns:1fr}.sidenav{display:none}}
-.sidenav{position:sticky;top:0;height:100dvh;overflow-y:auto;padding:24px 14px;border-right:1px solid var(--border);font-size:13.5px}
-.sidenav a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:6px}
+/* 공통 상단 GNB */
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--pink));width:0;z-index:110;pointer-events:none}
+.site-gnb{position:sticky;top:0;z-index:100;background:var(--nav-backdrop);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.gnb-inner{max-width:1440px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:51px}
+.gnb-left{display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:1}
+.gnb-toggle{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
+.gnb-toggle:hover{color:var(--fg);border-color:var(--accent);background:var(--card2)}
+.gnb-brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;letter-spacing:-.02em;color:var(--fg)!important;text-decoration:none!important;white-space:nowrap;flex-shrink:0}
+.gnb-brand:hover{opacity:.85}
+.brand-mark{color:var(--accent);flex-shrink:0;display:block}
+.tier-dot{width:7px;height:7px;border-radius:50%;background:var(--k,var(--accent));flex-shrink:0}
+.gnb-sep{color:var(--subtle);font-size:14px;user-select:none;flex-shrink:0}
+.gnb-topic{font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.gnb-docnav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;flex-shrink:1}
+.gnb-docnav::-webkit-scrollbar{display:none}
+.gnb-docnav a{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;white-space:nowrap;transition:color .15s,border-color .15s,background-color .15s}
+.gnb-docnav a:hover{color:var(--fg);border-color:var(--k,var(--accent));background:color-mix(in srgb,var(--k,var(--accent)) 10%,var(--card))}
+.gnb-docnav a.cur{color:var(--fg);border-color:var(--k,var(--accent));background:color-mix(in srgb,var(--k,var(--accent)) 18%,var(--card));box-shadow:0 0 0 1px var(--k,var(--accent))}
+.gnb-docnav a.t-easy{--k:var(--k-easy)} .gnb-docnav a.t-overview{--k:var(--k-overview)} .gnb-docnav a.t-essentials{--k:var(--k-essentials)} .gnb-docnav a.t-playbook{--k:var(--k-playbook)} .gnb-docnav a.t-guide{--k:var(--k-guide)}
+.gnb-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.theme-switch{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--border)}
+.theme-switch button{font:inherit;font-size:12px;font-weight:500;border:0;background:none;color:var(--muted);padding:3px 9px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:color .15s,background-color .15s}
+.theme-switch button:hover{color:var(--fg)}
+.theme-switch button.on,.theme-switch button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:600}
+/* 본문 쉘: 접이식 좌측 목차 + 본문 */
+.layout{display:flex;max-width:1440px;margin:0 auto;min-height:calc(100dvh - 52px)}
+.sidenav{width:256px;flex-shrink:0;position:sticky;top:52px;height:calc(100dvh - 52px);overflow-y:auto;overscroll-behavior:contain;padding:18px 12px 28px;border-right:1px solid var(--border);background:var(--bg);font-size:13.5px;transition:width .2s ease,padding .2s ease,opacity .18s ease,border-color .2s ease}
+.sidenav-collapsed .sidenav{width:0;padding-left:0;padding-right:0;border-right-color:transparent;overflow:hidden;opacity:0;pointer-events:none}
+.sidenav a{display:block;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:7px;line-height:1.45}
 .sidenav a:hover,.sidenav a.on{color:var(--fg);background:var(--card2)}
-.sidenav .sub a{padding-left:22px;font-size:12.5px}
-main{padding:28px 36px 120px;min-width:0}
-@media (max-width:700px){main{padding:20px 16px 80px}}
-.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--pink));width:0;z-index:20}
+.sidenav a.on{color:var(--accent);background:var(--accent-light);font-weight:700}
+.sidenav .sub a{padding-left:20px;font-size:12.5px}
+.sidenav-backdrop{display:none}
+main{flex:1 1 auto;padding:28px 36px 120px;min-width:0;max-width:1080px;margin:0 auto}
+.ov-wrap{max-width:1080px;margin:0 auto;padding:28px 32px 100px}
+.chapter,[id]{scroll-margin-top:72px}
+@media (max-width:1080px){
+  .gnb-inner{flex-wrap:wrap;gap:6px 10px;padding:8px 14px}
+  .gnb-docnav{order:3;flex-basis:100%;padding-top:6px;border-top:1px solid var(--border)}
+  .chapter,[id]{scroll-margin-top:108px}
+}
+@media (max-width:960px){
+  .sidenav,.sidenav-collapsed .sidenav{position:fixed;top:94px;left:0;bottom:0;height:auto;width:272px;padding:16px 12px 28px;border-right:1px solid var(--border);background:var(--card);box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:95;opacity:1;overflow-y:auto;transform:translateX(-105%);pointer-events:none;transition:transform .2s ease}
+  .mobile-sidenav-open .sidenav{transform:translateX(0);pointer-events:auto}
+  .mobile-sidenav-open .sidenav-backdrop{display:block;position:fixed;inset:94px 0 0 0;background:rgba(0,0,0,.45);backdrop-filter:blur(2px);z-index:90}
+}
+@media (max-width:700px){
+  .gnb-brand-text{display:none}
+  .gnb-topic{max-width:150px}
+  .theme-switch .th-lbl{display:none}
+  main,.ov-wrap{padding:20px 16px 80px}
+}
+@media print{.site-gnb,.sidenav,.sidenav-backdrop,.progress{display:none!important}}
 /* chapter */
 .chapter{margin-top:72px;padding-top:12px;border-top:1px solid var(--border)}
 .chapter > .ch-head .ch-no{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--accent)}
@@ -146,27 +182,15 @@ details.adv[open]{border-style:solid}
 .start-here > b:first-child::before{content:"🚩 "}
 .gl{color:var(--muted);font-size:.92em}
 
-.sidenav .brand{font-weight:700;padding:0 10px 12px;display:block;color:var(--fg)}
+.sidenav .brand{font-weight:700;font-size:12px;letter-spacing:.02em;color:var(--subtle);padding:0 10px 8px;margin-bottom:6px;border-bottom:1px solid var(--border);display:block}
 .sidenav .sub{display:none}
 .sidenav a.on + .sub{display:block}
 .sidenav a[data-ch]{margin-top:2px}
-
-.docnav{display:flex;flex-wrap:wrap;gap:4px;padding:0 6px 14px}
-.docnav a{padding:3px 9px!important;border-radius:999px!important;border:1px solid var(--border);font-size:12px!important;display:inline-block!important}
-.docnav a.cur{background:var(--accent);color:#fff!important;border-color:var(--accent)}
-.home-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)!important;text-decoration:none;padding:4px 10px 4px 8px!important;border-radius:999px;border:1px solid var(--border)}
-.home-link:hover{color:var(--fg)!important;border-color:var(--accent)}
-.home-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.docnav-wrap{padding:0 6px 10px}
-.sidenav a.home-link{display:inline-flex!important;border-radius:999px!important;padding:4px 11px 4px 9px!important;color:var(--muted)!important}
-.sidenav a.home-link:hover{background:none;color:var(--fg)!important}
-.home-top{display:none;margin:0 0 14px}
-@media (max-width:900px){.home-top{display:inline-flex}}
-@media print{.home-link{display:none!important}}
 </style></head>
-<body><div class="progress"></div><div class="theme-toggle" role="group" aria-label="화면 테마"><button data-theme-set="auto" title="시스템 설정 따라가기">🖥 자동</button><button data-theme-set="light" title="밝은 화면">☀️ 라이트</button><button data-theme-set="dark" title="어두운 화면">🌙 다크</button></div>
-<div class="layout"><nav class="sidenav"><span class="brand">에이전트 목표·평가 기준 활용편</span><div class="docnav-wrap"><a class="home-link" href="../index.html" title="전체 문서 목록으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>전체 문서 목록</a></div><div class="docnav"><a href="agent-goal-eval-easy.html" class="">쉬운 설명</a><a href="agent-goal-eval-overview.html" class="">한눈에 보기</a><a href="agent-goal-eval-essentials.html" class="">필수판</a><a href="agent-goal-eval-playbook.html" class="cur">활용편</a><a href="agent-goal-eval-guide.html" class="">완전 가이드</a></div><a href="#pb0" data-ch="pb0"><b>시작 전 준비</b></a><div class="sub"><a href="#pb0-prep">준비물 — 맡기고 싶은 일 후보 몇 개</a><a href="#pb0-first">첫 결과 — 예시 후보 세 개를 네 가지 질문으로 걸러 보기</a><a href="#pb0-steps">실제 작업 — 내 일 하나 고르고 카드 첫 칸 채우기</a><a href="#pb0-card">맡김 카드 양식 — 실습마다 채울 칸</a><a href="#pb0-map">실습 순서 지도 — 기본 1·2·3 먼저</a><a href="#pb0-how">실습 하나를 진행하는 방법</a><a href="#pb0-stuck">막힘 해결 — 일을 고르다 막힐 때</a><a href="#pb0-done">다 했으면 확인 체크리스트</a></div><a href="#pb1" data-ch="pb1"><b>1. 한 줄 요청을 목표 지시문으로 바꾸기</b></a><div class="sub"><a href="#pb1-prep">준비물</a><a href="#pb1-first">첫 결과 — 한 줄 요청을 지시문으로 고쳐 보기</a><a href="#pb1-steps">실제 작업 — 내 지시문을 다섯 단계로 쓰기</a><a href="#pb1-template">복사용 지시문 틀</a><a href="#pb1-stuck">막힘 해결 — 지시문이 기대대로 안 먹힐 때</a><a href="#pb1-done">다 했으면 확인 체크리스트</a><a href="#pb1-more">더 읽을 곳</a></div><a href="#pb2" data-ch="pb2"><b>2. 성공 기준을 판정 가능하게 고쳐 쓰기</b></a><div class="sub"><a href="#pb2-prep">준비물</a><a href="#pb2-first">첫 결과 — 흐린 기준 한 줄을 기준표로 바꾸기</a><a href="#pb2-steps">실제 작업 — 내 기준을 여섯 단계로 고쳐 쓰기</a><a href="#pb2-table">성공 기준표 양식 — 복사해 쓰기</a><a href="#pb2-stuck">막힘 해결 — 기준이 판정 가능해지지 않을 때</a><a href="#pb2-done">다 했으면 확인 체크리스트</a><a href="#pb2-more">더 읽을 곳</a></div><a href="#pb3" data-ch="pb3"><b>3. 에이전트가 스스로 돌릴 검사 붙이기</b></a><div class="sub"><a href="#pb3-prep">준비물</a><a href="#pb3-first">첫 결과 — 검사 한 줄이 붙은 지시문</a><a href="#pb3-kinds">검사 종류 고르기 — 결과를 읽을 수만 있으면 거의 무엇이든</a><a href="#pb3-steps">실제 작업 — 내 검사를 만들어 지시문에 붙이기</a><a href="#pb3-strength">강도 고르기 — 지시문에서 강제 장치까지</a><a href="#pb3-stuck">막힘 해결 — 검사를 붙였는데도 덜 된 일이 돌아올 때</a><a href="#pb3-done">다 했으면 확인 체크리스트</a><a href="#pb3-more">더 읽을 곳</a></div><a href="#pb4" data-ch="pb4"><b>4. /goal 완료 조건 쓰기</b></a><div class="sub"><a href="#pb4-prep">준비물</a><a href="#pb4-first">첫 결과 — 흐린 조건을 세 요소 조건으로 고치기</a><a href="#pb4-steps">실제 작업 — 내 일의 완료 조건 쓰고 걸기</a><a href="#pb4-stuck">막힘 해결 — 목표가 안 풀리거나 너무 일찍 풀릴 때</a><a href="#pb4-done">다 했으면 확인 체크리스트</a><a href="#pb4-more">더 읽을 곳</a></div><a href="#pb5" data-ch="pb5"><b>5. 채점표(루브릭) 만들기</b></a><div class="sub"><a href="#pb5-prep">준비물</a><a href="#pb5-first">첫 결과 — 흐린 항목을 채점할 수 있는 항목으로</a><a href="#pb5-steps">실제 작업 — 내 결과물의 루브릭 쓰기</a><a href="#pb5-use">루브릭을 어디에 넣나 — 세 가지 쓰임</a><a href="#pb5-calibrate">사람 판정과 맞춰 보기 — 작은 보정</a><a href="#pb5-stuck">막힘 해결 — 루브릭이 말을 안 들을 때</a><a href="#pb5-done">다 했으면 확인 체크리스트</a><a href="#pb5-more">더 읽을 곳</a></div><a href="#pb6" data-ch="pb6"><b>6. 하위 에이전트 위임서 쓰기</b></a><div class="sub"><a href="#pb6-prep">준비물</a><a href="#pb6-split">먼저 판단 — 나눌 일인가, 직접 할 일인가</a><a href="#pb6-first">첫 결과 — 흐린 위임을 4요소 위임서로</a><a href="#pb6-steps">실제 작업 — 내 위임서 쓰기</a><a href="#pb6-receive">돌아온 결과 받기 — 확인 순서</a><a href="#pb6-stuck">막힘 해결 — 위임이 어긋날 때</a><a href="#pb6-done">다 했으면 확인 체크리스트</a><a href="#pb6-more">더 읽을 곳</a></div><a href="#pb7" data-ch="pb7"><b>7. 에이전트 팀에 품질 관문 두기</b></a><div class="sub"><a href="#pb7-prep">준비물</a><a href="#pb7-first">첫 결과 — 코드를 쓰지 않는 검토 팀 띄우기</a><a href="#pb7-gates">관문 규칙 정하기 — 어느 순간에 무엇을 검사할까</a><a href="#pb7-steps">실제 작업 — 작업 완료 관문 걸고 시험하기</a><a href="#pb7-watch">훅으로 못 막는 것 — 사람이 잡을 일찍 멈춤</a><a href="#pb7-stuck">막힘 해결 — 팀과 관문이 말을 안 들을 때</a><a href="#pb7-done">다 했으면 확인 체크리스트</a><a href="#pb7-more">더 읽을 곳</a></div><a href="#pb8" data-ch="pb8"><b>8. 첫 평가 세트 20개 만들기</b></a><div class="sub"><a href="#pb8-prep">준비물</a><a href="#pb8-first">첫 결과 — 10분 만에 과제 3개</a><a href="#pb8-anatomy">과제 한 줄의 구성 — 표의 칸 정하기</a><a href="#pb8-collect">실제 작업 1 — 20개 모으기</a><a href="#pb8-balance">실제 작업 2 — 양쪽 다 넣고 경계 사례 섞기</a><a href="#pb8-reference">실제 작업 3 — 참조 답 만들고 “두 사람 시험” 하기</a><a href="#pb8-split">능력 / 회귀 표시하고 시도 횟수 정하기</a><a href="#pb8-result">완성 — 과제 표 한 장</a><a href="#pb8-tools">도구별 방법 — 표를 평가 도구로 옮길 때</a><a href="#pb8-stuck">막힘 해결</a><a href="#pb8-check">확인 체크리스트</a><a href="#pb8-more">더 읽을 곳 — 완전 가이드</a></div><a href="#pb9" data-ch="pb9"><b>9. 채점 결과·트랜스크립트 읽고 기준 다듬기</b></a><div class="sub"><a href="#pb9-prep">준비물</a><a href="#pb9-first">첫 결과 — 점수표 한 장에서 먼저 볼 세 곳</a><a href="#pb9-passk">여러 번 돌린 결과 읽기 — pass@k 와 pass^k</a><a href="#pb9-transcript">실제 작업 1 — 실패한 시도 하나를 끝까지 읽기</a><a href="#pb9-classify">실제 작업 2 — 실패 원인을 네 갈래로 가르기</a><a href="#pb9-memo">결과물 1 — 판독 메모</a><a href="#pb9-fix">실제 작업 3 — 원인별로 고치고, 같은 세트로 다시 돌리기</a><a href="#pb9-calibrate">모델 채점기를 쓴다면 — 사람 판정과 맞춰 보기</a><a href="#pb9-saturation">너무 잘 나올 때 — 포화와 졸업</a><a href="#pb9-tools">도구별 방법 — 기록과 결과를 화면에서 읽기</a><a href="#pb9-stuck">막힘 해결</a><a href="#pb9-check">확인 체크리스트</a><a href="#pb9-more">더 읽을 곳 — 완전 가이드</a></div><a href="#pb10" data-ch="pb10"><b>10. 기준 속이기 막기 점검</b></a><div class="sub"><a href="#pb10-prep">준비물</a><a href="#pb10-first">첫 결과 — 과제 3개에 “가장 쉬운 길” 적기</a><a href="#pb10-patterns">속이기는 어떤 모양으로 오나</a><a href="#pb10-layers">점검은 네 겹으로</a><a href="#pb10-instructions">점검 1 — 지시문에 “테스트는 정답을 정의하지 않는다”가 있나</a><a href="#pb10-guard">점검 2 — 기준을 에이전트가 고칠 수 없게 두었나</a><a href="#pb10-grader">점검 3 — 채점기가 신호가 아니라 결과를 보나</a><a href="#pb10-human">점검 4 — 기록을 읽고 사람이 본다</a><a href="#pb10-sheet">완성 — 점검표 한 장</a><a href="#pb10-stuck">막힘 해결</a><a href="#pb10-check">확인 체크리스트</a><a href="#pb10-more">더 읽을 곳 — 완전 가이드</a></div></nav>
-<main><a class="home-link home-top" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>전체 문서 목록</a><section class="chapter" id="pb0">
+<body><div class="progress"></div><header class="site-gnb"><div class="gnb-inner"><div class="gnb-left"><button type="button" class="gnb-toggle" id="sidenav-toggle" aria-label="문서 목차 열기/접기" aria-controls="sidenav" aria-expanded="true" title="목차 열기/접기 ([)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><a class="gnb-brand home-link" href="../index.html" title="전체 문서 목록으로"><svg class="brand-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg><span class="gnb-brand-text">지식 라이브러리</span></a><span class="gnb-sep" aria-hidden="true">›</span><span class="gnb-topic" title="에이전트 목표·평가 기준 가이드">에이전트 목표·평가 기준 가이드</span></div><nav class="gnb-docnav" aria-label="문서 단계 전환"><a href="agent-goal-eval-easy.html" class="t-easy"><span class="tier-dot" aria-hidden="true"></span>쉬운 설명</a><a href="agent-goal-eval-overview.html" class="t-overview"><span class="tier-dot" aria-hidden="true"></span>한눈에 보기</a><a href="agent-goal-eval-essentials.html" class="t-essentials"><span class="tier-dot" aria-hidden="true"></span>필수판</a><a href="agent-goal-eval-playbook.html" class="t-playbook cur" aria-current="page"><span class="tier-dot" aria-hidden="true"></span>활용편</a><a href="agent-goal-eval-guide.html" class="t-guide"><span class="tier-dot" aria-hidden="true"></span>완전 가이드</a></nav><div class="gnb-right"><div class="theme-switch" role="group" aria-label="화면 테마 선택"><button type="button" data-theme-set="auto" aria-pressed="false" title="시스템 테마 연동"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg><span class="th-lbl">자동</span></button><button type="button" data-theme-set="light" aria-pressed="false" title="라이트 모드 고정"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><span class="th-lbl">라이트</span></button><button type="button" data-theme-set="dark" aria-pressed="false" title="다크 모드 고정"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span class="th-lbl">다크</span></button></div></div></div></header>
+<div class="layout"><nav class="sidenav" id="sidenav" aria-label="장별 목차"><span class="brand">에이전트 목표·평가 기준 활용편 목차</span><a href="#pb0" data-ch="pb0"><b>시작 전 준비</b></a><div class="sub"><a href="#pb0-prep">준비물 — 맡기고 싶은 일 후보 몇 개</a><a href="#pb0-first">첫 결과 — 예시 후보 세 개를 네 가지 질문으로 걸러 보기</a><a href="#pb0-steps">실제 작업 — 내 일 하나 고르고 카드 첫 칸 채우기</a><a href="#pb0-card">맡김 카드 양식 — 실습마다 채울 칸</a><a href="#pb0-map">실습 순서 지도 — 기본 1·2·3 먼저</a><a href="#pb0-how">실습 하나를 진행하는 방법</a><a href="#pb0-stuck">막힘 해결 — 일을 고르다 막힐 때</a><a href="#pb0-done">다 했으면 확인 체크리스트</a></div><a href="#pb1" data-ch="pb1"><b>1. 한 줄 요청을 목표 지시문으로 바꾸기</b></a><div class="sub"><a href="#pb1-prep">준비물</a><a href="#pb1-first">첫 결과 — 한 줄 요청을 지시문으로 고쳐 보기</a><a href="#pb1-steps">실제 작업 — 내 지시문을 다섯 단계로 쓰기</a><a href="#pb1-template">복사용 지시문 틀</a><a href="#pb1-stuck">막힘 해결 — 지시문이 기대대로 안 먹힐 때</a><a href="#pb1-done">다 했으면 확인 체크리스트</a><a href="#pb1-more">더 읽을 곳</a></div><a href="#pb2" data-ch="pb2"><b>2. 성공 기준을 판정 가능하게 고쳐 쓰기</b></a><div class="sub"><a href="#pb2-prep">준비물</a><a href="#pb2-first">첫 결과 — 흐린 기준 한 줄을 기준표로 바꾸기</a><a href="#pb2-steps">실제 작업 — 내 기준을 여섯 단계로 고쳐 쓰기</a><a href="#pb2-table">성공 기준표 양식 — 복사해 쓰기</a><a href="#pb2-stuck">막힘 해결 — 기준이 판정 가능해지지 않을 때</a><a href="#pb2-done">다 했으면 확인 체크리스트</a><a href="#pb2-more">더 읽을 곳</a></div><a href="#pb3" data-ch="pb3"><b>3. 에이전트가 스스로 돌릴 검사 붙이기</b></a><div class="sub"><a href="#pb3-prep">준비물</a><a href="#pb3-first">첫 결과 — 검사 한 줄이 붙은 지시문</a><a href="#pb3-kinds">검사 종류 고르기 — 결과를 읽을 수만 있으면 거의 무엇이든</a><a href="#pb3-steps">실제 작업 — 내 검사를 만들어 지시문에 붙이기</a><a href="#pb3-strength">강도 고르기 — 지시문에서 강제 장치까지</a><a href="#pb3-stuck">막힘 해결 — 검사를 붙였는데도 덜 된 일이 돌아올 때</a><a href="#pb3-done">다 했으면 확인 체크리스트</a><a href="#pb3-more">더 읽을 곳</a></div><a href="#pb4" data-ch="pb4"><b>4. /goal 완료 조건 쓰기</b></a><div class="sub"><a href="#pb4-prep">준비물</a><a href="#pb4-first">첫 결과 — 흐린 조건을 세 요소 조건으로 고치기</a><a href="#pb4-steps">실제 작업 — 내 일의 완료 조건 쓰고 걸기</a><a href="#pb4-stuck">막힘 해결 — 목표가 안 풀리거나 너무 일찍 풀릴 때</a><a href="#pb4-done">다 했으면 확인 체크리스트</a><a href="#pb4-more">더 읽을 곳</a></div><a href="#pb5" data-ch="pb5"><b>5. 채점표(루브릭) 만들기</b></a><div class="sub"><a href="#pb5-prep">준비물</a><a href="#pb5-first">첫 결과 — 흐린 항목을 채점할 수 있는 항목으로</a><a href="#pb5-steps">실제 작업 — 내 결과물의 루브릭 쓰기</a><a href="#pb5-use">루브릭을 어디에 넣나 — 세 가지 쓰임</a><a href="#pb5-calibrate">사람 판정과 맞춰 보기 — 작은 보정</a><a href="#pb5-stuck">막힘 해결 — 루브릭이 말을 안 들을 때</a><a href="#pb5-done">다 했으면 확인 체크리스트</a><a href="#pb5-more">더 읽을 곳</a></div><a href="#pb6" data-ch="pb6"><b>6. 하위 에이전트 위임서 쓰기</b></a><div class="sub"><a href="#pb6-prep">준비물</a><a href="#pb6-split">먼저 판단 — 나눌 일인가, 직접 할 일인가</a><a href="#pb6-first">첫 결과 — 흐린 위임을 4요소 위임서로</a><a href="#pb6-steps">실제 작업 — 내 위임서 쓰기</a><a href="#pb6-receive">돌아온 결과 받기 — 확인 순서</a><a href="#pb6-stuck">막힘 해결 — 위임이 어긋날 때</a><a href="#pb6-done">다 했으면 확인 체크리스트</a><a href="#pb6-more">더 읽을 곳</a></div><a href="#pb7" data-ch="pb7"><b>7. 에이전트 팀에 품질 관문 두기</b></a><div class="sub"><a href="#pb7-prep">준비물</a><a href="#pb7-first">첫 결과 — 코드를 쓰지 않는 검토 팀 띄우기</a><a href="#pb7-gates">관문 규칙 정하기 — 어느 순간에 무엇을 검사할까</a><a href="#pb7-steps">실제 작업 — 작업 완료 관문 걸고 시험하기</a><a href="#pb7-watch">훅으로 못 막는 것 — 사람이 잡을 일찍 멈춤</a><a href="#pb7-stuck">막힘 해결 — 팀과 관문이 말을 안 들을 때</a><a href="#pb7-done">다 했으면 확인 체크리스트</a><a href="#pb7-more">더 읽을 곳</a></div><a href="#pb8" data-ch="pb8"><b>8. 첫 평가 세트 20개 만들기</b></a><div class="sub"><a href="#pb8-prep">준비물</a><a href="#pb8-first">첫 결과 — 10분 만에 과제 3개</a><a href="#pb8-anatomy">과제 한 줄의 구성 — 표의 칸 정하기</a><a href="#pb8-collect">실제 작업 1 — 20개 모으기</a><a href="#pb8-balance">실제 작업 2 — 양쪽 다 넣고 경계 사례 섞기</a><a href="#pb8-reference">실제 작업 3 — 참조 답 만들고 “두 사람 시험” 하기</a><a href="#pb8-split">능력 / 회귀 표시하고 시도 횟수 정하기</a><a href="#pb8-result">완성 — 과제 표 한 장</a><a href="#pb8-tools">도구별 방법 — 표를 평가 도구로 옮길 때</a><a href="#pb8-stuck">막힘 해결</a><a href="#pb8-check">확인 체크리스트</a><a href="#pb8-more">더 읽을 곳 — 완전 가이드</a></div><a href="#pb9" data-ch="pb9"><b>9. 채점 결과·트랜스크립트 읽고 기준 다듬기</b></a><div class="sub"><a href="#pb9-prep">준비물</a><a href="#pb9-first">첫 결과 — 점수표 한 장에서 먼저 볼 세 곳</a><a href="#pb9-passk">여러 번 돌린 결과 읽기 — pass@k 와 pass^k</a><a href="#pb9-transcript">실제 작업 1 — 실패한 시도 하나를 끝까지 읽기</a><a href="#pb9-classify">실제 작업 2 — 실패 원인을 네 갈래로 가르기</a><a href="#pb9-memo">결과물 1 — 판독 메모</a><a href="#pb9-fix">실제 작업 3 — 원인별로 고치고, 같은 세트로 다시 돌리기</a><a href="#pb9-calibrate">모델 채점기를 쓴다면 — 사람 판정과 맞춰 보기</a><a href="#pb9-saturation">너무 잘 나올 때 — 포화와 졸업</a><a href="#pb9-tools">도구별 방법 — 기록과 결과를 화면에서 읽기</a><a href="#pb9-stuck">막힘 해결</a><a href="#pb9-check">확인 체크리스트</a><a href="#pb9-more">더 읽을 곳 — 완전 가이드</a></div><a href="#pb10" data-ch="pb10"><b>10. 기준 속이기 막기 점검</b></a><div class="sub"><a href="#pb10-prep">준비물</a><a href="#pb10-first">첫 결과 — 과제 3개에 “가장 쉬운 길” 적기</a><a href="#pb10-patterns">속이기는 어떤 모양으로 오나</a><a href="#pb10-layers">점검은 네 겹으로</a><a href="#pb10-instructions">점검 1 — 지시문에 “테스트는 정답을 정의하지 않는다”가 있나</a><a href="#pb10-guard">점검 2 — 기준을 에이전트가 고칠 수 없게 두었나</a><a href="#pb10-grader">점검 3 — 채점기가 신호가 아니라 결과를 보나</a><a href="#pb10-human">점검 4 — 기록을 읽고 사람이 본다</a><a href="#pb10-sheet">완성 — 점검표 한 장</a><a href="#pb10-stuck">막힘 해결</a><a href="#pb10-check">확인 체크리스트</a><a href="#pb10-more">더 읽을 곳 — 완전 가이드</a></div></nav>
+<div class="sidenav-backdrop" id="sidenav-backdrop" aria-hidden="true"></div>
+<main><section class="chapter" id="pb0">
 <style>
 #pb0{border-top:none;margin-top:0}
 #pb0 .pb-check{list-style:none;padding-left:0}
@@ -2643,12 +2667,33 @@ Have them each review and report findings.</code></pre>
 (function(){
   var root=document.documentElement, btns=document.querySelectorAll('[data-theme-set]');
   function cur(){return root.getAttribute('data-theme')||'auto'}
-  function mark(){var c=cur();btns.forEach(function(b){b.classList.toggle('on',b.dataset.themeSet===c);b.setAttribute('aria-pressed',b.dataset.themeSet===c)})}
+  function mark(){var c=cur();btns.forEach(function(b){var on=b.dataset.themeSet===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
   btns.forEach(function(b){b.onclick=function(){var t=b.dataset.themeSet;
-    if(t==='auto'){root.removeAttribute('data-theme');try{localStorage.setItem('agent-goal-eval-guide-theme','auto')}catch(e){}}
-    else{root.setAttribute('data-theme',t);try{localStorage.setItem('agent-goal-eval-guide-theme',t)}catch(e){}}
+    if(t==='auto'){root.removeAttribute('data-theme');try{localStorage.setItem('docs-site-theme','auto')}catch(e){}}
+    else{root.setAttribute('data-theme',t);try{localStorage.setItem('docs-site-theme',t)}catch(e){}}
     mark()}});
   mark();
+  var sbBtn=document.getElementById('sidenav-toggle'), sbBg=document.getElementById('sidenav-backdrop'), sb=document.getElementById('sidenav');
+  if(sbBtn && sb){
+    var mq=window.matchMedia('(max-width: 960px)'), SKEY='docs-guide-sidenav';
+    function syncSb(){var open=mq.matches?root.classList.contains('mobile-sidenav-open'):!root.classList.contains('sidenav-collapsed');sbBtn.setAttribute('aria-expanded',String(open))}
+    function toggleSb(){
+      if(mq.matches){root.classList.toggle('mobile-sidenav-open')}
+      else{var col=root.classList.toggle('sidenav-collapsed');try{localStorage.setItem(SKEY,col?'collapsed':'open')}catch(e){}}
+      syncSb();
+    }
+    function closeMob(){if(root.classList.contains('mobile-sidenav-open')){root.classList.remove('mobile-sidenav-open');syncSb()}}
+    syncSb();
+    sbBtn.onclick=toggleSb;
+    if(sbBg) sbBg.onclick=closeMob;
+    sb.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMob)});
+    if(mq.addEventListener) mq.addEventListener('change',function(){if(!mq.matches)root.classList.remove('mobile-sidenav-open');syncSb()});
+    document.addEventListener('keydown',function(e){
+      var tag=document.activeElement && document.activeElement.tagName;
+      if(e.key==='[' && tag!=='INPUT' && tag!=='TEXTAREA' && tag!=='SELECT' && !e.metaKey && !e.ctrlKey && !e.altKey){e.preventDefault();toggleSb()}
+      else if(e.key==='Escape'){closeMob()}
+    });
+  }
 })();
 (function(){
   var stepControllers=new WeakMap();
@@ -2737,9 +2782,11 @@ Have them each review and report findings.</code></pre>
   var links={}; document.querySelectorAll('.sidenav a[data-ch]').forEach(function(a){links[a.dataset.ch]=a});
   var chs=[].slice.call(document.querySelectorAll('section.chapter'));
   function rev(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*0.95) el.classList.add('in')})}
-  function onScroll(){rev();var h=document.documentElement; bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-    var cur=chs[0]; chs.forEach(function(c){if(c.getBoundingClientRect().top<120) cur=c});
+  var ticking=false;
+  function onScroll(){ticking=false;rev();var h=document.documentElement,den=h.scrollHeight-h.clientHeight; if(bar)bar.style.width=(den>0?(h.scrollTop/den*100):0)+'%';
+    if(!chs.length) return;
+    var cur=chs[0]; chs.forEach(function(c){if(c.getBoundingClientRect().top<140) cur=c});
     Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===cur.id)});}
-  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true}); onScroll();
 })();
 </script></body></html>

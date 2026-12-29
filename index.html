@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개념 설명 문서 · 지식 라이브러리</title>
+<title>지식 라이브러리</title>
 <meta name="description" content="알고 싶은 개념을 고르고, 원하는 깊이로 읽는 한국어 설명 문서 모음. 비전공자도 이해하는 쉬운 설명부터 완전 가이드까지.">
 <!-- 생성물: python3 _scripts/build-index.py 로 다시 만든다. 직접 고치지 않는다. -->
-<script>(function(){var t='dark';try{t=localStorage.getItem('docs-index-theme')||'dark'}catch(e){}if(t!=='auto')document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();</script>
+<script>(function(){var d=document.documentElement;var t='auto';try{t=localStorage.getItem('docs-site-theme')||localStorage.getItem('docs-index-theme')||'auto'}catch(e){}if(t==='light'||t==='dark')d.setAttribute('data-theme',t);try{if(localStorage.getItem('docs-index-sidebar')==='collapsed')d.classList.add('sidebar-collapsed')}catch(e){}})();</script>
 <style>
 :root {
   --bg: #090d16;
   --bg-subtle: #0f172a;
   --card: #111827;
   --card-hover: #162032;
-  --card-subtle: #0f172a;
   --fg: #f8fafc;
   --fg-muted: #94a3b8;
   --fg-subtle: #64748b;
@@ -22,19 +21,47 @@
   --accent: #6366f1;
   --accent-light: rgba(99, 102, 241, 0.15);
   --accent-glow: rgba(99, 102, 241, 0.25);
-  
+
   --k-easy: #34d399;
   --k-overview: #38bdf8;
   --k-essentials: #fbbf24;
   --k-playbook: #f472b6;
   --k-guide: #818cf8;
-  
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-  --shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.5);
-  --nav-backdrop: rgba(9, 13, 22, 0.9);
 
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), 0 6px 18px rgba(0, 0, 0, 0.2);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.45);
+  --nav-backdrop: rgba(9, 13, 22, 0.88);
   color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f8fafc;
+    --bg-subtle: #f1f5f9;
+    --card: #ffffff;
+    --card-hover: #ffffff;
+    --fg: #0f172a;
+    --fg-muted: #475569;
+    --fg-subtle: #64748b;
+    --border: #e2e8f0;
+    --border-subtle: #edf2f7;
+    --accent: #4f46e5;
+    --accent-light: #eef2ff;
+    --accent-glow: rgba(79, 70, 229, 0.12);
+
+    --k-easy: #059669;
+    --k-overview: #0284c7;
+    --k-essentials: #d97706;
+    --k-playbook: #db2777;
+    --k-guide: #4f46e5;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 0, 0, 0.03);
+    --shadow-hover: 0 8px 20px -4px rgba(0, 0, 0, 0.08);
+    --nav-backdrop: rgba(248, 250, 252, 0.88);
+    color-scheme: light;
+  }
 }
 
 :root[data-theme="light"] {
@@ -42,7 +69,6 @@
   --bg-subtle: #f1f5f9;
   --card: #ffffff;
   --card-hover: #ffffff;
-  --card-subtle: #f8fafc;
   --fg: #0f172a;
   --fg-muted: #475569;
   --fg-subtle: #64748b;
@@ -51,58 +77,57 @@
   --accent: #4f46e5;
   --accent-light: #eef2ff;
   --accent-glow: rgba(79, 70, 229, 0.12);
-  
+
   --k-easy: #059669;
   --k-overview: #0284c7;
   --k-essentials: #d97706;
   --k-playbook: #db2777;
   --k-guide: #4f46e5;
-  
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 0, 0, 0.03);
-  --shadow-hover: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-  --nav-backdrop: rgba(248, 250, 252, 0.9);
 
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 0, 0, 0.03);
+  --shadow-hover: 0 8px 20px -4px rgba(0, 0, 0, 0.08);
+  --nav-backdrop: rgba(248, 250, 252, 0.88);
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, system-ui, sans-serif;
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Accessibility: Skip link */
 .skip-link {
   position: absolute;
   top: -60px;
   left: 20px;
   background: var(--accent);
   color: #fff;
-  padding: 10px 16px;
+  padding: 8px 14px;
   border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
   z-index: 1000;
   transition: top 0.2s ease;
 }
-.skip-link:focus { top: 16px; }
+.skip-link:focus { top: 14px; }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
   border-radius: 8px;
 }
 
-/* Unified Single-Row Sticky Navigation Bar */
+/* Sticky Top Navigation */
 .sticky-navbar {
   position: sticky;
   top: 0;
@@ -113,61 +138,365 @@ a:hover { text-decoration: underline; }
   border-bottom: 1px solid var(--border);
   transition: box-shadow 0.2s ease;
 }
-
-.sticky-navbar.scrolled {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-}
+.sticky-navbar.scrolled { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
 
 .nav-inner {
-  max-width: 1060px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 10px 24px;
+  padding: 9px 20px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 14px;
 }
 
 .nav-left {
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-
+.sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.sidebar-toggle:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+  background: var(--card-hover);
+}
 .nav-brand {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-weight: 700;
   font-size: 15px;
+  letter-spacing: -0.02em;
   color: var(--fg);
-  text-decoration: none;
   white-space: nowrap;
 }
-
-.nav-brand:hover {
-  text-decoration: none;
-  opacity: 0.85;
+.nav-brand:hover { text-decoration: none; opacity: 0.85; }
+.brand-mark {
+  color: var(--accent);
+  flex-shrink: 0;
+  display: block;
+}
+.tier-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--k, var(--accent));
+  flex-shrink: 0;
 }
 
-.nav-brand-badge {
+.nav-right { flex-shrink: 0; display: flex; align-items: center; gap: 10px; }
+.nav-sources-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: color 0.15s, background-color 0.15s;
+}
+.nav-sources-link:hover {
+  color: var(--accent);
+  background: var(--accent-light);
+  text-decoration: none;
+}
+
+.theme-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.theme-switch button {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  border: 0;
+  background: none;
+  color: var(--fg-muted);
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
+  gap: 4px;
+  transition: color 0.15s, background-color 0.15s;
+}
+.theme-switch button:hover { color: var(--fg); }
+.theme-switch button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* App Shell: Collapsible Left Sidebar + Main */
+.app-shell {
+  display: flex;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: calc(100vh - 51px);
+}
+
+.sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 51px;
+  height: calc(100vh - 51px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid var(--border);
+  padding: 14px 12px 24px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: width 0.2s ease, padding 0.2s ease, opacity 0.18s ease, border-color 0.2s ease;
+}
+
+.sidebar-collapsed .sidebar {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right-color: transparent;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.sb-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--fg-subtle);
+}
+.sb-collapse-btn {
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--fg-subtle);
+  background: none;
+  border: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.sb-collapse-btn:hover { color: var(--fg); background: var(--bg-subtle); }
+
+.sb-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+
+.sb-group {
+  margin: 0;
+}
+.sb-group-title {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s, background-color 0.15s;
+}
+.sb-group-title::-webkit-details-marker { display: none; }
+.sb-group-title:hover { color: var(--fg); background: var(--bg-subtle); }
+.sb-chev {
+  width: 13px;
+  height: 13px;
+  stroke: var(--fg-subtle);
+  fill: none;
+  stroke-width: 2.2;
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+.sb-group:not([open]) .sb-chev { transform: rotate(-90deg); }
+.sb-group-cnt {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+}
+
+.sb-list {
+  list-style: none;
+  margin: 3px 0 0;
+  padding: 0 0 0 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
   border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color 0.12s, background-color 0.12s;
+}
+.sb-item:hover {
+  color: var(--fg);
+  background: var(--bg-subtle);
+  text-decoration: none;
+}
+.sb-item.active {
+  color: var(--accent);
+  background: var(--accent-light);
+  font-weight: 700;
+}
+.sb-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+  transition: background-color 0.12s;
+}
+.sb-item:hover .sb-dot { background: var(--fg-subtle); }
+.sb-item.active .sb-dot { background: var(--accent); }
+.sb-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-cnt {
+  font-size: 11px;
+  color: var(--fg-subtle);
+  flex-shrink: 0;
+}
+
+.sb-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+}
+.sb-footer a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--fg-muted);
+  font-weight: 600;
+}
+.sb-footer a:hover {
+  color: var(--accent);
+  background: var(--accent-light);
+  text-decoration: none;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Main Container */
+main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 20px 26px 80px;
+}
+
+/* Slim Hero Header */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-bottom: 16px;
+}
+h1 {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 4px;
+  letter-spacing: -0.025em;
+}
+.lead {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.header-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--fg-subtle);
+}
+.header-meta strong { color: var(--fg); font-weight: 700; }
+.sources-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
   background: var(--accent-light);
   color: var(--accent);
 }
+.sources-pill:hover { text-decoration: none; background: var(--accent-glow); }
 
-/* Navigation Topic Select Box */
-.nav-select-wrap {
+/* Single-Row Compact Controls Panel */
+.controls-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.search-input-wrap {
   position: relative;
   display: flex;
   align-items: center;
-  max-width: 290px;
-  width: 100%;
+  flex: 1 1 220px;
+  min-width: 180px;
 }
-
-.nav-select-icon {
+.search-icon {
   position: absolute;
   left: 12px;
   width: 15px;
@@ -177,721 +506,634 @@ a:hover { text-decoration: underline; }
   stroke-width: 2.2;
   pointer-events: none;
 }
-
-.nav-select {
+.search-input {
   width: 100%;
   font: inherit;
   font-size: 13.5px;
-  font-weight: 600;
   color: var(--fg);
-  background: var(--card);
+  background: var(--bg-subtle);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 6px 32px 6px 34px;
-  cursor: pointer;
+  border-radius: 9px;
+  padding: 7px 30px 7px 35px;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+.search-input:focus {
   outline: none;
-  appearance: none;
-  -webkit-appearance: none;
-  transition: all 0.15s ease;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.nav-select:hover {
-  border-color: var(--accent);
-  background: var(--card-hover);
-}
-
-.nav-select:focus-visible {
+  background: var(--card);
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
-
-.nav-select-chevron {
+.search-kbd {
   position: absolute;
-  right: 12px;
-  width: 14px;
-  height: 14px;
-  stroke: var(--fg-subtle);
-  fill: none;
-  stroke-width: 2.2;
+  right: 9px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 5px;
+  padding: 1px 5px;
   pointer-events: none;
 }
 
-.nav-right {
-  flex-shrink: 0;
+.cat-tabs {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.cat-tab {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+.cat-tab:hover { color: var(--fg); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.cat-tab[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.tab-cnt {
+  font-size: 11px;
+  opacity: 0.78;
 }
 
-/* Theme Selector Control */
-.theme-switch {
+.chip-easy { --k: var(--k-easy); }
+.chip-overview { --k: var(--k-overview); }
+.chip-essentials { --k: var(--k-essentials); }
+.chip-playbook { --k: var(--k-playbook); }
+.chip-guide { --k: var(--k-guide); }
+
+.controls-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.seg-switch {
   display: inline-flex;
   gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--card);
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
 }
-
-.theme-switch button {
+.seg-switch button {
   font: inherit;
   font-size: 12px;
   font-weight: 500;
   border: 0;
   background: none;
   color: var(--fg-muted);
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 4px 8px;
+  border-radius: 6px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   transition: color 0.15s, background-color 0.15s;
 }
-
-.theme-switch button:hover {
-  color: var(--fg);
-}
-
-.theme-switch button[aria-pressed="true"] {
-  background: var(--fg);
-  color: var(--bg);
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-/* Main Layout */
-main {
-  max-width: 1060px;
-  margin: 0 auto;
-  padding: 36px 24px 100px;
-}
-
-/* Hero & Header */
-.site-header {
-  margin-bottom: 32px;
-}
-
-.hero-title-area {
-  margin-bottom: 24px;
-}
-
-h1 {
-  font-size: 32px;
-  font-weight: 800;
-  line-height: 1.25;
-  margin: 0 0 12px;
-  letter-spacing: -0.025em;
-  color: var(--fg);
-}
-
-.lead {
-  margin: 0;
-  color: var(--fg-muted);
-  font-size: 17px;
-  line-height: 1.7;
-  max-width: 48em;
-  letter-spacing: -0.01em;
-}
-
-/* Quick Stats Bar */
-.stats-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin-top: 18px;
-  font-size: 13.5px;
-  color: var(--fg-subtle);
-}
-
-.stat-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.stat-bullet {
-  color: var(--border);
-}
-
-/* Interactive 5-Step Roadmap Section */
-.roadmap-section {
+.seg-switch button:hover { color: var(--fg); }
+.seg-switch button[aria-pressed="true"] {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px 22px;
-  margin-bottom: 32px;
-  box-shadow: var(--shadow-card);
-}
-
-.roadmap-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.roadmap-title {
-  font-size: 14px;
+  color: var(--accent);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--fg);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.roadmap-hint {
-  font-size: 12.5px;
-  color: var(--fg-subtle);
-}
-
-.roadmap-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.roadmap-step {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 14px;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-  font: inherit;
-  color: inherit;
-  position: relative;
-}
-
-.roadmap-step:hover {
-  transform: translateY(-2px);
-  border-color: var(--k);
-  background: color-mix(in srgb, var(--k) 6%, var(--card));
-}
-
-.roadmap-step.active {
-  border-color: var(--k);
-  background: color-mix(in srgb, var(--k) 12%, var(--card));
-  box-shadow: 0 0 0 2px var(--k);
-}
-
-.step-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-
-.step-badge {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--k) 16%, transparent);
-  color: var(--k);
-}
-
-.step-icon {
-  font-size: 16px;
-  line-height: 1;
-}
-
-.step-name {
-  display: block;
-  font-weight: 700;
-  font-size: 14.5px;
-  color: var(--fg);
-  margin-bottom: 4px;
-}
-
-.step-desc {
-  display: block;
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--fg-muted);
-}
-
-/* Tier Color Mapping */
-.step-easy, .chip-easy { --k: var(--k-easy); }
-.step-overview, .chip-overview { --k: var(--k-overview); }
-.step-essentials, .chip-essentials { --k: var(--k-essentials); }
-.step-playbook, .chip-playbook { --k: var(--k-playbook); }
-.step-guide, .chip-guide { --k: var(--k-guide); }
-
-/* Search & Filter Toolbar */
-.toolbar {
-  margin-bottom: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.search-container {
-  position: relative;
-  width: 100%;
-}
-
-.search-input-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.search-icon {
-  position: absolute;
-  left: 18px;
-  width: 18px;
-  height: 18px;
-  stroke: var(--fg-subtle);
-  fill: none;
-  stroke-width: 2.2;
-  pointer-events: none;
-}
-
-.search-input {
-  width: 100%;
-  font: inherit;
-  font-size: 16px;
-  color: var(--fg);
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  padding: 14px 18px 14px 48px;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.search-input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
-}
-
-/* Results Status Line */
+/* Results Status Bar */
 .results-status {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
-  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
   color: var(--fg-muted);
 }
 
-/* Topic Cards */
+.reset-btn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 999px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.reset-btn:hover { background: var(--accent-glow); border-color: var(--accent); }
+
+/* Topics Grid (Responsive Auto-Fill: 2 cols with sidebar, 2-3 cols collapsed) */
 .topics-container {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 14px;
 }
 
 .topic-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 28px 30px;
+  border-radius: 14px;
+  padding: 16px 18px;
   box-shadow: var(--shadow-card);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  scroll-margin-top: 76px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  scroll-margin-top: 68px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
-
+.topic-card.card-flash {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow), var(--shadow-hover);
+}
 .topic-card:hover {
   box-shadow: var(--shadow-hover);
-  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
 }
 
-.topic-header {
+.card-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.card-meta {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 10px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 11.5px;
 }
-
-.topic-title-group {
-  display: flex;
+.card-meta-left {
+  display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 6px;
+  min-width: 0;
 }
 
-.topic-dir-badge {
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--bg-subtle);
-  color: var(--fg-subtle);
-  border: 1px solid var(--border);
-}
-
-h2.topic-title {
-  font-size: 22px;
+.topic-cat-badge {
   font-weight: 700;
-  line-height: 1.35;
-  margin: 0;
-  letter-spacing: -0.015em;
-  color: var(--fg);
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.topic-dir {
+  font-family: ui-monospace, Menlo, monospace;
+  color: var(--fg-subtle);
 }
 
 .status-pill {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
   border-radius: 999px;
-  letter-spacing: -0.01em;
 }
-
 .status-complete {
-  background: color-mix(in srgb, var(--k-easy) 15%, transparent);
+  background: color-mix(in srgb, var(--k-easy) 14%, transparent);
   color: var(--k-easy);
-  border: 1px solid color-mix(in srgb, var(--k-easy) 30%, transparent);
 }
-
 .status-partial {
-  background: color-mix(in srgb, var(--k-overview) 15%, transparent);
+  background: color-mix(in srgb, var(--k-overview) 14%, transparent);
   color: var(--k-overview);
-  border: 1px solid color-mix(in srgb, var(--k-overview) 30%, transparent);
 }
-
 .status-single {
   background: var(--bg-subtle);
   color: var(--fg-subtle);
-  border: 1px solid var(--border);
 }
 
 .upd {
   color: var(--fg-subtle);
-  font-size: 13px;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  flex-shrink: 0;
 }
+.upd-icon { stroke: currentColor; fill: none; stroke-width: 2; }
+
+h2.topic-title {
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.topic-icon { flex-shrink: 0; font-size: 17px; line-height: 1; }
+.topic-title-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .topic-desc {
-  margin: 6px 0 18px;
+  margin: 6px 0 12px;
   color: var(--fg-muted);
-  font-size: 15.5px;
-  line-height: 1.65;
-  max-width: 52em;
+  font-size: 13.5px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-/* Topic Document Action Chips */
+/* Compact Document Chips */
 .topic-docs-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
-  margin-top: 14px;
-  padding-top: 14px;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 10px;
   border-top: 1px solid var(--border-subtle);
 }
 
 .doc-chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 999px;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 7px;
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: var(--fg);
-  background: color-mix(in srgb, var(--k) 10%, var(--card));
-  border: 1px solid color-mix(in srgb, var(--k) 30%, var(--border));
-  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  letter-spacing: -0.01em;
+  color: var(--fg-muted);
+  background: color-mix(in srgb, var(--k) 8%, var(--bg-subtle));
+  border: 1px solid color-mix(in srgb, var(--k) 24%, var(--border));
+  transition: transform 0.14s ease, color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+  white-space: nowrap;
 }
-
 .doc-chip:hover {
-  background: color-mix(in srgb, var(--k) 20%, var(--card));
+  color: var(--fg);
+  background: color-mix(in srgb, var(--k) 18%, var(--card));
   border-color: var(--k);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--k) 28%, transparent);
+  transform: translateY(-1px);
   text-decoration: none;
 }
-
-.chip-icon {
-  font-size: 14px;
-  line-height: 1;
+.doc-chip .tier-dot {
+  width: 6px;
+  height: 6px;
 }
-
-.chip-name {
-  letter-spacing: -0.01em;
-}
-
-.chip-badge {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--k) 18%, transparent);
-  color: var(--k);
-}
-
-.chip-arrow {
-  width: 12px;
-  height: 12px;
-  stroke: var(--k);
-  stroke-width: 2.2;
-  fill: none;
-  transition: transform 0.18s ease;
-}
-
-.doc-chip:hover .chip-arrow {
-  transform: translateX(2px);
-}
+.chip-short { display: none; }
 
 .chip-other {
   --k: var(--accent);
   background: var(--bg-subtle);
   border-color: var(--border);
 }
-
 .chip-other:hover {
   background: color-mix(in srgb, var(--accent) 12%, var(--card));
   border-color: var(--accent);
 }
 
-/* Empty Search Results State */
+/* High-Density List View */
+.topics-container.view-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.topics-container.view-list .topic-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.topics-container.view-list .card-main {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.topics-container.view-list .card-meta {
+  order: 2;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.topics-container.view-list .topic-dir,
+.topics-container.view-list .status-pill,
+.topics-container.view-list .topic-desc {
+  display: none;
+}
+.topics-container.view-list h2.topic-title {
+  order: 1;
+  font-size: 14.5px;
+  min-width: 0;
+}
+.topics-container.view-list .topic-docs-bar {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  gap: 4px;
+  flex-shrink: 0;
+  justify-content: flex-end;
+}
+.topics-container.view-list .doc-chip {
+  padding: 3px 7px;
+  font-size: 11.5px;
+  min-width: 48px;
+  justify-content: center;
+}
+.topics-container.view-list .chip-full { display: none; }
+.topics-container.view-list .chip-short { display: inline; }
+
+/* Empty State & Footer */
 .empty-state {
   display: none;
   text-align: center;
-  padding: 60px 20px;
+  padding: 48px 20px;
   background: var(--card);
   border: 1px dashed var(--border);
-  border-radius: 18px;
-  margin-top: 20px;
+  border-radius: 14px;
+  margin-top: 14px;
 }
-
 .empty-icon {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 16px;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
   stroke: var(--fg-subtle);
   fill: none;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
 }
+.empty-title { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+.empty-desc { color: var(--fg-muted); font-size: 13.5px; margin: 0 0 16px; }
 
-.empty-title {
-  font-size: 18px;
-  font-weight: 700;
-  margin: 0 0 6px;
-  color: var(--fg);
-}
-
-.empty-desc {
+.site-footer {
+  margin: 36px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
   color: var(--fg-muted);
-  font-size: 14.5px;
-  margin: 0 0 20px;
+  font-size: 13px;
 }
 
-/* Floating Back-To-Top Button */
+/* Floating Back-To-Top */
 .back-to-top {
   position: fixed;
-  bottom: 28px;
-  right: 28px;
+  bottom: 24px;
+  right: 24px;
   z-index: 90;
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--fg);
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 9px 16px;
+  padding: 8px 14px;
   box-shadow: var(--shadow-hover);
   cursor: pointer;
   display: none;
   align-items: center;
-  gap: 6px;
-  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  gap: 5px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
+.back-to-top:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+.back-to-top svg { display: block; }
 
-.back-to-top:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.back-to-top svg {
-  display: block;
-}
-
-/* Responsive Breakpoints */
-@media (max-width: 900px) {
-  .roadmap-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Responsive */
+@media (max-width: 960px) {
+  .nav-sources-link { display: none; }
+  .sidebar,
+  .sidebar-collapsed .sidebar {
+    position: fixed;
+    top: 51px;
+    left: 0;
+    bottom: 0;
+    height: auto;
+    width: 272px;
+    padding: 14px 12px 24px;
+    border-right: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow-hover);
+    z-index: 95;
+    opacity: 1;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    pointer-events: none;
+    transition: transform 0.2s ease;
   }
+  .mobile-sidebar-open .sidebar {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+  .mobile-sidebar-open .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 51px 0 0 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 90;
+  }
+  .topics-container.view-list .topic-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .topics-container.view-list .card-main { width: 100%; justify-content: space-between; }
+  .topics-container.view-list .topic-docs-bar { justify-content: flex-start; }
 }
 
 @media (max-width: 680px) {
-  .nav-inner {
-    padding: 8px 14px;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-  }
-  .nav-select-wrap {
-    order: 3;
-    max-width: 100%;
-    width: 100%;
-  }
-  main {
-    padding: 24px 16px 72px;
-  }
-  h1 {
-    font-size: 26px;
-  }
-  .lead {
-    font-size: 15.5px;
-  }
-  .topic-card {
-    padding: 20px 18px;
-    border-radius: 14px;
-    scroll-margin-top: 96px;
-  }
-  .roadmap-grid {
-    grid-template-columns: 1fr;
-  }
-  .doc-chip {
-    padding: 5px 12px;
-    font-size: 13px;
-  }
-  .back-to-top {
-    bottom: 20px;
-    right: 20px;
-    padding: 8px 12px;
-    font-size: 12px;
-  }
-  .back-to-top span.btt-text {
-    display: none;
-  }
+  .nav-inner { padding: 8px 14px; gap: 8px; }
+  main { padding: 16px 14px 64px; }
+  h1 { font-size: 21px; }
+  .topics-container { grid-template-columns: 1fr; }
+  .topic-card { padding: 14px 15px; scroll-margin-top: 66px; }
+  .search-kbd { display: none; }
+  .back-to-top { bottom: 16px; right: 16px; padding: 8px 11px; }
+  .back-to-top .btt-text { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    transition: none !important;
-    animation: none !important;
-  }
+  *, ::before, ::after { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
 <body>
+<svg style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></symbol>
+  </defs>
+</svg>
 <a href="#topics-list" class="skip-link">본문 바로가기</a>
 
-<!-- Consolidated Single-Row Sticky Navigation Bar -->
 <header class="sticky-navbar" id="navbar">
   <div class="nav-inner">
     <div class="nav-left">
-      <a href="#" class="nav-brand" aria-label="개념 설명 문서 맨 위로 이동">
-        <span class="nav-brand-badge">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-        </span>
-        개념 설명 문서
+      <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="주제 목차 사이드바 열기/접기" aria-controls="sidebar" aria-expanded="true" title="목차 열기/접기 ([)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <a href="#" class="nav-brand" aria-label="지식 라이브러리 맨 위로 이동">
+        <svg class="brand-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg>
+        지식 라이브러리
       </a>
     </div>
 
-    <!-- Topic Jump Select Box -->
-    <div class="nav-select-wrap">
-      <svg class="nav-select-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-      <select class="nav-select" id="nav-topic-select" aria-label="주제 바로가기">
-        <option value="">주제 바로가기 (전체 12개)...</option><option value="t-agent-goal-eval">🎯 에이전트 목표·평가 기준 가이드 (5개)</option><option value="t-agent-second-brain">🧠 에이전트 세컨드 브레인 (5개)</option><option value="t-agentgateway">🚪 agentgateway 가이드 (5개)</option><option value="t-ai-agent-system">🤖 AI 에이전트 시스템 가이드 (5개)</option><option value="t-aside">🧭 Aside (aside) (5개)</option><option value="t-ego-lite">🪞 ego(lite) (ego-lite) (5개)</option><option value="t-git-basics">📦 git 기초 (git-basics) (2개)</option><option value="t-hermes-agent">🪽 Hermes Agent 가이드 (5개)</option><option value="t-opensandbox">🏖️ OpenSandbox (5개)</option><option value="t-orca">🐋 Orca 가이드 (5개)</option><option value="t-paseo">🎛️ Paseo (paseo) (5개)</option><option value="t-web-server">🌐 웹 서버 (web-server) (2개)</option>
-      </select>
-      <svg class="nav-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-    </div>
-
     <div class="nav-right">
+      <a href="sources.html" class="nav-sources-link">공식 출처 목록</a>
       <div class="theme-switch" role="group" aria-label="화면 테마 선택">
-        <button type="button" data-t="auto" aria-pressed="false" title="시스템 테마 연동"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>자동</button>
-        <button type="button" data-t="light" aria-pressed="false" title="라이트 모드 고정"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>라이트</button>
-        <button type="button" data-t="dark" aria-pressed="false" title="다크 모드 고정"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>다크</button>
+        <button type="button" data-t="auto" aria-pressed="false" title="시스템 테마 연동"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>자동</button>
+        <button type="button" data-t="light" aria-pressed="false" title="라이트 모드 고정"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>라이트</button>
+        <button type="button" data-t="dark" aria-pressed="false" title="다크 모드 고정"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>다크</button>
       </div>
     </div>
   </div>
 </header>
 
-<main>
-<div class="site-header">
-  <div class="hero-title-area">
-    <h1>개념 설명 문서</h1>
-    <p class="lead">어려운 기술 개념을 누구나 쉽게 이해할 수 있는 한국어 설명서 모음입니다. 처음 접하신다면 쉬운 설명부터 시작하고, 목적과 학습 단계에 맞는 깊이의 문서를 선택해 보세요.</p>
-    <div class="stats-bar">
-      <span class="stat-item"><strong>주제 12개</strong> 등록됨</span>
-      <span class="stat-bullet">·</span>
-      <span class="stat-item"><strong>총 54개 산출물</strong> 열람 가능</span>
-      <span class="stat-bullet">·</span>
-      <span class="stat-item">5단계 표준 규격 (쉬운 설명 ~ 완전 가이드)</span>
-    </div>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar" aria-label="주제 목차">
+  <div class="sb-header">
+    <span class="sb-title">주제 목차 (12)</span>
+    <button type="button" class="sb-collapse-btn" id="sb-groups-toggle">모두 접기</button>
   </div>
-</div>
+  <nav class="sb-nav" aria-label="카테고리별 주제 목록">
+    <details class="sb-group" open><summary class="sb-group-title"><svg class="sb-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg><span>AI 에이전트</span><span class="sb-group-cnt">4</span></summary><ul class="sb-list"><li><a class="sb-item" href="#t-agent-goal-eval" data-target="t-agent-goal-eval" data-cat="agent"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">에이전트 목표·평가 기준 가이드</span><span class="sb-cnt">5</span></a></li><li><a class="sb-item" href="#t-agent-second-brain" data-target="t-agent-second-brain" data-cat="agent"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">에이전트 세컨드 브레인</span><span class="sb-cnt">5</span></a></li><li><a class="sb-item" href="#t-ai-agent-system" data-target="t-ai-agent-system" data-cat="agent"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">AI 에이전트 시스템 가이드</span><span class="sb-cnt">5</span></a></li><li><a class="sb-item" href="#t-hermes-agent" data-target="t-hermes-agent" data-cat="agent"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">Hermes Agent 가이드</span><span class="sb-cnt">5</span></a></li></ul></details><details class="sb-group" open><summary class="sb-group-title"><svg class="sb-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg><span>도구 · 인프라</span><span class="sb-group-cnt">6</span></summary><ul class="sb-list"><li><a class="sb-item" href="#t-agentgateway" data-target="t-agentgateway" data-cat="infra"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">agentgateway 가이드</span><span class="sb-cnt">5</span></a></li><li><a class="sb-item" href="#t-aside" data-target="t-aside" data-cat="infra"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">Aside (aside)</span><span class="sb-cnt">5</span></a></li><li><a class="sb-item" href="#t-ego-lite" data-target="t-ego-lite" data-cat="infra"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">ego(lite) (ego-lite)</span><span class="sb-cnt">5</span></a></li><li><a class="sb-item" href="#t-opensandbox" data-target="t-opensandbox" data-cat="infra"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">OpenSandbox</span><span class="sb-cnt">5</span></a></li><li><a class="sb-item" href="#t-orca" data-target="t-orca" data-cat="infra"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">Orca 가이드</span><span class="sb-cnt">5</span></a></li><li><a class="sb-item" href="#t-paseo" data-target="t-paseo" data-cat="infra"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">Paseo (paseo)</span><span class="sb-cnt">5</span></a></li></ul></details><details class="sb-group" open><summary class="sb-group-title"><svg class="sb-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg><span>개발 기초</span><span class="sb-group-cnt">2</span></summary><ul class="sb-list"><li><a class="sb-item" href="#t-git-basics" data-target="t-git-basics" data-cat="basics"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">git 기초 (git-basics)</span><span class="sb-cnt">2</span></a></li><li><a class="sb-item" href="#t-web-server" data-target="t-web-server" data-cat="basics"><span class="sb-dot" aria-hidden="true"></span><span class="sb-label">웹 서버 (web-server)</span><span class="sb-cnt">2</span></a></li></ul></details>
+  </nav>
+  <div class="sb-footer">
+    <a href="sources.html"><span>공식 출처 목록</span><span aria-hidden="true">→</span></a>
+  </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
-<!-- 5-Step Roadmap / Interactive Learning Guide -->
-<section class="roadmap-section" aria-label="문서 5단계 구성 안내">
-  <div class="roadmap-header">
-    <div class="roadmap-title">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-      문서 5단계 가이드 체계
-    </div>
-    <span class="roadmap-hint">카드를 클릭하면 해당 형식의 문서만 빠르게 모아볼 수 있습니다</span>
+<main>
+<section class="site-header">
+  <div>
+    <h1>지식 라이브러리</h1>
+    <p class="lead">원하는 주제를 고르고, 쉬운 설명부터 완전 가이드까지 목적에 맞는 깊이로 읽어보세요.</p>
   </div>
-  <div class="roadmap-grid">
-    <button type="button" class="roadmap-step step-easy" data-tier="easy"><div class="step-top"><span class="step-badge">입문</span><span class="step-icon">🌱</span></div><span class="step-name">쉬운 설명</span><span class="step-desc">그림 한 장, 처음 보는 사람용</span></button><button type="button" class="roadmap-step step-overview" data-tier="overview"><div class="step-top"><span class="step-badge">요약</span><span class="step-icon">⚡</span></div><span class="step-name">한눈에 보기</span><span class="step-desc">1분 요약, 핵심 전체 조망</span></button><button type="button" class="roadmap-step step-essentials" data-tier="essentials"><div class="step-top"><span class="step-badge">핵심</span><span class="step-icon">🔑</span></div><span class="step-name">필수판</span><span class="step-desc">꼭 알아야 할 핵심만</span></button><button type="button" class="roadmap-step step-playbook" data-tier="playbook"><div class="step-top"><span class="step-badge">실습</span><span class="step-icon">🛠️</span></div><span class="step-name">활용편</span><span class="step-desc">따라 하며 익히는 실습 10개</span></button><button type="button" class="roadmap-step step-guide" data-tier="guide"><div class="step-top"><span class="step-badge">마스터</span><span class="step-icon">📖</span></div><span class="step-name">완전 가이드</span><span class="step-desc">개념부터 전 장 완전 수록</span></button>
+  <div class="header-meta">
+    <span>주제 <strong>12</strong> · 산출물 <strong>54</strong></span>
+    <a class="sources-pill" href="sources.html">공식 출처 목록 →</a>
   </div>
 </section>
 
-<!-- Search & Filtering Toolbar -->
-<div class="toolbar" role="search" aria-label="문서 검색">
-  <div class="search-container">
-    <div class="search-input-wrap">
-      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input id="q" class="search-input" type="search" placeholder="주제, 명령어, 키워드 검색 (예: git, push, commit, orca, 서버)" aria-label="개념 문서 검색" autocomplete="off" spellcheck="false">
+<!-- Single-Row Search, Category, Sort & View Controls -->
+<section class="controls-panel" role="search" aria-label="문서 탐색 도구">
+  <div class="search-input-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <input id="q" class="search-input" type="search" placeholder="주제, 명령어, 키워드 검색 (예: git push, mcp, 보안)" aria-label="개념 문서 검색" autocomplete="off" spellcheck="false">
+    <kbd class="search-kbd" aria-hidden="true">/</kbd>
+  </div>
+  <div class="cat-tabs" role="group" aria-label="카테고리 필터">
+    <button type="button" class="cat-tab" data-cat="all" aria-pressed="true">전체 <span class="tab-cnt">12</span></button><button type="button" class="cat-tab" data-cat="agent" aria-pressed="false">AI 에이전트 <span class="tab-cnt">4</span></button><button type="button" class="cat-tab" data-cat="infra" aria-pressed="false">도구 · 인프라 <span class="tab-cnt">6</span></button><button type="button" class="cat-tab" data-cat="basics" aria-pressed="false">개발 기초 <span class="tab-cnt">2</span></button>
+  </div>
+  <div class="controls-actions">
+    <div class="seg-switch" role="group" aria-label="정렬 기준">
+      <button type="button" data-sort="name" aria-pressed="true">이름순</button>
+      <button type="button" data-sort="updated" aria-pressed="false">최신순</button>
+    </div>
+    <div class="seg-switch" role="group" aria-label="보기 방식">
+      <button type="button" data-view="grid" aria-pressed="true" title="카드 보기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>카드</button>
+      <button type="button" data-view="list" aria-pressed="false" title="1줄 리스트 보기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>리스트</button>
     </div>
   </div>
-</div>
+</section>
 
 <div class="results-status">
   <span id="count" aria-live="polite">전체 12개 주제</span>
+  <button type="button" class="reset-btn" id="reset-filter" hidden>필터 초기화</button>
 </div>
 
-<!-- Topics List -->
 <div class="topics-container" id="topics-list">
-  <article class="topic-card" id="t-agent-goal-eval" data-q="에이전트 목표·평가 기준 가이드 ai 에이전트 1개 또는 여러 개에 일을 맡길 때 목표와 완료·평가 기준을 어떻게 쓰고, 실행에 걸고, 채점하고, 기준을 속이는 행동을 막는지를 anthropic·openai·google 공식 문서로 정리한 한국어 교재입니다. 프로그래밍을 모르는 사람도 읽을 수 있게 썼습니다. agent-goal-eval easy overview essentials playbook guide 에이전트 목표·평가 기준 쉬운 설명 — 고등학생도 이해하는 그림 한 장 에이전트 목표·평가 기준 한눈에 보기 에이전트 목표·평가 기준 필수판 — 꼭 알아야 할 것만 에이전트 목표·평가 기준 활용편 — 지시문·기준·평가 따라 만들기 에이전트 목표·평가 기준 완전 가이드 — 일을 맡길 때 무엇을 성공으로 볼 것인가" data-tiers="easy overview essentials playbook guide"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">🎯 /agent-goal-eval</span><h2 class="topic-title">에이전트 목표·평가 기준 가이드</h2><span class="status-pill status-complete">✓ 5종 완비</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-11-10 갱신</time></header><p class="topic-desc">AI 에이전트 1개 또는 여러 개에 일을 맡길 때 목표와 완료·평가 기준을 어떻게 쓰고, 실행에 걸고, 채점하고, 기준을 속이는 행동을 막는지를 Anthropic·OpenAI·Google 공식 문서로 정리한 한국어 교재입니다. 프로그래밍을 모르는 사람도 읽을 수 있게 썼습니다.</p><div class="topic-docs-bar" role="list" aria-label="에이전트 목표·평가 기준 가이드 문서 목록"><a class="doc-chip chip-easy" href="agent-goal-eval/agent-goal-eval-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: 심부름 쪽지·스스로 멈추는 에이전트·누가 봐도 같은 판정·나눠 맡기기·채점 셋·시험만 잘 보는 꾀 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="agent-goal-eval/agent-goal-eval-overview.html" data-tier="overview" title="한눈에 보기 (요약): 목표·성공 기준·완료 조건·위임서·채점기·평가 세트·속이기 방지 8가지 요점을 한 장으로 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-essentials" href="agent-goal-eval/agent-goal-eval-essentials.html" data-tier="essentials" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본 (생성물)"><span class="chip-icon" aria-hidden="true">🔑</span><span class="chip-name">필수판</span><span class="chip-badge">핵심</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-playbook" href="agent-goal-eval/agent-goal-eval-playbook.html" data-tier="playbook" title="활용편 (실습): 시작 준비 + 지시문 쓰기부터 기준 속이기 점검까지 실습 10개 (생성물)"><span class="chip-icon" aria-hidden="true">🛠️</span><span class="chip-name">활용편</span><span class="chip-badge">실습</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-guide" href="agent-goal-eval/agent-goal-eval-guide.html" data-tier="guide" title="완전 가이드 (마스터): 왜 기준이 필요한가부터 채점기·평가 세트·리워드 해킹·용어집·참고 자료까지 11장 (생성물)"><span class="chip-icon" aria-hidden="true">📖</span><span class="chip-name">완전 가이드</span><span class="chip-badge">마스터</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article><article class="topic-card" id="t-agent-second-brain" data-q="에이전트 세컨드 브레인 개인 일·회사 일을 맡기는 ai 에이전트 팀이 모두 같은 목표와 맥락으로 일하도록, 팀이 함께 읽고 쓰는 공용 기억(세컨드 브레인)을 설계하고 만드는 법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명합니다. claude code 의 claude.md·스킬·메모리·서브에이전트·에이전트 팀을 중심으로 씁니다. agent-second-brain easy overview essentials playbook guide 에이전트 세컨드 브레인 쉬운 설명 — 고등학생도 이해하는 그림 한 장 에이전트 세컨드 브레인 한눈에 보기 에이전트 세컨드 브레인 필수판 — 꼭 알아야 할 것만 에이전트 세컨드 브레인 활용편 — 따라 하기 에이전트 세컨드 브레인 완전 가이드 — 팀 전체가 같은 목표와 맥락으로 일하기" data-tiers="easy overview essentials playbook guide"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">🧠 /agent-second-brain</span><h2 class="topic-title">에이전트 세컨드 브레인</h2><span class="status-pill status-complete">✓ 5종 완비</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-11-10 갱신</time></header><p class="topic-desc">개인 일·회사 일을 맡기는 AI 에이전트 팀이 모두 같은 목표와 맥락으로 일하도록, 팀이 함께 읽고 쓰는 공용 기억(세컨드 브레인)을 설계하고 만드는 법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명합니다. Claude Code 의 CLAUDE.md·스킬·메모리·서브에이전트·에이전트 팀을 중심으로 씁니다.</p><div class="topic-docs-bar" role="list" aria-label="에이전트 세컨드 브레인 문서 목록"><a class="doc-chip chip-easy" href="agent-second-brain/agent-second-brain-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="agent-second-brain/agent-second-brain-overview.html" data-tier="overview" title="한눈에 보기 (요약): 왜 필요한가와 다섯 층 구조를 한 장에 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-essentials" href="agent-second-brain/agent-second-brain-essentials.html" data-tier="essentials" title="필수판 (핵심): 장마다 꼭 볼 소절만 (생성물)"><span class="chip-icon" aria-hidden="true">🔑</span><span class="chip-name">필수판</span><span class="chip-badge">핵심</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-playbook" href="agent-second-brain/agent-second-brain-playbook.html" data-tier="playbook" title="활용편 (실습): 시작 준비 + 실습 10개 (생성물)"><span class="chip-icon" aria-hidden="true">🛠️</span><span class="chip-name">활용편</span><span class="chip-badge">실습</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-guide" href="agent-second-brain/agent-second-brain-guide.html" data-tier="guide" title="완전 가이드 (마스터): 컨텍스트 한계부터 개인 팀·회사 팀 운영까지 11장 (생성물)"><span class="chip-icon" aria-hidden="true">📖</span><span class="chip-name">완전 가이드</span><span class="chip-badge">마스터</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article><article class="topic-card" id="t-agentgateway" data-q="agentgateway 가이드 ai 에이전트가 llm · 도구(mcp) · 다른 에이전트(a2a)와 주고받는 통신을 한곳으로 모아 보안·비용·관측을 붙이는 오픈 소스 게이트웨이 agentgateway 를, 프로그래밍을 모르는 사람도 따라올 수 있게 설명하는 한국어 가이드입니다. 독립 실행형과 쿠버네티스 두 배포 방식을 모두 다룹니다. agentgateway easy overview essentials playbook guide agentgateway 쉬운 설명 — 고등학생도 이해하는 그림 한 장 agentgateway 한눈에 보기 agentgateway 필수판 — 꼭 알아야 할 것만 agentgateway 활용편 — 따라 하기 agentgateway 완전 가이드 — ai 에이전트 · 도구 · llm 사이의 문지기" data-tiers="easy overview essentials playbook guide"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">🚪 /agentgateway</span><h2 class="topic-title">agentgateway 가이드</h2><span class="status-pill status-complete">✓ 5종 완비</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-12-30 갱신</time></header><p class="topic-desc">AI 에이전트가 LLM · 도구(MCP) · 다른 에이전트(A2A)와 주고받는 통신을 한곳으로 모아 보안·비용·관측을 붙이는 오픈 소스 게이트웨이 agentgateway 를, 프로그래밍을 모르는 사람도 따라올 수 있게 설명하는 한국어 가이드입니다. 독립 실행형과 쿠버네티스 두 배포 방식을 모두 다룹니다.</p><div class="topic-docs-bar" role="list" aria-label="agentgateway 가이드 문서 목록"><a class="doc-chip chip-easy" href="agentgateway/agentgateway-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: AI 비서의 대화 상대·문이 없을 때·문지기·세 갈래 길·문지기가 하는 일·도구함 묶기·세우는 두 방법 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="agentgateway/agentgateway-overview.html" data-tier="overview" title="한눈에 보기 (요약): agentgateway 가 무엇이고 무엇을 해 주는지, 두 배포 방식의 차이를 한 장으로 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-essentials" href="agentgateway/agentgateway-essentials.html" data-tier="essentials" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본 (생성물)"><span class="chip-icon" aria-hidden="true">🔑</span><span class="chip-name">필수판</span><span class="chip-badge">핵심</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-playbook" href="agentgateway/agentgateway-playbook.html" data-tier="playbook" title="활용편 (실습): 시작 준비 + 첫 LLM 연결부터 MCP 묶기·가상 키·프롬프트 가드·막힘 해결까지 실습 10개 (생성물)"><span class="chip-icon" aria-hidden="true">🛠️</span><span class="chip-name">활용편</span><span class="chip-badge">실습</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-guide" href="agentgateway/agentgateway-guide.html" data-tier="guide" title="완전 가이드 (마스터): 소개 · 독립 실행형 14장 · 쿠버네티스 14장 · 레퍼런스 3장, 모두 32장 (생성물)"><span class="chip-icon" aria-hidden="true">📖</span><span class="chip-name">완전 가이드</span><span class="chip-badge">마스터</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article><article class="topic-card" id="t-ai-agent-system" data-q="ai 에이전트 시스템 가이드 ai 에이전트 시스템을 직접 설계할 수 있도록 llm·도구·mcp·스킬·메모리·rag·실행 제어·멀티 에이전트·프레임워크·보안 운영을 특정 벤더에 치우치지 않고 개념 간 관계 중심으로 설명하는 한국어 교재입니다. 프로그래밍을 모르는 사람도 읽을 수 있게 썼습니다. ai-agent-system easy overview essentials playbook guide ai 에이전트 쉬운 설명 — 고등학생도 이해하는 그림 한 장 ai 에이전트 시스템 한눈에 보기 ai 에이전트 시스템 필수판 — 꼭 알아야 할 것만 ai 에이전트 시스템 활용편 — 설계 따라 하기 ai 에이전트 시스템 완전 가이드 — 설계를 위한 핵심 개념" data-tiers="easy overview essentials playbook guide"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">🤖 /ai-agent-system</span><h2 class="topic-title">AI 에이전트 시스템 가이드</h2><span class="status-pill status-complete">✓ 5종 완비</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-11-10 갱신</time></header><p class="topic-desc">AI 에이전트 시스템을 직접 설계할 수 있도록 LLM·도구·MCP·스킬·메모리·RAG·실행 제어·멀티 에이전트·프레임워크·보안 운영을 특정 벤더에 치우치지 않고 개념 간 관계 중심으로 설명하는 한국어 교재입니다. 프로그래밍을 모르는 사람도 읽을 수 있게 썼습니다.</p><div class="topic-docs-bar" role="list" aria-label="AI 에이전트 시스템 가이드 문서 목록"><a class="doc-chip chip-easy" href="ai-agent-system/ai-agent-system-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: 말상대와 비서·일하는 고리·도구·MCP·기억과 책장·정해진 길·팀·안전장치 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="ai-agent-system/ai-agent-system-overview.html" data-tier="overview" title="한눈에 보기 (요약): 에이전트의 구성·층 관계·운영 3축과 설계 순서를 한 장으로 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-essentials" href="ai-agent-system/ai-agent-system-essentials.html" data-tier="essentials" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본 (생성물)"><span class="chip-icon" aria-hidden="true">🔑</span><span class="chip-name">필수판</span><span class="chip-badge">핵심</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-playbook" href="ai-agent-system/ai-agent-system-playbook.html" data-tier="playbook" title="활용편 (실습): 코드 없이 하는 설계 실습: 시작 준비 + 에이전트 필요 판정부터 보안 점검까지 10개 (생성물)"><span class="chip-icon" aria-hidden="true">🛠️</span><span class="chip-name">활용편</span><span class="chip-badge">실습</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-guide" href="ai-agent-system/ai-agent-system-guide.html" data-tier="guide" title="완전 가이드 (마스터): LLM 기본부터 실전 설계 사례 4가지·개념 비교 총정리·용어집·참고 자료까지 14장 (생성물)"><span class="chip-icon" aria-hidden="true">📖</span><span class="chip-name">완전 가이드</span><span class="chip-badge">마스터</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article><article class="topic-card" id="t-aside" data-q="aside (aside) 부탁한 일을 대신 해 주는 ai 브라우저 aside 를 설치부터 작업 맡기기·비밀번호·권한·요금까지 프로그래밍을 모르는 사람도 따라 할 수 있게 설명합니다. aside easy overview essentials playbook guide aside 쉬운 설명 — 고등학생도 이해하는 그림 한 장 aside 한눈에 보기 aside 필수판 — 꼭 알아야 할 것만 aside 활용편 — 따라 하기 aside 완전 가이드 — 일을 대신 해 주는 ai 브라우저" data-tiers="easy overview essentials playbook guide"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">🧭 /aside</span><h2 class="topic-title">Aside (aside)</h2><span class="status-pill status-complete">✓ 5종 완비</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-11-09 갱신</time></header><p class="topic-desc">부탁한 일을 대신 해 주는 AI 브라우저 Aside 를 설치부터 작업 맡기기·비밀번호·권한·요금까지 프로그래밍을 모르는 사람도 따라 할 수 있게 설명합니다.</p><div class="topic-docs-bar" role="list" aria-label="Aside (aside) 문서 목록"><a class="doc-chip chip-easy" href="aside/aside-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="aside/aside-overview.html" data-tier="overview" title="한눈에 보기 (요약): 입구 3개·작업 조절·금고·요금을 한 장으로 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-essentials" href="aside/aside-essentials.html" data-tier="essentials" title="필수판 (핵심): 장마다 꼭 볼 소절만 (생성물)"><span class="chip-icon" aria-hidden="true">🔑</span><span class="chip-name">필수판</span><span class="chip-badge">핵심</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-playbook" href="aside/aside-playbook.html" data-tier="playbook" title="활용편 (실습): 시작 준비 + 실습 10개 (생성물)"><span class="chip-icon" aria-hidden="true">🛠️</span><span class="chip-name">활용편</span><span class="chip-badge">실습</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-guide" href="aside/aside-guide.html" data-tier="guide" title="완전 가이드 (마스터): 소개부터 문제 해결·부록까지 12장 (생성물)"><span class="chip-icon" aria-hidden="true">📖</span><span class="chip-name">완전 가이드</span><span class="chip-badge">마스터</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article><article class="topic-card" id="t-ego-lite" data-q="ego(lite) (ego-lite) 나와 ai 에이전트가 함께 쓰는 브라우저 ego(lite)가 무엇이고, 어떻게 설치·연결해서 웹 작업을 맡기는지를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다. ego-lite easy overview essentials playbook guide ego(lite) 쉬운 설명 — 고등학생도 이해하는 그림 한 장 ego(lite) 한눈에 보기 ego(lite) 필수판 — 꼭 알아야 할 것만 ego(lite) 활용편 — 따라 하기 ego(lite) 완전 가이드 — ai 에이전트와 함께 쓰는 브라우저" data-tiers="easy overview essentials playbook guide"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">🪞 /ego-lite</span><h2 class="topic-title">ego(lite) (ego-lite)</h2><span class="status-pill status-complete">✓ 5종 완비</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-11-09 갱신</time></header><p class="topic-desc">나와 AI 에이전트가 함께 쓰는 브라우저 ego(lite)가 무엇이고, 어떻게 설치·연결해서 웹 작업을 맡기는지를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.</p><div class="topic-docs-bar" role="list" aria-label="ego(lite) (ego-lite) 문서 목록"><a class="doc-chip chip-easy" href="ego-lite/ego-lite-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장, 장면 7개 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="ego-lite/ego-lite-overview.html" data-tier="overview" title="한눈에 보기 (요약): 개념 4가지·시작 4걸음·에이전트별 연결 표 한 장 요약 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-essentials" href="ego-lite/ego-lite-essentials.html" data-tier="essentials" title="필수판 (핵심): 장마다 꼭 볼 소절만 (생성물, 완전 가이드에서 자동 추출)"><span class="chip-icon" aria-hidden="true">🔑</span><span class="chip-name">필수판</span><span class="chip-badge">핵심</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-playbook" href="ego-lite/ego-lite-playbook.html" data-tier="playbook" title="활용편 (실습): 시작 준비 + 실습 10개 (생성물)"><span class="chip-icon" aria-hidden="true">🛠️</span><span class="chip-name">활용편</span><span class="chip-badge">실습</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-guide" href="ego-lite/ego-lite-guide.html" data-tier="guide" title="완전 가이드 (마스터): 설치·Space·스냅샷·ego-browser·에이전트별 연결·비교, 9장 (생성물)"><span class="chip-icon" aria-hidden="true">📖</span><span class="chip-name">완전 가이드</span><span class="chip-badge">마스터</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article><article class="topic-card" id="t-git-basics" data-q="git 기초 (git-basics) git이 무엇인지와 꼭 필요한 명령어(add → commit → push)를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다. git-basics easy overview git 쉬운 설명 — 고등학생도 이해하는 그림 한 장 git 한눈에 보기 — 개념과 add → push" data-tiers="easy overview"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">📦 /git-basics</span><h2 class="topic-title">git 기초 (git-basics)</h2><span class="status-pill status-partial">2종 준비됨</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-11-09 갱신</time></header><p class="topic-desc">git이 무엇인지와 꼭 필요한 명령어(add → commit → push)를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.</p><div class="topic-docs-bar" role="list" aria-label="git 기초 (git-basics) 문서 목록"><a class="doc-chip chip-easy" href="git-basics/git-basics-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="git-basics/git-basics-overview.html" data-tier="overview" title="한눈에 보기 (요약): git 개념과 add → commit → push 한 장 요약 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article><article class="topic-card" id="t-hermes-agent" data-q="hermes agent 가이드 nous research 의 hermes agent(쓸수록 스스로 배우는 ai 에이전트) 사용법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·한눈에 보기부터 완전 가이드까지 5종입니다. hermes-agent easy overview essentials playbook guide hermes agent 쉬운 설명 — 고등학생도 이해하는 그림 한 장 hermes agent 한눈에 보기 hermes agent 필수판 — 꼭 알아야 할 것만 hermes agent 활용편 — 따라 하기 hermes agent 완전 가이드 — 스스로 배우는 ai 에이전트" data-tiers="easy overview essentials playbook guide"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">🪽 /hermes-agent</span><h2 class="topic-title">Hermes Agent 가이드</h2><span class="status-pill status-complete">✓ 5종 완비</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-11-09 갱신</time></header><p class="topic-desc">Nous Research 의 Hermes Agent(쓸수록 스스로 배우는 AI 에이전트) 사용법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·한눈에 보기부터 완전 가이드까지 5종입니다.</p><div class="topic-docs-bar" role="list" aria-label="Hermes Agent 가이드 문서 목록"><a class="doc-chip chip-easy" href="hermes-agent/hermes-agent-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: 손발 있는 AI·기억 공책·요령 카드·메신저·알람·안전장치 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="hermes-agent/hermes-agent-overview.html" data-tier="overview" title="한눈에 보기 (요약): 무엇이고, 어떻게 시작하고, 막히면 무엇을 볼지 한 장으로 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-essentials" href="hermes-agent/hermes-agent-essentials.html" data-tier="essentials" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본 (생성물)"><span class="chip-icon" aria-hidden="true">🔑</span><span class="chip-name">필수판</span><span class="chip-badge">핵심</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-playbook" href="hermes-agent/hermes-agent-playbook.html" data-tier="playbook" title="활용편 (실습): 시작 준비 + 첫 결과부터 Telegram·예약 작업·막힘 해결까지 실습 10개 (생성물)"><span class="chip-icon" aria-hidden="true">🛠️</span><span class="chip-name">활용편</span><span class="chip-badge">실습</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-guide" href="hermes-agent/hermes-agent-guide.html" data-tier="guide" title="완전 가이드 (마스터): 설치·CLI·설정·도구·기억·스킬·자동화·메신저·안전장치·FAQ 11장 (생성물)"><span class="chip-icon" aria-hidden="true">📖</span><span class="chip-name">완전 가이드</span><span class="chip-badge">마스터</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article><article class="topic-card" id="t-opensandbox" data-q="opensandbox ai 에이전트가 코드를 실행하고 명령을 내리고 파일·브라우저를 다루는 일을 내 인프라의 격리된 환경(샌드박스)에서 하게 해 주는 오픈소스 런타임 opensandbox 를, 프로그래밍을 모르는 사람도 따라올 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·한눈에 보기부터 완전 가이드까지 5종입니다. opensandbox easy overview essentials playbook guide opensandbox 쉬운 설명 — ai 를 위한 안전한 연습실 opensandbox 한눈에 보기 opensandbox 필수판 — 꼭 알아야 할 것만 opensandbox 활용편 — 따라 하기 opensandbox 완전 가이드 — 구조 · 사용법 · 운영" data-tiers="easy overview essentials playbook guide"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">🏖️ /opensandbox</span><h2 class="topic-title">OpenSandbox</h2><span class="status-pill status-complete">✓ 5종 완비</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-12-30 갱신</time></header><p class="topic-desc">AI 에이전트가 코드를 실행하고 명령을 내리고 파일·브라우저를 다루는 일을 내 인프라의 격리된 환경(샌드박스)에서 하게 해 주는 오픈소스 런타임 OpenSandbox 를, 프로그래밍을 모르는 사람도 따라올 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·한눈에 보기부터 완전 가이드까지 5종입니다.</p><div class="topic-docs-bar" role="list" aria-label="OpenSandbox 문서 목록"><a class="doc-chip chip-easy" href="opensandbox/opensandbox-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: AI 가 컴퓨터를 만진다·연습실(샌드박스)·세 갈래 길·방의 일생·열쇠는 문지기가·노트북에서 서버 무리까지 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="opensandbox/opensandbox-overview.html" data-tier="overview" title="한눈에 보기 (요약): OpenSandbox 가 무엇이고 어떻게 생겼고 어떻게 시작하는지 한 장으로 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-essentials" href="opensandbox/opensandbox-essentials.html" data-tier="essentials" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본 (생성물)"><span class="chip-icon" aria-hidden="true">🔑</span><span class="chip-name">필수판</span><span class="chip-badge">핵심</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-playbook" href="opensandbox/opensandbox-playbook.html" data-tier="playbook" title="활용편 (실습): 로컬 서버 준비부터 첫 샌드박스·CLI·파일·수명·통신 제한·Credential Vault·코딩 에이전트·MCP·막힘 해결까지 실습 10개 (생성물)"><span class="chip-icon" aria-hidden="true">🛠️</span><span class="chip-name">활용편</span><span class="chip-badge">실습</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-guide" href="opensandbox/opensandbox-guide.html" data-tier="guide" title="완전 가이드 (마스터): 구조·SDK·CLI·수명 관리·격리·네트워크·Fast Sandbox·스냅샷·배포·관측·예제 32가지·릴리스 이력까지 15장 (생성물)"><span class="chip-icon" aria-hidden="true">📖</span><span class="chip-name">완전 가이드</span><span class="chip-badge">마스터</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article><article class="topic-card" id="t-orca" data-q="orca 가이드 orca(ade) 사용법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·1분 요약부터 완전 가이드까지 5종입니다. orca easy overview essentials playbook guide orca 쉬운 설명 — 고등학생도 이해하는 그림 한 장 orca 한눈에 보기 orca 필수판 — 꼭 알아야 할 것만 orca 활용편 — 따라 하기 orca 완전 가이드 — 개념 · 기능 · 사이트맵" data-tiers="easy overview essentials playbook guide"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">🐋 /orca</span><h2 class="topic-title">Orca 가이드</h2><span class="status-pill status-complete">✓ 5종 완비</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-11-22 갱신</time></header><p class="topic-desc">Orca(ADE) 사용법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·1분 요약부터 완전 가이드까지 5종입니다.</p><div class="topic-docs-bar" role="list" aria-label="Orca 가이드 문서 목록"><a class="doc-chip chip-easy" href="orca/orca-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: AI 동료 여러 명·책상(워크트리)·알림·셋에게 시켜 보기·변경 확인·폰·봇 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="orca/orca-overview.html" data-tier="overview" title="한눈에 보기 (요약): 1분 요약 — Orca가 무엇이고 왜 쓰는지 한 장으로 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-essentials" href="orca/orca-essentials.html" data-tier="essentials" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본 (생성물)"><span class="chip-icon" aria-hidden="true">🔑</span><span class="chip-name">필수판</span><span class="chip-badge">핵심</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-playbook" href="orca/orca-playbook.html" data-tier="playbook" title="활용편 (실습): 첫 결과부터 막힘 해결·원격 서버·이슈 연동까지 실습 10개 (생성물)"><span class="chip-icon" aria-hidden="true">🛠️</span><span class="chip-name">활용편</span><span class="chip-badge">실습</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-guide" href="orca/orca-guide.html" data-tier="guide" title="완전 가이드 (마스터): 개념·에이전트·브라우저·CLI·원격·봇까지 11장 전체 (생성물)"><span class="chip-icon" aria-hidden="true">📖</span><span class="chip-name">완전 가이드</span><span class="chip-badge">마스터</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article><article class="topic-card" id="t-paseo" data-q="paseo (paseo) 여러 ai 코딩 에이전트를 내 컴퓨터에서 동시에 돌리고 휴대폰·웹에서도 이어서 지휘하는 개발 환경 paseo를, 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다. paseo easy overview essentials playbook guide paseo 쉬운 설명 — 고등학생도 이해하는 그림 한 장 paseo 한눈에 보기 paseo 필수판 — 꼭 알아야 할 것만 paseo 활용편 — 따라 하기 paseo 완전 가이드 — 개념 · 기능 · 설정" data-tiers="easy overview essentials playbook guide"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">🎛️ /paseo</span><h2 class="topic-title">Paseo (paseo)</h2><span class="status-pill status-complete">✓ 5종 완비</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-11-09 갱신</time></header><p class="topic-desc">여러 AI 코딩 에이전트를 내 컴퓨터에서 동시에 돌리고 휴대폰·웹에서도 이어서 지휘하는 개발 환경 Paseo를, 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.</p><div class="topic-docs-bar" role="list" aria-label="Paseo (paseo) 문서 목록"><a class="doc-chip chip-easy" href="paseo/paseo-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장, 장면 8개 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="paseo/paseo-overview.html" data-tier="overview" title="한눈에 보기 (요약): 구조 · 작업 모델 · 기본 흐름 · 연결 · 자주 쓰는 명령 한 장 요약 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-essentials" href="paseo/paseo-essentials.html" data-tier="essentials" title="필수판 (핵심): 장마다 꼭 볼 소절만 자동 추출 (생성물)"><span class="chip-icon" aria-hidden="true">🔑</span><span class="chip-name">필수판</span><span class="chip-badge">핵심</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-playbook" href="paseo/paseo-playbook.html" data-tier="playbook" title="활용편 (실습): 시작 준비 + 실습 10개 (생성물)"><span class="chip-icon" aria-hidden="true">🛠️</span><span class="chip-name">활용편</span><span class="chip-badge">실습</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-guide" href="paseo/paseo-guide.html" data-tier="guide" title="완전 가이드 (마스터): 공식 문서 71쪽 전부를 12개 장으로 (생성물)"><span class="chip-icon" aria-hidden="true">📖</span><span class="chip-name">완전 가이드</span><span class="chip-badge">마스터</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article><article class="topic-card" id="t-web-server" data-q="웹 서버 (web-server) 웹 서버가 무엇이고, 페이지 파일이 주소·요청과 응답·호스팅·https를 거쳐 다른 사람 화면에 뜨기까지를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다. web-server easy overview 웹 서버 쉬운 설명 — 고등학생도 이해하는 그림 한 장 웹 서버 한눈에 보기 — 요청을 받아 파일을 건네는 컴퓨터와 프로그램" data-tiers="easy overview"><header class="topic-header"><div class="topic-title-group"><span class="topic-dir-badge">🌐 /web-server</span><h2 class="topic-title">웹 서버 (web-server)</h2><span class="status-pill status-partial">2종 준비됨</span></div><time class="upd"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2026-11-09 갱신</time></header><p class="topic-desc">웹 서버가 무엇이고, 페이지 파일이 주소·요청과 응답·호스팅·HTTPS를 거쳐 다른 사람 화면에 뜨기까지를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.</p><div class="topic-docs-bar" role="list" aria-label="웹 서버 (web-server) 문서 목록"><a class="doc-chip chip-easy" href="web-server/web-server-easy.html" data-tier="easy" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장, 장면 8개 (생성물)"><span class="chip-icon" aria-hidden="true">🌱</span><span class="chip-name">쉬운 설명</span><span class="chip-badge">입문</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="doc-chip chip-overview" href="web-server/web-server-overview.html" data-tier="overview" title="한눈에 보기 (요약): 웹 서버의 두 뜻, URL·DNS, HTTP 상태 코드, 정적·동적, nginx·Apache, 리버스 프록시, 호스팅, HTTPS 한 장 요약 (생성물)"><span class="chip-icon" aria-hidden="true">⚡</span><span class="chip-name">한눈에 보기</span><span class="chip-badge">요약</span><svg class="chip-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div></article>
+  <article class="topic-card" id="t-agent-goal-eval" data-q="에이전트 목표·평가 기준 가이드 ai 에이전트 1개 또는 여러 개에 일을 맡길 때 목표와 완료·평가 기준을 어떻게 쓰고, 실행에 걸고, 채점하고, 기준을 속이는 행동을 막는지를 anthropic·openai·google 공식 문서로 정리한 한국어 교재입니다. 프로그래밍을 모르는 사람도 읽을 수 있게 썼습니다. agent-goal-eval ai 에이전트 easy overview essentials playbook guide 쉬운 설명 입문 고등학생도 이해하는 그림 한 장: 심부름 쪽지·스스로 멈추는 에이전트·누가 봐도 같은 판정·나눠 맡기기·채점 셋·시험만 잘 보는 꾀 한눈에 보기 요약 목표·성공 기준·완료 조건·위임서·채점기·평가 세트·속이기 방지 8가지 요점을 한 장으로 필수판 핵심 장마다 꼭 알아야 할 소절만 모은 축약본 활용편 실습 시작 준비 + 지시문 쓰기부터 기준 속이기 점검까지 실습 10개 완전 가이드 마스터 왜 기준이 필요한가부터 채점기·평가 세트·리워드 해킹·용어집·참고 자료까지 11장 에이전트 목표·평가 기준 쉬운 설명 — 고등학생도 이해하는 그림 한 장 에이전트 목표·평가 기준 한눈에 보기 에이전트 목표·평가 기준 필수판 — 꼭 알아야 할 것만 에이전트 목표·평가 기준 활용편 — 지시문·기준·평가 따라 만들기 에이전트 목표·평가 기준 완전 가이드 — 일을 맡길 때 무엇을 성공으로 볼 것인가" data-cat="agent" data-updated="2026-12-30" data-order="0"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">AI 에이전트</span><span class="topic-dir">/agent-goal-eval</span><span class="status-pill status-complete">5종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">에이전트 목표·평가 기준 가이드</span></h2><p class="topic-desc" title="AI 에이전트 1개 또는 여러 개에 일을 맡길 때 목표와 완료·평가 기준을 어떻게 쓰고, 실행에 걸고, 채점하고, 기준을 속이는 행동을 막는지를 Anthropic·OpenAI·Google 공식 문서로 정리한 한국어 교재입니다. 프로그래밍을 모르는 사람도 읽을 수 있게 썼습니다.">AI 에이전트 1개 또는 여러 개에 일을 맡길 때 목표와 완료·평가 기준을 어떻게 쓰고, 실행에 걸고, 채점하고, 기준을 속이는 행동을 막는지를 Anthropic·OpenAI·Google 공식 문서로 정리한 한국어 교재입니다. 프로그래밍을 모르는 사람도 읽을 수 있게 썼습니다.</p></div><div class="topic-docs-bar" role="group" aria-label="에이전트 목표·평가 기준 가이드 문서 목록"><a class="doc-chip chip-easy" href="agent-goal-eval/agent-goal-eval-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: 심부름 쪽지·스스로 멈추는 에이전트·누가 봐도 같은 판정·나눠 맡기기·채점 셋·시험만 잘 보는 꾀" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="agent-goal-eval/agent-goal-eval-overview.html" title="한눈에 보기 (요약): 목표·성공 기준·완료 조건·위임서·채점기·평가 세트·속이기 방지 8가지 요점을 한 장으로" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a><a class="doc-chip chip-essentials" href="agent-goal-eval/agent-goal-eval-essentials.html" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본" aria-label="필수판 (핵심)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">필수판</span><span class="chip-short" aria-hidden="true">핵심</span></a><a class="doc-chip chip-playbook" href="agent-goal-eval/agent-goal-eval-playbook.html" title="활용편 (실습): 시작 준비 + 지시문 쓰기부터 기준 속이기 점검까지 실습 10개" aria-label="활용편 (실습)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">활용편</span><span class="chip-short" aria-hidden="true">실습</span></a><a class="doc-chip chip-guide" href="agent-goal-eval/agent-goal-eval-guide.html" title="완전 가이드 (마스터): 왜 기준이 필요한가부터 채점기·평가 세트·리워드 해킹·용어집·참고 자료까지 11장" aria-label="완전 가이드 (마스터)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">완전 가이드</span><span class="chip-short" aria-hidden="true">완전</span></a></div></article><article class="topic-card" id="t-agent-second-brain" data-q="에이전트 세컨드 브레인 개인 일·회사 일을 맡기는 ai 에이전트 팀이 모두 같은 목표와 맥락으로 일하도록, 팀이 함께 읽고 쓰는 공용 기억(세컨드 브레인)을 설계하고 만드는 법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명합니다. claude code 의 claude.md·스킬·메모리·서브에이전트·에이전트 팀을 중심으로 씁니다. agent-second-brain ai 에이전트 easy overview essentials playbook guide 쉬운 설명 입문 고등학생도 이해하는 그림 한 장 한눈에 보기 요약 왜 필요한가와 다섯 층 구조를 한 장에 필수판 핵심 장마다 꼭 볼 소절만 활용편 실습 시작 준비 + 실습 10개 완전 가이드 마스터 컨텍스트 한계부터 개인 팀·회사 팀 운영까지 11장 에이전트 세컨드 브레인 쉬운 설명 — 고등학생도 이해하는 그림 한 장 에이전트 세컨드 브레인 한눈에 보기 에이전트 세컨드 브레인 필수판 — 꼭 알아야 할 것만 에이전트 세컨드 브레인 활용편 — 따라 하기 에이전트 세컨드 브레인 완전 가이드 — 팀 전체가 같은 목표와 맥락으로 일하기" data-cat="agent" data-updated="2026-12-30" data-order="1"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">AI 에이전트</span><span class="topic-dir">/agent-second-brain</span><span class="status-pill status-complete">5종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">에이전트 세컨드 브레인</span></h2><p class="topic-desc" title="개인 일·회사 일을 맡기는 AI 에이전트 팀이 모두 같은 목표와 맥락으로 일하도록, 팀이 함께 읽고 쓰는 공용 기억(세컨드 브레인)을 설계하고 만드는 법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명합니다. Claude Code 의 CLAUDE.md·스킬·메모리·서브에이전트·에이전트 팀을 중심으로 씁니다.">개인 일·회사 일을 맡기는 AI 에이전트 팀이 모두 같은 목표와 맥락으로 일하도록, 팀이 함께 읽고 쓰는 공용 기억(세컨드 브레인)을 설계하고 만드는 법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명합니다. Claude Code 의 CLAUDE.md·스킬·메모리·서브에이전트·에이전트 팀을 중심으로 씁니다.</p></div><div class="topic-docs-bar" role="group" aria-label="에이전트 세컨드 브레인 문서 목록"><a class="doc-chip chip-easy" href="agent-second-brain/agent-second-brain-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="agent-second-brain/agent-second-brain-overview.html" title="한눈에 보기 (요약): 왜 필요한가와 다섯 층 구조를 한 장에" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a><a class="doc-chip chip-essentials" href="agent-second-brain/agent-second-brain-essentials.html" title="필수판 (핵심): 장마다 꼭 볼 소절만" aria-label="필수판 (핵심)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">필수판</span><span class="chip-short" aria-hidden="true">핵심</span></a><a class="doc-chip chip-playbook" href="agent-second-brain/agent-second-brain-playbook.html" title="활용편 (실습): 시작 준비 + 실습 10개" aria-label="활용편 (실습)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">활용편</span><span class="chip-short" aria-hidden="true">실습</span></a><a class="doc-chip chip-guide" href="agent-second-brain/agent-second-brain-guide.html" title="완전 가이드 (마스터): 컨텍스트 한계부터 개인 팀·회사 팀 운영까지 11장" aria-label="완전 가이드 (마스터)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">완전 가이드</span><span class="chip-short" aria-hidden="true">완전</span></a></div></article><article class="topic-card" id="t-agentgateway" data-q="agentgateway 가이드 ai 에이전트가 llm · 도구(mcp) · 다른 에이전트(a2a)와 주고받는 통신을 한곳으로 모아 보안·비용·관측을 붙이는 오픈 소스 게이트웨이 agentgateway 를, 프로그래밍을 모르는 사람도 따라올 수 있게 설명하는 한국어 가이드입니다. 독립 실행형과 쿠버네티스 두 배포 방식을 모두 다룹니다. agentgateway 도구 · 인프라 easy overview essentials playbook guide 쉬운 설명 입문 고등학생도 이해하는 그림 한 장: ai 비서의 대화 상대·문이 없을 때·문지기·세 갈래 길·문지기가 하는 일·도구함 묶기·세우는 두 방법 한눈에 보기 요약 agentgateway 가 무엇이고 무엇을 해 주는지, 두 배포 방식의 차이를 한 장으로 필수판 핵심 장마다 꼭 알아야 할 소절만 모은 축약본 활용편 실습 시작 준비 + 첫 llm 연결부터 mcp 묶기·가상 키·프롬프트 가드·막힘 해결까지 실습 10개 완전 가이드 마스터 소개 · 독립 실행형 14장 · 쿠버네티스 14장 · 레퍼런스 3장, 모두 32장 agentgateway 쉬운 설명 — 고등학생도 이해하는 그림 한 장 agentgateway 한눈에 보기 agentgateway 필수판 — 꼭 알아야 할 것만 agentgateway 활용편 — 따라 하기 agentgateway 완전 가이드 — ai 에이전트 · 도구 · llm 사이의 문지기" data-cat="infra" data-updated="2026-12-30" data-order="2"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">도구 · 인프라</span><span class="topic-dir">/agentgateway</span><span class="status-pill status-complete">5종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">agentgateway 가이드</span></h2><p class="topic-desc" title="AI 에이전트가 LLM · 도구(MCP) · 다른 에이전트(A2A)와 주고받는 통신을 한곳으로 모아 보안·비용·관측을 붙이는 오픈 소스 게이트웨이 agentgateway 를, 프로그래밍을 모르는 사람도 따라올 수 있게 설명하는 한국어 가이드입니다. 독립 실행형과 쿠버네티스 두 배포 방식을 모두 다룹니다.">AI 에이전트가 LLM · 도구(MCP) · 다른 에이전트(A2A)와 주고받는 통신을 한곳으로 모아 보안·비용·관측을 붙이는 오픈 소스 게이트웨이 agentgateway 를, 프로그래밍을 모르는 사람도 따라올 수 있게 설명하는 한국어 가이드입니다. 독립 실행형과 쿠버네티스 두 배포 방식을 모두 다룹니다.</p></div><div class="topic-docs-bar" role="group" aria-label="agentgateway 가이드 문서 목록"><a class="doc-chip chip-easy" href="agentgateway/agentgateway-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: AI 비서의 대화 상대·문이 없을 때·문지기·세 갈래 길·문지기가 하는 일·도구함 묶기·세우는 두 방법" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="agentgateway/agentgateway-overview.html" title="한눈에 보기 (요약): agentgateway 가 무엇이고 무엇을 해 주는지, 두 배포 방식의 차이를 한 장으로" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a><a class="doc-chip chip-essentials" href="agentgateway/agentgateway-essentials.html" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본" aria-label="필수판 (핵심)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">필수판</span><span class="chip-short" aria-hidden="true">핵심</span></a><a class="doc-chip chip-playbook" href="agentgateway/agentgateway-playbook.html" title="활용편 (실습): 시작 준비 + 첫 LLM 연결부터 MCP 묶기·가상 키·프롬프트 가드·막힘 해결까지 실습 10개" aria-label="활용편 (실습)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">활용편</span><span class="chip-short" aria-hidden="true">실습</span></a><a class="doc-chip chip-guide" href="agentgateway/agentgateway-guide.html" title="완전 가이드 (마스터): 소개 · 독립 실행형 14장 · 쿠버네티스 14장 · 레퍼런스 3장, 모두 32장" aria-label="완전 가이드 (마스터)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">완전 가이드</span><span class="chip-short" aria-hidden="true">완전</span></a></div></article><article class="topic-card" id="t-ai-agent-system" data-q="ai 에이전트 시스템 가이드 ai 에이전트 시스템을 직접 설계할 수 있도록 llm·도구·mcp·스킬·메모리·rag·실행 제어·멀티 에이전트·프레임워크·보안 운영을 특정 벤더에 치우치지 않고 개념 간 관계 중심으로 설명하는 한국어 교재입니다. 프로그래밍을 모르는 사람도 읽을 수 있게 썼습니다. ai-agent-system ai 에이전트 easy overview essentials playbook guide 쉬운 설명 입문 고등학생도 이해하는 그림 한 장: 말상대와 비서·일하는 고리·도구·mcp·기억과 책장·정해진 길·팀·안전장치 한눈에 보기 요약 에이전트의 구성·층 관계·운영 3축과 설계 순서를 한 장으로 필수판 핵심 장마다 꼭 알아야 할 소절만 모은 축약본 활용편 실습 코드 없이 하는 설계 실습: 시작 준비 + 에이전트 필요 판정부터 보안 점검까지 10개 완전 가이드 마스터 llm 기본부터 실전 설계 사례 4가지·개념 비교 총정리·용어집·참고 자료까지 14장 ai 에이전트 쉬운 설명 — 고등학생도 이해하는 그림 한 장 ai 에이전트 시스템 한눈에 보기 ai 에이전트 시스템 필수판 — 꼭 알아야 할 것만 ai 에이전트 시스템 활용편 — 설계 따라 하기 ai 에이전트 시스템 완전 가이드 — 설계를 위한 핵심 개념" data-cat="agent" data-updated="2026-12-30" data-order="3"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">AI 에이전트</span><span class="topic-dir">/ai-agent-system</span><span class="status-pill status-complete">5종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">AI 에이전트 시스템 가이드</span></h2><p class="topic-desc" title="AI 에이전트 시스템을 직접 설계할 수 있도록 LLM·도구·MCP·스킬·메모리·RAG·실행 제어·멀티 에이전트·프레임워크·보안 운영을 특정 벤더에 치우치지 않고 개념 간 관계 중심으로 설명하는 한국어 교재입니다. 프로그래밍을 모르는 사람도 읽을 수 있게 썼습니다.">AI 에이전트 시스템을 직접 설계할 수 있도록 LLM·도구·MCP·스킬·메모리·RAG·실행 제어·멀티 에이전트·프레임워크·보안 운영을 특정 벤더에 치우치지 않고 개념 간 관계 중심으로 설명하는 한국어 교재입니다. 프로그래밍을 모르는 사람도 읽을 수 있게 썼습니다.</p></div><div class="topic-docs-bar" role="group" aria-label="AI 에이전트 시스템 가이드 문서 목록"><a class="doc-chip chip-easy" href="ai-agent-system/ai-agent-system-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: 말상대와 비서·일하는 고리·도구·MCP·기억과 책장·정해진 길·팀·안전장치" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="ai-agent-system/ai-agent-system-overview.html" title="한눈에 보기 (요약): 에이전트의 구성·층 관계·운영 3축과 설계 순서를 한 장으로" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a><a class="doc-chip chip-essentials" href="ai-agent-system/ai-agent-system-essentials.html" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본" aria-label="필수판 (핵심)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">필수판</span><span class="chip-short" aria-hidden="true">핵심</span></a><a class="doc-chip chip-playbook" href="ai-agent-system/ai-agent-system-playbook.html" title="활용편 (실습): 코드 없이 하는 설계 실습: 시작 준비 + 에이전트 필요 판정부터 보안 점검까지 10개" aria-label="활용편 (실습)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">활용편</span><span class="chip-short" aria-hidden="true">실습</span></a><a class="doc-chip chip-guide" href="ai-agent-system/ai-agent-system-guide.html" title="완전 가이드 (마스터): LLM 기본부터 실전 설계 사례 4가지·개념 비교 총정리·용어집·참고 자료까지 14장" aria-label="완전 가이드 (마스터)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">완전 가이드</span><span class="chip-short" aria-hidden="true">완전</span></a></div></article><article class="topic-card" id="t-aside" data-q="aside (aside) 부탁한 일을 대신 해 주는 ai 브라우저 aside 를 설치부터 작업 맡기기·비밀번호·권한·요금까지 프로그래밍을 모르는 사람도 따라 할 수 있게 설명합니다. aside 도구 · 인프라 easy overview essentials playbook guide 쉬운 설명 입문 고등학생도 이해하는 그림 한 장 한눈에 보기 요약 입구 3개·작업 조절·금고·요금을 한 장으로 필수판 핵심 장마다 꼭 볼 소절만 활용편 실습 시작 준비 + 실습 10개 완전 가이드 마스터 소개부터 문제 해결·부록까지 12장 aside 쉬운 설명 — 고등학생도 이해하는 그림 한 장 aside 한눈에 보기 aside 필수판 — 꼭 알아야 할 것만 aside 활용편 — 따라 하기 aside 완전 가이드 — 일을 대신 해 주는 ai 브라우저" data-cat="infra" data-updated="2026-12-30" data-order="4"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">도구 · 인프라</span><span class="topic-dir">/aside</span><span class="status-pill status-complete">5종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">Aside (aside)</span></h2><p class="topic-desc" title="부탁한 일을 대신 해 주는 AI 브라우저 Aside 를 설치부터 작업 맡기기·비밀번호·권한·요금까지 프로그래밍을 모르는 사람도 따라 할 수 있게 설명합니다.">부탁한 일을 대신 해 주는 AI 브라우저 Aside 를 설치부터 작업 맡기기·비밀번호·권한·요금까지 프로그래밍을 모르는 사람도 따라 할 수 있게 설명합니다.</p></div><div class="topic-docs-bar" role="group" aria-label="Aside (aside) 문서 목록"><a class="doc-chip chip-easy" href="aside/aside-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="aside/aside-overview.html" title="한눈에 보기 (요약): 입구 3개·작업 조절·금고·요금을 한 장으로" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a><a class="doc-chip chip-essentials" href="aside/aside-essentials.html" title="필수판 (핵심): 장마다 꼭 볼 소절만" aria-label="필수판 (핵심)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">필수판</span><span class="chip-short" aria-hidden="true">핵심</span></a><a class="doc-chip chip-playbook" href="aside/aside-playbook.html" title="활용편 (실습): 시작 준비 + 실습 10개" aria-label="활용편 (실습)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">활용편</span><span class="chip-short" aria-hidden="true">실습</span></a><a class="doc-chip chip-guide" href="aside/aside-guide.html" title="완전 가이드 (마스터): 소개부터 문제 해결·부록까지 12장" aria-label="완전 가이드 (마스터)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">완전 가이드</span><span class="chip-short" aria-hidden="true">완전</span></a></div></article><article class="topic-card" id="t-ego-lite" data-q="ego(lite) (ego-lite) 나와 ai 에이전트가 함께 쓰는 브라우저 ego(lite)가 무엇이고, 어떻게 설치·연결해서 웹 작업을 맡기는지를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다. ego-lite 도구 · 인프라 easy overview essentials playbook guide 쉬운 설명 입문 고등학생도 이해하는 그림 한 장, 장면 7개 한눈에 보기 요약 개념 4가지·시작 4걸음·에이전트별 연결 표 한 장 요약 필수판 핵심 장마다 꼭 볼 소절만 활용편 실습 시작 준비 + 실습 10개 완전 가이드 마스터 설치·space·스냅샷·ego-browser·에이전트별 연결·비교, 9장 ego(lite) 쉬운 설명 — 고등학생도 이해하는 그림 한 장 ego(lite) 한눈에 보기 ego(lite) 필수판 — 꼭 알아야 할 것만 ego(lite) 활용편 — 따라 하기 ego(lite) 완전 가이드 — ai 에이전트와 함께 쓰는 브라우저" data-cat="infra" data-updated="2026-12-30" data-order="5"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">도구 · 인프라</span><span class="topic-dir">/ego-lite</span><span class="status-pill status-complete">5종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">ego(lite) (ego-lite)</span></h2><p class="topic-desc" title="나와 AI 에이전트가 함께 쓰는 브라우저 ego(lite)가 무엇이고, 어떻게 설치·연결해서 웹 작업을 맡기는지를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.">나와 AI 에이전트가 함께 쓰는 브라우저 ego(lite)가 무엇이고, 어떻게 설치·연결해서 웹 작업을 맡기는지를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.</p></div><div class="topic-docs-bar" role="group" aria-label="ego(lite) (ego-lite) 문서 목록"><a class="doc-chip chip-easy" href="ego-lite/ego-lite-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장, 장면 7개" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="ego-lite/ego-lite-overview.html" title="한눈에 보기 (요약): 개념 4가지·시작 4걸음·에이전트별 연결 표 한 장 요약" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a><a class="doc-chip chip-essentials" href="ego-lite/ego-lite-essentials.html" title="필수판 (핵심): 장마다 꼭 볼 소절만" aria-label="필수판 (핵심)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">필수판</span><span class="chip-short" aria-hidden="true">핵심</span></a><a class="doc-chip chip-playbook" href="ego-lite/ego-lite-playbook.html" title="활용편 (실습): 시작 준비 + 실습 10개" aria-label="활용편 (실습)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">활용편</span><span class="chip-short" aria-hidden="true">실습</span></a><a class="doc-chip chip-guide" href="ego-lite/ego-lite-guide.html" title="완전 가이드 (마스터): 설치·Space·스냅샷·ego-browser·에이전트별 연결·비교, 9장" aria-label="완전 가이드 (마스터)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">완전 가이드</span><span class="chip-short" aria-hidden="true">완전</span></a></div></article><article class="topic-card" id="t-git-basics" data-q="git 기초 (git-basics) git이 무엇인지와 꼭 필요한 명령어(add → commit → push)를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다. git-basics 개발 기초 easy overview 쉬운 설명 입문 고등학생도 이해하는 그림 한 장 한눈에 보기 요약 git 개념과 add → commit → push 한 장 요약 git 쉬운 설명 — 고등학생도 이해하는 그림 한 장 git 한눈에 보기 — 개념과 add → push" data-cat="basics" data-updated="2026-12-30" data-order="6"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">개발 기초</span><span class="topic-dir">/git-basics</span><span class="status-pill status-partial">2종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">git 기초 (git-basics)</span></h2><p class="topic-desc" title="git이 무엇인지와 꼭 필요한 명령어(add → commit → push)를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.">git이 무엇인지와 꼭 필요한 명령어(add → commit → push)를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.</p></div><div class="topic-docs-bar" role="group" aria-label="git 기초 (git-basics) 문서 목록"><a class="doc-chip chip-easy" href="git-basics/git-basics-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="git-basics/git-basics-overview.html" title="한눈에 보기 (요약): git 개념과 add → commit → push 한 장 요약" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a></div></article><article class="topic-card" id="t-hermes-agent" data-q="hermes agent 가이드 nous research 의 hermes agent(쓸수록 스스로 배우는 ai 에이전트) 사용법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·한눈에 보기부터 완전 가이드까지 5종입니다. hermes-agent ai 에이전트 easy overview essentials playbook guide 쉬운 설명 입문 고등학생도 이해하는 그림 한 장: 손발 있는 ai·기억 공책·요령 카드·메신저·알람·안전장치 한눈에 보기 요약 무엇이고, 어떻게 시작하고, 막히면 무엇을 볼지 한 장으로 필수판 핵심 장마다 꼭 알아야 할 소절만 모은 축약본 활용편 실습 시작 준비 + 첫 결과부터 telegram·예약 작업·막힘 해결까지 실습 10개 완전 가이드 마스터 설치·cli·설정·도구·기억·스킬·자동화·메신저·안전장치·faq 11장 hermes agent 쉬운 설명 — 고등학생도 이해하는 그림 한 장 hermes agent 한눈에 보기 hermes agent 필수판 — 꼭 알아야 할 것만 hermes agent 활용편 — 따라 하기 hermes agent 완전 가이드 — 스스로 배우는 ai 에이전트" data-cat="agent" data-updated="2026-12-30" data-order="7"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">AI 에이전트</span><span class="topic-dir">/hermes-agent</span><span class="status-pill status-complete">5종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">Hermes Agent 가이드</span></h2><p class="topic-desc" title="Nous Research 의 Hermes Agent(쓸수록 스스로 배우는 AI 에이전트) 사용법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·한눈에 보기부터 완전 가이드까지 5종입니다.">Nous Research 의 Hermes Agent(쓸수록 스스로 배우는 AI 에이전트) 사용법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·한눈에 보기부터 완전 가이드까지 5종입니다.</p></div><div class="topic-docs-bar" role="group" aria-label="Hermes Agent 가이드 문서 목록"><a class="doc-chip chip-easy" href="hermes-agent/hermes-agent-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: 손발 있는 AI·기억 공책·요령 카드·메신저·알람·안전장치" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="hermes-agent/hermes-agent-overview.html" title="한눈에 보기 (요약): 무엇이고, 어떻게 시작하고, 막히면 무엇을 볼지 한 장으로" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a><a class="doc-chip chip-essentials" href="hermes-agent/hermes-agent-essentials.html" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본" aria-label="필수판 (핵심)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">필수판</span><span class="chip-short" aria-hidden="true">핵심</span></a><a class="doc-chip chip-playbook" href="hermes-agent/hermes-agent-playbook.html" title="활용편 (실습): 시작 준비 + 첫 결과부터 Telegram·예약 작업·막힘 해결까지 실습 10개" aria-label="활용편 (실습)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">활용편</span><span class="chip-short" aria-hidden="true">실습</span></a><a class="doc-chip chip-guide" href="hermes-agent/hermes-agent-guide.html" title="완전 가이드 (마스터): 설치·CLI·설정·도구·기억·스킬·자동화·메신저·안전장치·FAQ 11장" aria-label="완전 가이드 (마스터)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">완전 가이드</span><span class="chip-short" aria-hidden="true">완전</span></a></div></article><article class="topic-card" id="t-opensandbox" data-q="opensandbox ai 에이전트가 코드를 실행하고 명령을 내리고 파일·브라우저를 다루는 일을 내 인프라의 격리된 환경(샌드박스)에서 하게 해 주는 오픈소스 런타임 opensandbox 를, 프로그래밍을 모르는 사람도 따라올 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·한눈에 보기부터 완전 가이드까지 5종입니다. opensandbox 도구 · 인프라 easy overview essentials playbook guide 쉬운 설명 입문 고등학생도 이해하는 그림 한 장: ai 가 컴퓨터를 만진다·연습실(샌드박스)·세 갈래 길·방의 일생·열쇠는 문지기가·노트북에서 서버 무리까지 한눈에 보기 요약 opensandbox 가 무엇이고 어떻게 생겼고 어떻게 시작하는지 한 장으로 필수판 핵심 장마다 꼭 알아야 할 소절만 모은 축약본 활용편 실습 로컬 서버 준비부터 첫 샌드박스·cli·파일·수명·통신 제한·credential vault·코딩 에이전트·mcp·막힘 해결까지 실습 10개 완전 가이드 마스터 구조·sdk·cli·수명 관리·격리·네트워크·fast sandbox·스냅샷·배포·관측·예제 32가지·릴리스 이력까지 15장 opensandbox 쉬운 설명 — ai 를 위한 안전한 연습실 opensandbox 한눈에 보기 opensandbox 필수판 — 꼭 알아야 할 것만 opensandbox 활용편 — 따라 하기 opensandbox 완전 가이드 — 구조 · 사용법 · 운영" data-cat="infra" data-updated="2026-12-30" data-order="8"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">도구 · 인프라</span><span class="topic-dir">/opensandbox</span><span class="status-pill status-complete">5종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">OpenSandbox</span></h2><p class="topic-desc" title="AI 에이전트가 코드를 실행하고 명령을 내리고 파일·브라우저를 다루는 일을 내 인프라의 격리된 환경(샌드박스)에서 하게 해 주는 오픈소스 런타임 OpenSandbox 를, 프로그래밍을 모르는 사람도 따라올 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·한눈에 보기부터 완전 가이드까지 5종입니다.">AI 에이전트가 코드를 실행하고 명령을 내리고 파일·브라우저를 다루는 일을 내 인프라의 격리된 환경(샌드박스)에서 하게 해 주는 오픈소스 런타임 OpenSandbox 를, 프로그래밍을 모르는 사람도 따라올 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·한눈에 보기부터 완전 가이드까지 5종입니다.</p></div><div class="topic-docs-bar" role="group" aria-label="OpenSandbox 문서 목록"><a class="doc-chip chip-easy" href="opensandbox/opensandbox-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: AI 가 컴퓨터를 만진다·연습실(샌드박스)·세 갈래 길·방의 일생·열쇠는 문지기가·노트북에서 서버 무리까지" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="opensandbox/opensandbox-overview.html" title="한눈에 보기 (요약): OpenSandbox 가 무엇이고 어떻게 생겼고 어떻게 시작하는지 한 장으로" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a><a class="doc-chip chip-essentials" href="opensandbox/opensandbox-essentials.html" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본" aria-label="필수판 (핵심)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">필수판</span><span class="chip-short" aria-hidden="true">핵심</span></a><a class="doc-chip chip-playbook" href="opensandbox/opensandbox-playbook.html" title="활용편 (실습): 로컬 서버 준비부터 첫 샌드박스·CLI·파일·수명·통신 제한·Credential Vault·코딩 에이전트·MCP·막힘 해결까지 실습 10개" aria-label="활용편 (실습)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">활용편</span><span class="chip-short" aria-hidden="true">실습</span></a><a class="doc-chip chip-guide" href="opensandbox/opensandbox-guide.html" title="완전 가이드 (마스터): 구조·SDK·CLI·수명 관리·격리·네트워크·Fast Sandbox·스냅샷·배포·관측·예제 32가지·릴리스 이력까지 15장" aria-label="완전 가이드 (마스터)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">완전 가이드</span><span class="chip-short" aria-hidden="true">완전</span></a></div></article><article class="topic-card" id="t-orca" data-q="orca 가이드 orca(ade) 사용법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·1분 요약부터 완전 가이드까지 5종입니다. orca 도구 · 인프라 easy overview essentials playbook guide 쉬운 설명 입문 고등학생도 이해하는 그림 한 장: ai 동료 여러 명·책상(워크트리)·알림·셋에게 시켜 보기·변경 확인·폰·봇 한눈에 보기 요약 1분 요약 — orca가 무엇이고 왜 쓰는지 한 장으로 필수판 핵심 장마다 꼭 알아야 할 소절만 모은 축약본 활용편 실습 첫 결과부터 막힘 해결·원격 서버·이슈 연동까지 실습 10개 완전 가이드 마스터 개념·에이전트·브라우저·cli·원격·봇까지 11장 전체 orca 쉬운 설명 — 고등학생도 이해하는 그림 한 장 orca 한눈에 보기 orca 필수판 — 꼭 알아야 할 것만 orca 활용편 — 따라 하기 orca 완전 가이드 — 개념 · 기능 · 사이트맵" data-cat="infra" data-updated="2026-12-30" data-order="9"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">도구 · 인프라</span><span class="topic-dir">/orca</span><span class="status-pill status-complete">5종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">Orca 가이드</span></h2><p class="topic-desc" title="Orca(ADE) 사용법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·1분 요약부터 완전 가이드까지 5종입니다.">Orca(ADE) 사용법을 프로그래밍을 모르는 사람도 따라 할 수 있게 설명하는 한국어 가이드입니다. 쉬운 설명·1분 요약부터 완전 가이드까지 5종입니다.</p></div><div class="topic-docs-bar" role="group" aria-label="Orca 가이드 문서 목록"><a class="doc-chip chip-easy" href="orca/orca-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장: AI 동료 여러 명·책상(워크트리)·알림·셋에게 시켜 보기·변경 확인·폰·봇" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="orca/orca-overview.html" title="한눈에 보기 (요약): 1분 요약 — Orca가 무엇이고 왜 쓰는지 한 장으로" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a><a class="doc-chip chip-essentials" href="orca/orca-essentials.html" title="필수판 (핵심): 장마다 꼭 알아야 할 소절만 모은 축약본" aria-label="필수판 (핵심)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">필수판</span><span class="chip-short" aria-hidden="true">핵심</span></a><a class="doc-chip chip-playbook" href="orca/orca-playbook.html" title="활용편 (실습): 첫 결과부터 막힘 해결·원격 서버·이슈 연동까지 실습 10개" aria-label="활용편 (실습)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">활용편</span><span class="chip-short" aria-hidden="true">실습</span></a><a class="doc-chip chip-guide" href="orca/orca-guide.html" title="완전 가이드 (마스터): 개념·에이전트·브라우저·CLI·원격·봇까지 11장 전체" aria-label="완전 가이드 (마스터)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">완전 가이드</span><span class="chip-short" aria-hidden="true">완전</span></a></div></article><article class="topic-card" id="t-paseo" data-q="paseo (paseo) 여러 ai 코딩 에이전트를 내 컴퓨터에서 동시에 돌리고 휴대폰·웹에서도 이어서 지휘하는 개발 환경 paseo를, 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다. paseo 도구 · 인프라 easy overview essentials playbook guide 쉬운 설명 입문 고등학생도 이해하는 그림 한 장, 장면 8개 한눈에 보기 요약 구조 · 작업 모델 · 기본 흐름 · 연결 · 자주 쓰는 명령 한 장 요약 필수판 핵심 장마다 꼭 볼 소절만 자동 추출 활용편 실습 시작 준비 + 실습 10개 완전 가이드 마스터 공식 문서 71쪽 전부를 12개 장으로 paseo 쉬운 설명 — 고등학생도 이해하는 그림 한 장 paseo 한눈에 보기 paseo 필수판 — 꼭 알아야 할 것만 paseo 활용편 — 따라 하기 paseo 완전 가이드 — 개념 · 기능 · 설정" data-cat="infra" data-updated="2026-12-30" data-order="10"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">도구 · 인프라</span><span class="topic-dir">/paseo</span><span class="status-pill status-complete">5종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">Paseo (paseo)</span></h2><p class="topic-desc" title="여러 AI 코딩 에이전트를 내 컴퓨터에서 동시에 돌리고 휴대폰·웹에서도 이어서 지휘하는 개발 환경 Paseo를, 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.">여러 AI 코딩 에이전트를 내 컴퓨터에서 동시에 돌리고 휴대폰·웹에서도 이어서 지휘하는 개발 환경 Paseo를, 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.</p></div><div class="topic-docs-bar" role="group" aria-label="Paseo (paseo) 문서 목록"><a class="doc-chip chip-easy" href="paseo/paseo-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장, 장면 8개" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="paseo/paseo-overview.html" title="한눈에 보기 (요약): 구조 · 작업 모델 · 기본 흐름 · 연결 · 자주 쓰는 명령 한 장 요약" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a><a class="doc-chip chip-essentials" href="paseo/paseo-essentials.html" title="필수판 (핵심): 장마다 꼭 볼 소절만 자동 추출" aria-label="필수판 (핵심)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">필수판</span><span class="chip-short" aria-hidden="true">핵심</span></a><a class="doc-chip chip-playbook" href="paseo/paseo-playbook.html" title="활용편 (실습): 시작 준비 + 실습 10개" aria-label="활용편 (실습)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">활용편</span><span class="chip-short" aria-hidden="true">실습</span></a><a class="doc-chip chip-guide" href="paseo/paseo-guide.html" title="완전 가이드 (마스터): 공식 문서 71쪽 전부를 12개 장으로" aria-label="완전 가이드 (마스터)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">완전 가이드</span><span class="chip-short" aria-hidden="true">완전</span></a></div></article><article class="topic-card" id="t-web-server" data-q="웹 서버 (web-server) 웹 서버가 무엇이고, 페이지 파일이 주소·요청과 응답·호스팅·https를 거쳐 다른 사람 화면에 뜨기까지를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다. web-server 개발 기초 easy overview 쉬운 설명 입문 고등학생도 이해하는 그림 한 장, 장면 8개 한눈에 보기 요약 웹 서버의 두 뜻, url·dns, http 상태 코드, 정적·동적, nginx·apache, 리버스 프록시, 호스팅, https 한 장 요약 웹 서버 쉬운 설명 — 고등학생도 이해하는 그림 한 장 웹 서버 한눈에 보기 — 요청을 받아 파일을 건네는 컴퓨터와 프로그램" data-cat="basics" data-updated="2026-12-30" data-order="11"><div class="card-main"><div class="card-meta"><div class="card-meta-left"><span class="topic-cat-badge">개발 기초</span><span class="topic-dir">/web-server</span><span class="status-pill status-partial">2종</span></div><time class="upd" datetime="2026-12-30"><svg class="upd-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#ic-cal"/></svg>2026-12-30</time></div><h2 class="topic-title"><span class="topic-title-text">웹 서버 (web-server)</span></h2><p class="topic-desc" title="웹 서버가 무엇이고, 페이지 파일이 주소·요청과 응답·호스팅·HTTPS를 거쳐 다른 사람 화면에 뜨기까지를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.">웹 서버가 무엇이고, 페이지 파일이 주소·요청과 응답·호스팅·HTTPS를 거쳐 다른 사람 화면에 뜨기까지를 프로그래밍을 모르는 사람도 이해할 수 있게 설명합니다.</p></div><div class="topic-docs-bar" role="group" aria-label="웹 서버 (web-server) 문서 목록"><a class="doc-chip chip-easy" href="web-server/web-server-easy.html" title="쉬운 설명 (입문): 고등학생도 이해하는 그림 한 장, 장면 8개" aria-label="쉬운 설명 (입문)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">쉬운 설명</span><span class="chip-short" aria-hidden="true">입문</span></a><a class="doc-chip chip-overview" href="web-server/web-server-overview.html" title="한눈에 보기 (요약): 웹 서버의 두 뜻, URL·DNS, HTTP 상태 코드, 정적·동적, nginx·Apache, 리버스 프록시, 호스팅, HTTPS 한 장 요약" aria-label="한눈에 보기 (요약)"><span class="tier-dot" aria-hidden="true"></span><span class="chip-full">한눈에 보기</span><span class="chip-short" aria-hidden="true">요약</span></a></div></article>
 </div>
 
-<!-- Empty Search Result Fallback -->
 <div class="empty-state" id="empty" aria-live="polite">
   <svg class="empty-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="11" y1="16" x2="11.01" y2="16"></line></svg>
   <div class="empty-title">일치하는 주제를 찾을 수 없습니다</div>
-  <p class="empty-desc">검색어 철자를 확인하시거나 다른 검색어로 찾아보세요.</p>
+  <p class="empty-desc">검색어 철자를 확인하시거나 필터를 초기화해 보세요.</p>
+  <button type="button" class="reset-btn" id="empty-reset">검색·필터 초기화</button>
 </div>
-<p style="margin:40px 0 0;text-align:center;color:var(--fg-muted);font-size:.9rem">문서의 근거가 된 공식 문서 원문 링크 — <a href="sources.html" style="color:var(--accent)">출처 목록</a></p>
-</main>
 
-<!-- Floating Back to Top Button -->
+<footer class="site-footer">문서의 근거가 된 공식 문서 원문 링크 — <a href="sources.html">출처 목록</a></footer>
+</main>
+</div>
+
 <button type="button" class="back-to-top" id="back-to-top" aria-label="페이지 맨 위로 이동">
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
   <span class="btt-text">맨 위로</span>
 </button>
 
 <script>
 (function() {
   var r = document.documentElement;
-  var THEME_KEY = 'docs-index-theme';
+  var THEME_KEY = 'docs-site-theme';
+  var VIEW_KEY = 'docs-index-view';
+  var SIDEBAR_KEY = 'docs-index-sidebar';
   var themeBtns = document.querySelectorAll('.theme-switch button');
   var navbar = document.getElementById('navbar');
   var bttBtn = document.getElementById('back-to-top');
+  var sidebarToggle = document.getElementById('sidebar-toggle');
+  var sidebarBackdrop = document.getElementById('sidebar-backdrop');
+  var sbGroups = document.querySelectorAll('.sb-group');
+  var sbGroupsToggle = document.getElementById('sb-groups-toggle');
+  var sbItems = document.querySelectorAll('.sb-item');
+  var mobileMQ = window.matchMedia('(max-width: 960px)');
 
-  // Theme logic
+  function syncSidebarAria() {
+    if (!sidebarToggle) return;
+    var isOpen = mobileMQ.matches
+      ? r.classList.contains('mobile-sidebar-open')
+      : !r.classList.contains('sidebar-collapsed');
+    sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  function toggleSidebar() {
+    if (mobileMQ.matches) {
+      r.classList.toggle('mobile-sidebar-open');
+    } else {
+      var collapsed = r.classList.toggle('sidebar-collapsed');
+      try { localStorage.setItem(SIDEBAR_KEY, collapsed ? 'collapsed' : 'open'); } catch(e) {}
+    }
+    syncSidebarAria();
+  }
+
+  function closeMobileSidebar() {
+    if (r.classList.contains('mobile-sidebar-open')) {
+      r.classList.remove('mobile-sidebar-open');
+      syncSidebarAria();
+    }
+  }
+
+  syncSidebarAria();
+  if (sidebarToggle) sidebarToggle.addEventListener('click', toggleSidebar);
+  if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+  if (mobileMQ.addEventListener) mobileMQ.addEventListener('change', function() {
+    if (!mobileMQ.matches) r.classList.remove('mobile-sidebar-open');
+    syncSidebarAria();
+  });
+
+  if (sbGroupsToggle) {
+    sbGroupsToggle.addEventListener('click', function() {
+      var anyOpen = Array.prototype.some.call(sbGroups, function(g) { return g.open; });
+      sbGroups.forEach(function(g) { g.open = !anyOpen; });
+      sbGroupsToggle.textContent = anyOpen ? '모두 펼치기' : '모두 접기';
+    });
+  }
+
   function applyTheme(theme) {
     if (theme === 'auto') {
       r.removeAttribute('data-theme');
@@ -901,65 +1143,179 @@ h2.topic-title {
       try { localStorage.setItem(THEME_KEY, theme); } catch(e) {}
     }
     themeBtns.forEach(function(btn) {
-      btn.setAttribute('aria-pressed', btn.dataset.t === theme);
+      btn.setAttribute('aria-pressed', String(btn.dataset.t === theme));
     });
   }
-
-  var savedTheme = 'dark';
-  try { savedTheme = localStorage.getItem(THEME_KEY) || 'dark'; } catch(e) {}
+  var savedTheme = 'auto';
+  try { savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem('docs-index-theme') || 'auto'; } catch(e) {}
   applyTheme(savedTheme);
-
   themeBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      applyTheme(btn.dataset.t);
-    });
+    btn.addEventListener('click', function() { applyTheme(btn.dataset.t); });
   });
 
   var qInput = document.getElementById('q');
+  var topicsList = document.getElementById('topics-list');
+  var topicCards = Array.prototype.slice.call(document.querySelectorAll('.topic-card'));
+  var countEl = document.getElementById('count');
+  var emptyEl = document.getElementById('empty');
+  var resetBtn = document.getElementById('reset-filter');
+  var emptyResetBtn = document.getElementById('empty-reset');
+  var catBtns = document.querySelectorAll('.cat-tab');
+  var sortBtns = document.querySelectorAll('[data-sort]');
+  var viewBtns = document.querySelectorAll('[data-view]');
 
-  // Topic Select Box change event
-  var topicSelect = document.getElementById('nav-topic-select');
-  if (topicSelect) {
-    topicSelect.addEventListener('change', function() {
-      var targetId = this.value;
-      if (targetId) {
-        var targetCard = document.getElementById(targetId);
-        if (targetCard) {
-          targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+  var activeCat = 'all';
+  var activeSort = 'name';
+  var activeView = 'grid';
+
+  function syncUrl() {
+    if (location.protocol === 'file:' || !window.history || !history.replaceState) return;
+    try {
+      var params = new URLSearchParams(location.search);
+      var q = qInput.value.trim();
+      if (q) params.set('q', q); else params.delete('q');
+      if (activeCat !== 'all') params.set('cat', activeCat); else params.delete('cat');
+      if (activeSort !== 'name') params.set('sort', activeSort); else params.delete('sort');
+      if (activeView !== 'grid') params.set('view', activeView); else params.delete('view');
+      var qs = params.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    } catch(e) {}
+  }
+
+  function applyView(view, skipUrl) {
+    activeView = (view === 'list') ? 'list' : 'grid';
+    topicsList.classList.toggle('view-list', activeView === 'list');
+    try { localStorage.setItem(VIEW_KEY, activeView); } catch(e) {}
+    viewBtns.forEach(function(btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.view === activeView));
+    });
+    if (!skipUrl) syncUrl();
+  }
+
+  var savedView = 'grid';
+  try { savedView = localStorage.getItem(VIEW_KEY) || 'grid'; } catch(e) {}
+  applyView(savedView, true);
+  viewBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() { applyView(btn.dataset.view); });
+  });
+
+  function applySort(mode, skipUrl) {
+    activeSort = (mode === 'updated') ? 'updated' : 'name';
+    topicCards.sort(function(a, b) {
+      if (activeSort === 'updated') {
+        var da = a.dataset.updated || '';
+        var db = b.dataset.updated || '';
+        if (da !== db) return db.localeCompare(da);
       }
+      return Number(a.dataset.order) - Number(b.dataset.order);
+    });
+    var frag = document.createDocumentFragment();
+    topicCards.forEach(function(card) { frag.appendChild(card); });
+    topicsList.appendChild(frag);
+    sortBtns.forEach(function(btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.sort === activeSort));
+    });
+    if (!skipUrl) syncUrl();
+  }
+  sortBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() { applySort(btn.dataset.sort); });
+  });
+
+  function updateFilter(skipUrl) {
+    var rawQuery = qInput.value.trim();
+    var tokens = rawQuery ? rawQuery.toLowerCase().split(/\s+/).filter(Boolean) : [];
+    var visibleCount = 0;
+
+    topicCards.forEach(function(card) {
+      var hay = card.dataset.q || '';
+      var matchQuery = tokens.length === 0 || tokens.every(function(tok) { return hay.indexOf(tok) >= 0; });
+      var matchCat = (activeCat === 'all') || card.dataset.cat === activeCat;
+
+      var show = matchQuery && matchCat;
+      card.hidden = !show;
+      if (show) visibleCount++;
+    });
+
+    var filtered = Boolean(rawQuery || activeCat !== 'all');
+    if (filtered) {
+      countEl.textContent = '표시 중: ' + visibleCount + ' / ' + topicCards.length + '개 주제';
+    } else {
+      countEl.textContent = '전체 ' + topicCards.length + '개 주제';
+    }
+
+    emptyEl.style.display = (visibleCount === 0) ? 'block' : 'none';
+    if (resetBtn) resetBtn.hidden = !filtered;
+
+    catBtns.forEach(function(btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.cat === activeCat));
+    });
+
+    if (!skipUrl) syncUrl();
+  }
+
+  function resetAll() {
+    qInput.value = '';
+    activeCat = 'all';
+    updateFilter();
+  }
+
+  qInput.addEventListener('input', function() { updateFilter(); });
+  if (resetBtn) resetBtn.addEventListener('click', resetAll);
+  if (emptyResetBtn) emptyResetBtn.addEventListener('click', function() {
+    resetAll();
+    qInput.focus();
+  });
+
+  catBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      activeCat = btn.dataset.cat;
+      updateFilter();
+    });
+  });
+
+  // Sidebar item click: auto-reset if hidden, smooth scroll, brief highlight
+  sbItems.forEach(function(item) {
+    item.addEventListener('click', function(ev) {
+      var targetId = item.dataset.target;
+      var targetCard = targetId ? document.getElementById(targetId) : null;
+      if (!targetCard) return;
+      ev.preventDefault();
+      if (targetCard.hidden) resetAll();
+      closeMobileSidebar();
+      targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      targetCard.classList.remove('card-flash');
+      void targetCard.offsetWidth;
+      targetCard.classList.add('card-flash');
+      setTimeout(function() { targetCard.classList.remove('card-flash'); }, 1100);
+      setActiveSidebarItem(targetId);
+    });
+  });
+
+  function setActiveSidebarItem(id) {
+    sbItems.forEach(function(item) {
+      item.classList.toggle('active', item.dataset.target === id);
     });
   }
 
-  // Scrollspy & Back-to-top button
-  var topicCards = document.querySelectorAll('.topic-card');
-
-  window.addEventListener('scroll', function() {
+  var scrollTicking = false;
+  function onScroll() {
+    scrollTicking = false;
     var st = window.scrollY || document.documentElement.scrollTop;
-    
-    // Header shadow
-    if (navbar) {
-      navbar.classList.toggle('scrolled', st > 20);
-    }
-
-    // Back to top button visibility
-    if (bttBtn) {
-      bttBtn.style.display = st > 280 ? 'inline-flex' : 'none';
-    }
-
-    // Scrollspy synchronization with select box
-    if (topicSelect && document.activeElement !== topicSelect) {
-      var currentId = '';
-      var threshold = window.innerHeight * 0.35;
-      topicCards.forEach(function(card) {
-        var rect = card.getBoundingClientRect();
-        if (rect.top <= threshold && rect.bottom >= 80) {
-          currentId = card.id;
-        }
-      });
-      if (topicSelect.value !== currentId) {
-        topicSelect.value = currentId;
-      }
+    if (navbar) navbar.classList.toggle('scrolled', st > 16);
+    if (bttBtn) bttBtn.style.display = st > 240 ? 'inline-flex' : 'none';
+    var currentId = '';
+    var threshold = window.innerHeight * 0.35;
+    topicCards.forEach(function(card) {
+      if (card.hidden) return;
+      var rect = card.getBoundingClientRect();
+      if (rect.top <= threshold && rect.bottom >= 70) currentId = card.id;
+    });
+    setActiveSidebarItem(currentId);
+  }
+  window.addEventListener('scroll', function() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(onScroll);
     }
   }, { passive: true });
 
@@ -969,77 +1325,37 @@ h2.topic-title {
     });
   }
 
-  // Search & Filter state
-  var countEl = document.getElementById('count');
-  var emptyEl = document.getElementById('empty');
-  var roadmapSteps = document.querySelectorAll('.roadmap-step');
-  var activeFilter = 'all';
-
-  function updateFilter() {
-    var query = qInput.value.trim().toLowerCase();
-    var visibleCount = 0;
-
-    topicCards.forEach(function(card) {
-      var hay = card.dataset.q || '';
-      var tiers = (card.dataset.tiers || '').split(' ');
-      
-      var matchQuery = !query || hay.indexOf(query) >= 0;
-      var matchFilter = (activeFilter === 'all') || tiers.indexOf(activeFilter) >= 0;
-
-      var show = matchQuery && matchFilter;
-      card.hidden = !show;
-      if (show) visibleCount++;
-    });
-
-    // Update status text
-    var statusText = '';
-    if (query && activeFilter !== 'all') {
-      statusText = '"' + qInput.value.trim() + '" 검색 및 필터 결과: ' + visibleCount + '개 주제';
-    } else if (query) {
-      statusText = '"' + qInput.value.trim() + '" 검색 결과: ' + visibleCount + '개 주제';
-    } else if (activeFilter !== 'all') {
-      var activeStep = document.querySelector('.roadmap-step[data-tier="' + activeFilter + '"] .step-name');
-      var label = activeStep ? activeStep.textContent.trim() : activeFilter;
-      statusText = label + ' 필터: ' + visibleCount + '개 주제';
-    } else {
-      statusText = '전체 ' + topicCards.length + '개 주제';
-    }
-
-    countEl.textContent = statusText;
-    emptyEl.style.display = (visibleCount === 0) ? 'block' : 'none';
-
-    // Sync active state on roadmap steps
-    roadmapSteps.forEach(function(step) {
-      step.classList.toggle('active', step.dataset.tier === activeFilter);
-    });
-  }
-
-  qInput.addEventListener('input', updateFilter);
-
-  // Roadmap steps click
-  roadmapSteps.forEach(function(step) {
-    step.addEventListener('click', function() {
-      var target = step.dataset.tier;
-      activeFilter = (activeFilter === target) ? 'all' : target;
-      updateFilter();
-    });
-  });
-
-  // Global keyboard shortcuts: '/' to focus search, 'Escape' to clear
   document.addEventListener('keydown', function(e) {
-    if (e.key === '/' && document.activeElement !== qInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+    var inField = document.activeElement === qInput || document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA';
+    if (e.key === '/' && !inField) {
       e.preventDefault();
       qInput.focus();
       qInput.select();
+    } else if (e.key === '[' && !inField && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      toggleSidebar();
     } else if (e.key === 'Escape') {
-      if (document.activeElement === qInput || qInput.value || activeFilter !== 'all') {
-        qInput.value = '';
-        activeFilter = 'all';
+      if (r.classList.contains('mobile-sidebar-open')) {
+        closeMobileSidebar();
+      } else if (document.activeElement === qInput || qInput.value || activeCat !== 'all') {
         qInput.blur();
-        updateFilter();
+        resetAll();
       }
     }
   });
+
+  try {
+    var initParams = new URLSearchParams(location.search);
+    var initQ = initParams.get('q');
+    var initCat = initParams.get('cat');
+    var initSort = initParams.get('sort');
+    var initView = initParams.get('view');
+    if (initView === 'grid' || initView === 'list') applyView(initView, true);
+    if (initSort === 'updated') applySort('updated', true);
+    if (initQ) qInput.value = initQ;
+    if (initCat && document.querySelector('.cat-tab[data-cat="' + initCat + '"]')) activeCat = initCat;
+    if (initQ || activeCat !== 'all') updateFilter(true);
+  } catch(e) {}
 })();
 </script>
 </body>

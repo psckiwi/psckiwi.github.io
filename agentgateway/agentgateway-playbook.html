@@ -1,36 +1,72 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>agentgateway 활용편 — 따라 하기</title>
-<script>(function(){var t='dark';try{t=localStorage.getItem('agentgateway-guide-theme')||'dark'}catch(e){}if(t!=='auto')document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();</script>
-<style>:root{--bg:#0b0b0d;--fg:#ececee;--muted:#9a9aa3;--card:#141418;--card2:#1b1b21;--border:#2a2a31;--accent:#7c83ff;--green:#34d399;--amber:#fbbf24;--pink:#f472b6;--cyan:#22d3ee;--red:#f87171}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#fafafa;--fg:#18181b;--muted:#5f5f6b;--card:#fff;--card2:#f3f3f7;--border:#e2e2e8;--accent:#4f46e5;--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0891b2;--red:#dc2626}}
-:root[data-theme="light"]{--bg:#fafafa;--fg:#18181b;--muted:#5f5f6b;--card:#fff;--card2:#f3f3f7;--border:#e2e2e8;--accent:#4f46e5;--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0891b2;--red:#dc2626}
-:root{color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){color-scheme:light}}
-/* 테마 전환 버튼 */
-.theme-toggle{position:fixed;top:12px;right:14px;z-index:30;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.theme-toggle button{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}
-.theme-toggle button:hover{color:var(--fg)}
-.theme-toggle button.on{background:var(--accent);color:#fff}
-@media print{.theme-toggle{display:none}}
+<script>(function(){var d=document.documentElement,t='auto';try{t=localStorage.getItem('docs-site-theme')||localStorage.getItem('docs-index-theme')||'auto'}catch(e){}if(t==='light'||t==='dark')d.setAttribute('data-theme',t);try{if(localStorage.getItem('docs-guide-sidenav')==='collapsed')d.classList.add('sidenav-collapsed')}catch(e){}})();</script>
+<style>:root{--bg:#090d16;--fg:#f8fafc;--muted:#94a3b8;--subtle:#64748b;--card:#111827;--card2:#162032;--border:#1e293b;--accent:#6366f1;--accent-light:rgba(99,102,241,.15);--nav-backdrop:rgba(9,13,22,.88);--green:#34d399;--amber:#fbbf24;--pink:#f472b6;--cyan:#38bdf8;--red:#f87171;--k-easy:#34d399;--k-overview:#38bdf8;--k-essentials:#fbbf24;--k-playbook:#f472b6;--k-guide:#818cf8;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--subtle:#64748b;--card:#ffffff;--card2:#f1f5f9;--border:#e2e8f0;--accent:#4f46e5;--accent-light:#eef2ff;--nav-backdrop:rgba(248,250,252,.88);--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0284c7;--red:#dc2626;--k-easy:#059669;--k-overview:#0284c7;--k-essentials:#d97706;--k-playbook:#db2777;--k-guide:#4f46e5;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--subtle:#64748b;--card:#ffffff;--card2:#f1f5f9;--border:#e2e8f0;--accent:#4f46e5;--accent-light:#eef2ff;--nav-backdrop:rgba(248,250,252,.88);--green:#059669;--amber:#d97706;--pink:#db2777;--cyan:#0284c7;--red:#dc2626;--k-easy:#059669;--k-overview:#0284c7;--k-essentials:#d97706;--k-playbook:#db2777;--k-guide:#4f46e5;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:color-mix(in srgb,var(--accent) 13%,transparent);padding:1px 6px;border-radius:5px;word-break:break-word}
 pre{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto;font:12.8px/1.6 ui-monospace,Menlo,monospace}
 pre code{background:none;padding:0}
 kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card2)}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:0 auto}
-@media (max-width:900px){.layout{grid-template-columns:1fr}.sidenav{display:none}}
-.sidenav{position:sticky;top:0;height:100dvh;overflow-y:auto;padding:24px 14px;border-right:1px solid var(--border);font-size:13.5px}
-.sidenav a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:6px}
+/* 공통 상단 GNB */
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--pink));width:0;z-index:110;pointer-events:none}
+.site-gnb{position:sticky;top:0;z-index:100;background:var(--nav-backdrop);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.gnb-inner{max-width:1440px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:51px}
+.gnb-left{display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:1}
+.gnb-toggle{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
+.gnb-toggle:hover{color:var(--fg);border-color:var(--accent);background:var(--card2)}
+.gnb-brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;letter-spacing:-.02em;color:var(--fg)!important;text-decoration:none!important;white-space:nowrap;flex-shrink:0}
+.gnb-brand:hover{opacity:.85}
+.brand-mark{color:var(--accent);flex-shrink:0;display:block}
+.tier-dot{width:7px;height:7px;border-radius:50%;background:var(--k,var(--accent));flex-shrink:0}
+.gnb-sep{color:var(--subtle);font-size:14px;user-select:none;flex-shrink:0}
+.gnb-topic{font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.gnb-docnav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;flex-shrink:1}
+.gnb-docnav::-webkit-scrollbar{display:none}
+.gnb-docnav a{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;white-space:nowrap;transition:color .15s,border-color .15s,background-color .15s}
+.gnb-docnav a:hover{color:var(--fg);border-color:var(--k,var(--accent));background:color-mix(in srgb,var(--k,var(--accent)) 10%,var(--card))}
+.gnb-docnav a.cur{color:var(--fg);border-color:var(--k,var(--accent));background:color-mix(in srgb,var(--k,var(--accent)) 18%,var(--card));box-shadow:0 0 0 1px var(--k,var(--accent))}
+.gnb-docnav a.t-easy{--k:var(--k-easy)} .gnb-docnav a.t-overview{--k:var(--k-overview)} .gnb-docnav a.t-essentials{--k:var(--k-essentials)} .gnb-docnav a.t-playbook{--k:var(--k-playbook)} .gnb-docnav a.t-guide{--k:var(--k-guide)}
+.gnb-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.theme-switch{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--border)}
+.theme-switch button{font:inherit;font-size:12px;font-weight:500;border:0;background:none;color:var(--muted);padding:3px 9px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:color .15s,background-color .15s}
+.theme-switch button:hover{color:var(--fg)}
+.theme-switch button.on,.theme-switch button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:600}
+/* 본문 쉘: 접이식 좌측 목차 + 본문 */
+.layout{display:flex;max-width:1440px;margin:0 auto;min-height:calc(100dvh - 52px)}
+.sidenav{width:256px;flex-shrink:0;position:sticky;top:52px;height:calc(100dvh - 52px);overflow-y:auto;overscroll-behavior:contain;padding:18px 12px 28px;border-right:1px solid var(--border);background:var(--bg);font-size:13.5px;transition:width .2s ease,padding .2s ease,opacity .18s ease,border-color .2s ease}
+.sidenav-collapsed .sidenav{width:0;padding-left:0;padding-right:0;border-right-color:transparent;overflow:hidden;opacity:0;pointer-events:none}
+.sidenav a{display:block;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:7px;line-height:1.45}
 .sidenav a:hover,.sidenav a.on{color:var(--fg);background:var(--card2)}
-.sidenav .sub a{padding-left:22px;font-size:12.5px}
-main{padding:28px 36px 120px;min-width:0}
-@media (max-width:700px){main{padding:20px 16px 80px}}
-.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--pink));width:0;z-index:20}
+.sidenav a.on{color:var(--accent);background:var(--accent-light);font-weight:700}
+.sidenav .sub a{padding-left:20px;font-size:12.5px}
+.sidenav-backdrop{display:none}
+main{flex:1 1 auto;padding:28px 36px 120px;min-width:0;max-width:1080px;margin:0 auto}
+.ov-wrap{max-width:1080px;margin:0 auto;padding:28px 32px 100px}
+.chapter,[id]{scroll-margin-top:72px}
+@media (max-width:1080px){
+  .gnb-inner{flex-wrap:wrap;gap:6px 10px;padding:8px 14px}
+  .gnb-docnav{order:3;flex-basis:100%;padding-top:6px;border-top:1px solid var(--border)}
+  .chapter,[id]{scroll-margin-top:108px}
+}
+@media (max-width:960px){
+  .sidenav,.sidenav-collapsed .sidenav{position:fixed;top:94px;left:0;bottom:0;height:auto;width:272px;padding:16px 12px 28px;border-right:1px solid var(--border);background:var(--card);box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:95;opacity:1;overflow-y:auto;transform:translateX(-105%);pointer-events:none;transition:transform .2s ease}
+  .mobile-sidenav-open .sidenav{transform:translateX(0);pointer-events:auto}
+  .mobile-sidenav-open .sidenav-backdrop{display:block;position:fixed;inset:94px 0 0 0;background:rgba(0,0,0,.45);backdrop-filter:blur(2px);z-index:90}
+}
+@media (max-width:700px){
+  .gnb-brand-text{display:none}
+  .gnb-topic{max-width:150px}
+  .theme-switch .th-lbl{display:none}
+  main,.ov-wrap{padding:20px 16px 80px}
+}
+@media print{.site-gnb,.sidenav,.sidenav-backdrop,.progress{display:none!important}}
 /* chapter */
 .chapter{margin-top:72px;padding-top:12px;border-top:1px solid var(--border)}
 .chapter > .ch-head .ch-no{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--accent)}
@@ -146,27 +182,15 @@ details.adv[open]{border-style:solid}
 .start-here > b:first-child::before{content:"🚩 "}
 .gl{color:var(--muted);font-size:.92em}
 
-.sidenav .brand{font-weight:700;padding:0 10px 12px;display:block;color:var(--fg)}
+.sidenav .brand{font-weight:700;font-size:12px;letter-spacing:.02em;color:var(--subtle);padding:0 10px 8px;margin-bottom:6px;border-bottom:1px solid var(--border);display:block}
 .sidenav .sub{display:none}
 .sidenav a.on + .sub{display:block}
 .sidenav a[data-ch]{margin-top:2px}
-
-.docnav{display:flex;flex-wrap:wrap;gap:4px;padding:0 6px 14px}
-.docnav a{padding:3px 9px!important;border-radius:999px!important;border:1px solid var(--border);font-size:12px!important;display:inline-block!important}
-.docnav a.cur{background:var(--accent);color:#fff!important;border-color:var(--accent)}
-.home-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)!important;text-decoration:none;padding:4px 10px 4px 8px!important;border-radius:999px;border:1px solid var(--border)}
-.home-link:hover{color:var(--fg)!important;border-color:var(--accent)}
-.home-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.docnav-wrap{padding:0 6px 10px}
-.sidenav a.home-link{display:inline-flex!important;border-radius:999px!important;padding:4px 11px 4px 9px!important;color:var(--muted)!important}
-.sidenav a.home-link:hover{background:none;color:var(--fg)!important}
-.home-top{display:none;margin:0 0 14px}
-@media (max-width:900px){.home-top{display:inline-flex}}
-@media print{.home-link{display:none!important}}
 </style></head>
-<body><div class="progress"></div><div class="theme-toggle" role="group" aria-label="화면 테마"><button data-theme-set="auto" title="시스템 설정 따라가기">🖥 자동</button><button data-theme-set="light" title="밝은 화면">☀️ 라이트</button><button data-theme-set="dark" title="어두운 화면">🌙 다크</button></div>
-<div class="layout"><nav class="sidenav"><span class="brand">agentgateway 활용편</span><div class="docnav-wrap"><a class="home-link" href="../index.html" title="전체 문서 목록으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>전체 문서 목록</a></div><div class="docnav"><a href="agentgateway-easy.html" class="">쉬운 설명</a><a href="agentgateway-overview.html" class="">한눈에 보기</a><a href="agentgateway-essentials.html" class="">필수판</a><a href="agentgateway-playbook.html" class="cur">활용편</a><a href="agentgateway-guide.html" class="">완전 가이드</a></div><a href="#pb0" data-ch="pb0"><b>시작 전 준비</b></a><div class="sub"><a href="#pb0-map">실습 10개 지도 — 기본과 선택, 이어지는 장</a><a href="#pb0-how">한 단계를 읽는 방법</a><a href="#pb0-need">준비물 — 시작 전에 확인할 것</a><a href="#pb0-install">따라 하기 — 설치하고 켜서 관리 화면 열기</a><a href="#pb0-file">설정 파일 — 어디에 있고 무엇이 들어 있나</a><a href="#pb0-run-two">켜는 방법 두 가지 — 주소가 달라지는 이유</a><a href="#pb0-ready">여기까지 되면 갖춰진 것</a><a href="#pb0-stuck">막히면 — 증상별 안내</a></div><a href="#pb1" data-ch="pb1"><b>1. 첫 결과</b></a><div class="sub"><a href="#pb1-what">무엇을 만드나 — 요청이 지나가는 길</a><a href="#pb1-prep">준비물</a><a href="#pb1-steps">따라 하기 — 다섯 단계</a><a href="#pb1-providers">다른 공급자로 할 때 — 바뀌는 값</a><a href="#pb1-match">Incoming model match — 모델 이름 맞추기</a><a href="#pb1-keys">Provider API key — 키를 넣는 네 가지 방법</a><a href="#pb1-clients">내 프로그램에서 부를 때 — 주소만 바꾸면 됩니다</a><a href="#pb1-stuck">막히면 — 증상별 안내</a></div><a href="#pb2" data-ch="pb2"><b>2. MCP 서버를 연결해 도구 불러 보기</b></a><div class="sub"><a href="#pb2-what">무엇을 만드나 — 도구로 가는 길</a><a href="#pb2-prep">준비물</a><a href="#pb2-steps">따라 하기 — 네 단계</a><a href="#pb2-curl">같은 일을 curl 로 — 세션이 오가는 순서</a><a href="#pb2-config">설정 파일로 하면 — 같은 일을 글 몇 줄로</a><a href="#pb2-transports">다른 MCP 서버를 붙일 때 — 연결 방식 고르기</a><a href="#pb2-cors">Apply CORS 가 한 일</a><a href="#pb2-stuck">막히면 — 증상별 안내</a></div><a href="#pb3" data-ch="pb3"><b>3. 관리 화면과 플레이그라운드로 확인하고 고치기</b></a><div class="sub"><a href="#pb3-prep">먼저 해 둘 것</a><a href="#pb3-steps">따라 하기</a><a href="#pb3-storage">저장 방식 세 가지 — 화면에서 고친 것이 어디에 남나</a><a href="#pb3-stuck">막혔을 때 — 증상별 안내</a><a href="#pb3-next">다음에 할 일 — 여러 사람이 쓰게 될 때</a></div><a href="#pb4" data-ch="pb4"><b>4. 진짜 키는 숨기고 사람마다 가상 키 나눠 주기</b></a><div class="sub"><a href="#pb4-prep">먼저 해 둘 것</a><a href="#pb4-how">가상 키가 동작하는 방식</a><a href="#pb4-steps">따라 하기</a><a href="#pb4-provider-key">공급자 키 쪽 — 어떻게 넣었느냐에 따라 바꾸는 법이 다릅니다</a><a href="#pb4-file">설정 파일로 같은 일 하기</a><a href="#pb4-safe">지켜야 할 보안 수칙</a><a href="#pb4-stuck">막혔을 때 — 응답 번호로 찾기</a></div><a href="#pb5" data-ch="pb5"><b>5. 여러 모델을 이름 하나로 묶고 장애에 대비하기</b></a><div class="sub"><a href="#pb5-prep">먼저 해 둘 것</a><a href="#pb5-steps">따라 하기</a><a href="#pb5-modes">대상을 고르는 네 가지 방법</a><a href="#pb5-health">언제 &quot;밀려나나&quot; — 건강과 밀어내기</a><a href="#pb5-more">이름을 내거는 다른 방법, 그 밖의 대비 수단</a><a href="#pb5-stuck">막혔을 때 — 증상별 안내</a></div><a href="#pb6" data-ch="pb6"><b>6. 프롬프트 가드로 민감한 내용 막기</b></a><div class="sub"><a href="#pb6-prep">먼저 해 둘 것</a><a href="#pb6-idea">가드가 할 수 있는 세 가지</a><a href="#pb6-steps">따라 하기</a><a href="#pb6-audit">막기 전에 지켜보기 — 감사 모드</a><a href="#pb6-file">설정 파일로 같은 일 하기</a><a href="#pb6-next">더 막고 싶을 때 — 다음에 볼 것</a><a href="#pb6-stuck">막히면</a></div><a href="#pb7" data-ch="pb7"><b>7. 예산과 속도 제한으로 비용 지키기</b></a><div class="sub"><a href="#pb7-prep">먼저 해 둘 것</a><a href="#pb7-choose">두 방법 고르기 — 물통인가, 장부인가</a><a href="#pb7-bucket">1부 따라 하기 — 토큰 물통</a><a href="#pb7-budget">2부 따라 하기 — 키별 달러 예산</a><a href="#pb7-silent">조용히 아무것도 막지 않는 경우</a><a href="#pb7-stuck">막히면</a></div><a href="#pb8" data-ch="pb8"><b>8. MCP 서버 여러 개를 하나로 묶고 쓸 수 있는 도구 제한하기</b></a><div class="sub"><a href="#pb8-prep">먼저 해 둘 것</a><a href="#pb8-idea">오늘 만드는 것 — 묶기, 그리고 거르기</a><a href="#pb8-steps">따라 하기</a><a href="#pb8-rules">규칙을 더 세밀하게 — 허용 · 거부 · 필수</a><a href="#pb8-condition">숨기기와 연락하지 않기는 다릅니다</a><a href="#pb8-more">묶은 서버 다듬기 — 다음에 볼 것</a><a href="#pb8-stuck">막히면</a></div><a href="#pb9" data-ch="pb9"><b>9. 쿠버네티스에 올려 같은 일 해 보기</b></a><div class="sub"><a href="#pb9-prep">먼저 해 둘 것</a><a href="#pb9-diff">독립 실행형과 무엇이 다른가</a><a href="#pb9-steps">따라 하기</a><a href="#pb9-more">더 해 보기 — 일반 HTTP 와 AI 어시스턴트 스킬</a><a href="#pb9-resources">내가 올린 리소스가 프록시에서 무엇이 되나</a><a href="#pb9-cleanup">정리하기 — 만든 것 지우기</a><a href="#pb9-stuck">막혔을 때 — 증상별 안내</a></div><a href="#pb10" data-ch="pb10"><b>10. 막힘 해결</b></a><div class="sub"><a href="#pb10-prep">먼저 해 둘 것 — 관리자 주소와 주의 사항</a><a href="#pb10-map">어디부터 볼까 — 증상별 진단 도구 고르기</a><a href="#pb10-steps">따라 하기 — 막힘 해결 6단계</a><a href="#pb10-errors">클라이언트 오류 메시지 사전 — 짧은 문구 뒤에 숨은 원인</a><a href="#pb10-faq">자주 묻는 질문과 환경별 막힘</a></div></nav>
-<main><a class="home-link home-top" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>전체 문서 목록</a><section class="chapter" id="pb0">
+<body><div class="progress"></div><header class="site-gnb"><div class="gnb-inner"><div class="gnb-left"><button type="button" class="gnb-toggle" id="sidenav-toggle" aria-label="문서 목차 열기/접기" aria-controls="sidenav" aria-expanded="true" title="목차 열기/접기 ([)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><a class="gnb-brand home-link" href="../index.html" title="전체 문서 목록으로"><svg class="brand-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg><span class="gnb-brand-text">지식 라이브러리</span></a><span class="gnb-sep" aria-hidden="true">›</span><span class="gnb-topic" title="agentgateway 가이드">agentgateway 가이드</span></div><nav class="gnb-docnav" aria-label="문서 단계 전환"><a href="agentgateway-easy.html" class="t-easy"><span class="tier-dot" aria-hidden="true"></span>쉬운 설명</a><a href="agentgateway-overview.html" class="t-overview"><span class="tier-dot" aria-hidden="true"></span>한눈에 보기</a><a href="agentgateway-essentials.html" class="t-essentials"><span class="tier-dot" aria-hidden="true"></span>필수판</a><a href="agentgateway-playbook.html" class="t-playbook cur" aria-current="page"><span class="tier-dot" aria-hidden="true"></span>활용편</a><a href="agentgateway-guide.html" class="t-guide"><span class="tier-dot" aria-hidden="true"></span>완전 가이드</a></nav><div class="gnb-right"><div class="theme-switch" role="group" aria-label="화면 테마 선택"><button type="button" data-theme-set="auto" aria-pressed="false" title="시스템 테마 연동"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg><span class="th-lbl">자동</span></button><button type="button" data-theme-set="light" aria-pressed="false" title="라이트 모드 고정"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><span class="th-lbl">라이트</span></button><button type="button" data-theme-set="dark" aria-pressed="false" title="다크 모드 고정"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span class="th-lbl">다크</span></button></div></div></div></header>
+<div class="layout"><nav class="sidenav" id="sidenav" aria-label="장별 목차"><span class="brand">agentgateway 활용편 목차</span><a href="#pb0" data-ch="pb0"><b>시작 전 준비</b></a><div class="sub"><a href="#pb0-map">실습 10개 지도 — 기본과 선택, 이어지는 장</a><a href="#pb0-how">한 단계를 읽는 방법</a><a href="#pb0-need">준비물 — 시작 전에 확인할 것</a><a href="#pb0-install">따라 하기 — 설치하고 켜서 관리 화면 열기</a><a href="#pb0-file">설정 파일 — 어디에 있고 무엇이 들어 있나</a><a href="#pb0-run-two">켜는 방법 두 가지 — 주소가 달라지는 이유</a><a href="#pb0-ready">여기까지 되면 갖춰진 것</a><a href="#pb0-stuck">막히면 — 증상별 안내</a></div><a href="#pb1" data-ch="pb1"><b>1. 첫 결과</b></a><div class="sub"><a href="#pb1-what">무엇을 만드나 — 요청이 지나가는 길</a><a href="#pb1-prep">준비물</a><a href="#pb1-steps">따라 하기 — 다섯 단계</a><a href="#pb1-providers">다른 공급자로 할 때 — 바뀌는 값</a><a href="#pb1-match">Incoming model match — 모델 이름 맞추기</a><a href="#pb1-keys">Provider API key — 키를 넣는 네 가지 방법</a><a href="#pb1-clients">내 프로그램에서 부를 때 — 주소만 바꾸면 됩니다</a><a href="#pb1-stuck">막히면 — 증상별 안내</a></div><a href="#pb2" data-ch="pb2"><b>2. MCP 서버를 연결해 도구 불러 보기</b></a><div class="sub"><a href="#pb2-what">무엇을 만드나 — 도구로 가는 길</a><a href="#pb2-prep">준비물</a><a href="#pb2-steps">따라 하기 — 네 단계</a><a href="#pb2-curl">같은 일을 curl 로 — 세션이 오가는 순서</a><a href="#pb2-config">설정 파일로 하면 — 같은 일을 글 몇 줄로</a><a href="#pb2-transports">다른 MCP 서버를 붙일 때 — 연결 방식 고르기</a><a href="#pb2-cors">Apply CORS 가 한 일</a><a href="#pb2-stuck">막히면 — 증상별 안내</a></div><a href="#pb3" data-ch="pb3"><b>3. 관리 화면과 플레이그라운드로 확인하고 고치기</b></a><div class="sub"><a href="#pb3-prep">먼저 해 둘 것</a><a href="#pb3-steps">따라 하기</a><a href="#pb3-storage">저장 방식 세 가지 — 화면에서 고친 것이 어디에 남나</a><a href="#pb3-stuck">막혔을 때 — 증상별 안내</a><a href="#pb3-next">다음에 할 일 — 여러 사람이 쓰게 될 때</a></div><a href="#pb4" data-ch="pb4"><b>4. 진짜 키는 숨기고 사람마다 가상 키 나눠 주기</b></a><div class="sub"><a href="#pb4-prep">먼저 해 둘 것</a><a href="#pb4-how">가상 키가 동작하는 방식</a><a href="#pb4-steps">따라 하기</a><a href="#pb4-provider-key">공급자 키 쪽 — 어떻게 넣었느냐에 따라 바꾸는 법이 다릅니다</a><a href="#pb4-file">설정 파일로 같은 일 하기</a><a href="#pb4-safe">지켜야 할 보안 수칙</a><a href="#pb4-stuck">막혔을 때 — 응답 번호로 찾기</a></div><a href="#pb5" data-ch="pb5"><b>5. 여러 모델을 이름 하나로 묶고 장애에 대비하기</b></a><div class="sub"><a href="#pb5-prep">먼저 해 둘 것</a><a href="#pb5-steps">따라 하기</a><a href="#pb5-modes">대상을 고르는 네 가지 방법</a><a href="#pb5-health">언제 &quot;밀려나나&quot; — 건강과 밀어내기</a><a href="#pb5-more">이름을 내거는 다른 방법, 그 밖의 대비 수단</a><a href="#pb5-stuck">막혔을 때 — 증상별 안내</a></div><a href="#pb6" data-ch="pb6"><b>6. 프롬프트 가드로 민감한 내용 막기</b></a><div class="sub"><a href="#pb6-prep">먼저 해 둘 것</a><a href="#pb6-idea">가드가 할 수 있는 세 가지</a><a href="#pb6-steps">따라 하기</a><a href="#pb6-audit">막기 전에 지켜보기 — 감사 모드</a><a href="#pb6-file">설정 파일로 같은 일 하기</a><a href="#pb6-next">더 막고 싶을 때 — 다음에 볼 것</a><a href="#pb6-stuck">막히면</a></div><a href="#pb7" data-ch="pb7"><b>7. 예산과 속도 제한으로 비용 지키기</b></a><div class="sub"><a href="#pb7-prep">먼저 해 둘 것</a><a href="#pb7-choose">두 방법 고르기 — 물통인가, 장부인가</a><a href="#pb7-bucket">1부 따라 하기 — 토큰 물통</a><a href="#pb7-budget">2부 따라 하기 — 키별 달러 예산</a><a href="#pb7-silent">조용히 아무것도 막지 않는 경우</a><a href="#pb7-stuck">막히면</a></div><a href="#pb8" data-ch="pb8"><b>8. MCP 서버 여러 개를 하나로 묶고 쓸 수 있는 도구 제한하기</b></a><div class="sub"><a href="#pb8-prep">먼저 해 둘 것</a><a href="#pb8-idea">오늘 만드는 것 — 묶기, 그리고 거르기</a><a href="#pb8-steps">따라 하기</a><a href="#pb8-rules">규칙을 더 세밀하게 — 허용 · 거부 · 필수</a><a href="#pb8-condition">숨기기와 연락하지 않기는 다릅니다</a><a href="#pb8-more">묶은 서버 다듬기 — 다음에 볼 것</a><a href="#pb8-stuck">막히면</a></div><a href="#pb9" data-ch="pb9"><b>9. 쿠버네티스에 올려 같은 일 해 보기</b></a><div class="sub"><a href="#pb9-prep">먼저 해 둘 것</a><a href="#pb9-diff">독립 실행형과 무엇이 다른가</a><a href="#pb9-steps">따라 하기</a><a href="#pb9-more">더 해 보기 — 일반 HTTP 와 AI 어시스턴트 스킬</a><a href="#pb9-resources">내가 올린 리소스가 프록시에서 무엇이 되나</a><a href="#pb9-cleanup">정리하기 — 만든 것 지우기</a><a href="#pb9-stuck">막혔을 때 — 증상별 안내</a></div><a href="#pb10" data-ch="pb10"><b>10. 막힘 해결</b></a><div class="sub"><a href="#pb10-prep">먼저 해 둘 것 — 관리자 주소와 주의 사항</a><a href="#pb10-map">어디부터 볼까 — 증상별 진단 도구 고르기</a><a href="#pb10-steps">따라 하기 — 막힘 해결 6단계</a><a href="#pb10-errors">클라이언트 오류 메시지 사전 — 짧은 문구 뒤에 숨은 원인</a><a href="#pb10-faq">자주 묻는 질문과 환경별 막힘</a></div></nav>
+<div class="sidenav-backdrop" id="sidenav-backdrop" aria-hidden="true"></div>
+<main><section class="chapter" id="pb0">
 <style>
 #pb0{border-top:none;margin-top:0}
 #pb0 .nw td:first-child{white-space:nowrap;font-weight:600}
@@ -4201,12 +4225,33 @@ psql "$DATABASE_URL" -c "DELETE FROM _agentgateway_request_log_migrations WHERE 
 (function(){
   var root=document.documentElement, btns=document.querySelectorAll('[data-theme-set]');
   function cur(){return root.getAttribute('data-theme')||'auto'}
-  function mark(){var c=cur();btns.forEach(function(b){b.classList.toggle('on',b.dataset.themeSet===c);b.setAttribute('aria-pressed',b.dataset.themeSet===c)})}
+  function mark(){var c=cur();btns.forEach(function(b){var on=b.dataset.themeSet===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
   btns.forEach(function(b){b.onclick=function(){var t=b.dataset.themeSet;
-    if(t==='auto'){root.removeAttribute('data-theme');try{localStorage.setItem('agentgateway-guide-theme','auto')}catch(e){}}
-    else{root.setAttribute('data-theme',t);try{localStorage.setItem('agentgateway-guide-theme',t)}catch(e){}}
+    if(t==='auto'){root.removeAttribute('data-theme');try{localStorage.setItem('docs-site-theme','auto')}catch(e){}}
+    else{root.setAttribute('data-theme',t);try{localStorage.setItem('docs-site-theme',t)}catch(e){}}
     mark()}});
   mark();
+  var sbBtn=document.getElementById('sidenav-toggle'), sbBg=document.getElementById('sidenav-backdrop'), sb=document.getElementById('sidenav');
+  if(sbBtn && sb){
+    var mq=window.matchMedia('(max-width: 960px)'), SKEY='docs-guide-sidenav';
+    function syncSb(){var open=mq.matches?root.classList.contains('mobile-sidenav-open'):!root.classList.contains('sidenav-collapsed');sbBtn.setAttribute('aria-expanded',String(open))}
+    function toggleSb(){
+      if(mq.matches){root.classList.toggle('mobile-sidenav-open')}
+      else{var col=root.classList.toggle('sidenav-collapsed');try{localStorage.setItem(SKEY,col?'collapsed':'open')}catch(e){}}
+      syncSb();
+    }
+    function closeMob(){if(root.classList.contains('mobile-sidenav-open')){root.classList.remove('mobile-sidenav-open');syncSb()}}
+    syncSb();
+    sbBtn.onclick=toggleSb;
+    if(sbBg) sbBg.onclick=closeMob;
+    sb.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMob)});
+    if(mq.addEventListener) mq.addEventListener('change',function(){if(!mq.matches)root.classList.remove('mobile-sidenav-open');syncSb()});
+    document.addEventListener('keydown',function(e){
+      var tag=document.activeElement && document.activeElement.tagName;
+      if(e.key==='[' && tag!=='INPUT' && tag!=='TEXTAREA' && tag!=='SELECT' && !e.metaKey && !e.ctrlKey && !e.altKey){e.preventDefault();toggleSb()}
+      else if(e.key==='Escape'){closeMob()}
+    });
+  }
 })();
 (function(){
   var stepControllers=new WeakMap();
@@ -4295,9 +4340,11 @@ psql "$DATABASE_URL" -c "DELETE FROM _agentgateway_request_log_migrations WHERE 
   var links={}; document.querySelectorAll('.sidenav a[data-ch]').forEach(function(a){links[a.dataset.ch]=a});
   var chs=[].slice.call(document.querySelectorAll('section.chapter'));
   function rev(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*0.95) el.classList.add('in')})}
-  function onScroll(){rev();var h=document.documentElement; bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-    var cur=chs[0]; chs.forEach(function(c){if(c.getBoundingClientRect().top<120) cur=c});
+  var ticking=false;
+  function onScroll(){ticking=false;rev();var h=document.documentElement,den=h.scrollHeight-h.clientHeight; if(bar)bar.style.width=(den>0?(h.scrollTop/den*100):0)+'%';
+    if(!chs.length) return;
+    var cur=chs[0]; chs.forEach(function(c){if(c.getBoundingClientRect().top<140) cur=c});
     Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===cur.id)});}
-  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true}); onScroll();
 })();
 </script></body></html>

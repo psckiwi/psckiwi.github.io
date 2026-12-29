@@ -3,30 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>출처 목록</title>
-<script>(function(){var t='dark';try{t=localStorage.getItem('docs-index-theme')||'dark'}catch(e){}if(t!=='auto')document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();</script>
+<title>공식 출처 목록 · 지식 라이브러리</title>
+<script>(function(){var t='auto';try{t=localStorage.getItem('docs-site-theme')||localStorage.getItem('docs-index-theme')||'auto'}catch(e){}if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();</script>
 <style>
-:root{--bg:#090d16;--fg:#f8fafc;--muted:#94a3b8;--line:#1e293b;--accent:#a5b4fc;color-scheme:dark}
-:root[data-theme="light"]{--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--line:#e2e8f0;--accent:#4338ca;color-scheme:light}
-@media (prefers-color-scheme: light){:root:not([data-theme]){--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--line:#e2e8f0;--accent:#4338ca;color-scheme:light}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
-a{color:var(--accent)}
-h1{font-size:1.6rem;margin:.6rem 0}
-h2{font-size:1.2rem;margin:2.2rem 0 .3rem;padding-top:1rem;border-top:1px solid var(--line)}
+:root{--bg:#090d16;--card:#111827;--fg:#f8fafc;--muted:#94a3b8;--subtle:#64748b;--line:#1e293b;--accent:#6366f1;--accent-light:rgba(99,102,241,.15);--nav-backdrop:rgba(9,13,22,.88);color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f8fafc;--card:#ffffff;--fg:#0f172a;--muted:#475569;--subtle:#64748b;--line:#e2e8f0;--accent:#4f46e5;--accent-light:#eef2ff;--nav-backdrop:rgba(248,250,252,.88);color-scheme:light}}
+:root[data-theme="light"]{--bg:#f8fafc;--card:#ffffff;--fg:#0f172a;--muted:#475569;--subtle:#64748b;--line:#e2e8f0;--accent:#4f46e5;--accent-light:#eef2ff;--nav-backdrop:rgba(248,250,252,.88);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.site-gnb{position:sticky;top:0;z-index:100;background:var(--nav-backdrop);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.gnb-inner{max-width:1440px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:51px}
+.gnb-left{display:flex;align-items:center;gap:8px;min-width:0}
+.gnb-brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;letter-spacing:-.02em;color:var(--fg);text-decoration:none;white-space:nowrap}
+.gnb-brand:hover{opacity:.85;text-decoration:none}
+.brand-mark{color:var(--accent);flex-shrink:0;display:block}
+.gnb-sep{color:var(--subtle);font-size:14px}
+.gnb-topic{font-size:13.5px;font-weight:700;color:var(--muted)}
+.theme-switch{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.theme-switch button{font:inherit;font-size:12px;font-weight:500;border:0;background:none;color:var(--muted);padding:3px 9px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.theme-switch button:hover{color:var(--fg)}
+.theme-switch button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:600}
+main{max-width:920px;margin:0 auto;padding:24px 20px 72px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:24px;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:18px;margin:2rem 0 .35rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+section{scroll-margin-top:68px}
 .meta,.lead,.u{color:var(--muted)}
 .u{font-size:.8rem;word-break:break-all}
-li{margin:.35rem 0}
-.toc{font-size:.9rem}
+li{margin:.4rem 0}
+.toc{font-size:.9rem;line-height:1.8;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+@media (max-width:680px){.theme-switch .th-lbl{display:none}}
 </style>
 </head>
 <body>
+<header class="site-gnb">
+  <div class="gnb-inner">
+    <div class="gnb-left">
+      <a class="gnb-brand" href="index.html" title="전체 문서 목록으로">
+        <svg class="brand-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg>
+        지식 라이브러리
+      </a>
+      <span class="gnb-sep" aria-hidden="true">›</span>
+      <span class="gnb-topic">공식 출처 목록</span>
+    </div>
+    <div class="theme-switch" role="group" aria-label="화면 테마 선택">
+      <button type="button" data-t="auto" aria-pressed="false" title="시스템 테마 연동"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg><span class="th-lbl">자동</span></button>
+      <button type="button" data-t="light" aria-pressed="false" title="라이트 모드 고정"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><span class="th-lbl">라이트</span></button>
+      <button type="button" data-t="dark" aria-pressed="false" title="다크 모드 고정"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span class="th-lbl">다크</span></button>
+    </div>
+  </div>
+</header>
 <main>
-<p><a href="index.html">← 전체 문서 목록</a></p>
-<h1>출처 목록</h1>
+<h1>공식 출처 목록</h1>
 <p class="lead">이 사이트의 문서는 아래 공식 문서를 읽고 한국어로 다시 쓴 것입니다. 원문은 각 링크에서 보세요 (원문 사본은 이 사이트에 두지 않습니다). 모두 1171쪽.</p>
 <p class="toc"><a href="#t-agent-goal-eval">에이전트 목표·평가 기준 가이드</a> · <a href="#t-agent-second-brain">에이전트 세컨드 브레인</a> · <a href="#t-agentgateway">agentgateway 가이드</a> · <a href="#t-ai-agent-system">AI 에이전트 시스템 가이드</a> · <a href="#t-aside">Aside (aside)</a> · <a href="#t-ego-lite">ego(lite) (ego-lite)</a> · <a href="#t-git-basics">git 기초 (git-basics)</a> · <a href="#t-hermes-agent">Hermes Agent 가이드</a> · <a href="#t-opensandbox">OpenSandbox</a> · <a href="#t-orca">Orca 가이드</a> · <a href="#t-paseo">Paseo (paseo)</a> · <a href="#t-web-server">웹 서버 (web-server)</a></p>
-<section id="t-agent-goal-eval"><h2>🎯 에이전트 목표·평가 기준 가이드</h2><p class="meta">원문 21쪽 · 수집일 2026-11-10</p><ol>
+<section id="t-agent-goal-eval"><h2>에이전트 목표·평가 기준 가이드</h2><p class="meta">원문 21쪽 · 수집일 2026-11-10</p><ol>
 <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" rel="noopener">Define success criteria and build evaluations (Anthropic Claude 플랫폼 문서, md, 웹)</a><br><span class="u">https://platform.claude.com/docs/en/test-and-evaluate/develop-tests</span></li>
 <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Prompting best practices (Anthropic Claude 플랫폼 문서, md, 웹)</a><br><span class="u">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</span></li>
 <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" rel="noopener">Prompt engineering overview (Anthropic Claude 플랫폼 문서, md, ai-agent-system 에서 복사)</a><br><span class="u">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview</span></li>
@@ -48,7 +81,7 @@ li{margin:.35rem 0}
 <li><a href="https://developers.openai.com/api/docs/guides/trace-grading" rel="noopener">Trace grading (OpenAI API 가이드, md, 웹)</a><br><span class="u">https://developers.openai.com/api/docs/guides/trace-grading</span></li>
 <li><a href="https://adk.dev/evaluate/index" rel="noopener">Why evaluate agents (Google ADK 문서, md, ai-agent-system 에서 복사)</a><br><span class="u">https://adk.dev/evaluate/index</span></li>
 <li><a href="https://adk.dev/evaluate/criteria/index" rel="noopener">Evaluation Criteria (Google ADK 문서, md, 웹)</a><br><span class="u">https://adk.dev/evaluate/criteria/index</span></li>
-</ol></section><section id="t-agent-second-brain"><h2>🧠 에이전트 세컨드 브레인</h2><p class="meta">원문 18쪽 · 수집일 2026-11-10</p><ol>
+</ol></section><section id="t-agent-second-brain"><h2>에이전트 세컨드 브레인</h2><p class="meta">원문 18쪽 · 수집일 2026-11-10</p><ol>
 <li><a href="https://code.claude.com/docs/en/memory" rel="noopener">CLAUDE.md(사람이 쓰는 지침)·자동 메모리, 범위(조직·프로젝트·개인), 불러오는 순서, rules</a><br><span class="u">https://code.claude.com/docs/en/memory</span></li>
 <li><a href="https://code.claude.com/docs/en/sub-agents" rel="noopener">서브에이전트 정의 파일, 자기 컨텍스트, 도구 제한, 지속 메모리</a><br><span class="u">https://code.claude.com/docs/en/sub-agents</span></li>
 <li><a href="https://code.claude.com/docs/en/agent-teams" rel="noopener">에이전트 팀 — 리더·팀원, 공유 작업 목록, 서로 메시지, 팀원이 받는 맥락</a><br><span class="u">https://code.claude.com/docs/en/agent-teams</span></li>
@@ -67,7 +100,7 @@ li{margin:.35rem 0}
 <li><a href="https://fortelabs.com/blog/para" rel="noopener">PARA(프로젝트·영역·자원·보관) 정리법</a><br><span class="u">https://fortelabs.com/blog/para</span></li>
 <li><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" rel="noopener">안드레 카파시의 LLM 위키 — AI 가 원문을 읽어 마크다운 위키를 쌓고 고침(원문·위키·스키마 3층, 넣기·묻기·점검, index.md·log.md)</a><br><span class="u">https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f</span></li>
 <li><a href="https://en.wikipedia.org/wiki/Personal_knowledge_management" rel="noopener">개인 지식 관리(PKM)의 정의와 배경</a><br><span class="u">https://en.wikipedia.org/wiki/Personal_knowledge_management</span></li>
-</ol></section><section id="t-agentgateway"><h2>🚪 agentgateway 가이드</h2><p class="meta">원문 671쪽</p><ol>
+</ol></section><section id="t-agentgateway"><h2>agentgateway 가이드</h2><p class="meta">원문 671쪽</p><ol>
 <li><a href="https://github.com/agentgateway/agentgateway" rel="noopener">github_readme</a><br><span class="u">https://github.com/agentgateway/agentgateway</span></li>
 <li><a href="https://agentgateway.dev/docs/kubernetes/latest" rel="noopener">Version 1.8.x</a><br><span class="u">https://agentgateway.dev/docs/kubernetes/latest</span></li>
 <li><a href="https://agentgateway.dev/docs/kubernetes/latest/documentation" rel="noopener">Documentation</a><br><span class="u">https://agentgateway.dev/docs/kubernetes/latest/documentation</span></li>
@@ -739,7 +772,7 @@ li{margin:.35rem 0}
 <li><a href="https://agentgateway.dev/docs/standalone/latest/reference/helm" rel="noopener">Helm value reference</a><br><span class="u">https://agentgateway.dev/docs/standalone/latest/reference/helm</span></li>
 <li><a href="https://agentgateway.dev/docs/standalone/latest/release-notes" rel="noopener">Release notes</a><br><span class="u">https://agentgateway.dev/docs/standalone/latest/release-notes</span></li>
 <li><a href="https://agentgateway.dev/docs/standalone/latest/release-notes/release-notes" rel="noopener">Release notes</a><br><span class="u">https://agentgateway.dev/docs/standalone/latest/release-notes/release-notes</span></li>
-</ol></section><section id="t-ai-agent-system"><h2>🤖 AI 에이전트 시스템 가이드</h2><p class="meta">원문 86쪽 · 수집일 2026-11-10</p><ol>
+</ol></section><section id="t-ai-agent-system"><h2>AI 에이전트 시스템 가이드</h2><p class="meta">원문 86쪽 · 수집일 2026-11-10</p><ol>
 <li><a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro" rel="noopener">What is the Model Context Protocol (MCP)? (MCP 공식 문서·명세(2026-07-28), md)</a><br><span class="u">https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro</span></li>
 <li><a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture" rel="noopener">Architecture overview (MCP 공식 문서·명세(2026-07-28), md)</a><br><span class="u">https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture</span></li>
 <li><a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts" rel="noopener">Understanding MCP servers (MCP 공식 문서·명세(2026-07-28), md)</a><br><span class="u">https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts</span></li>
@@ -826,7 +859,7 @@ li{margin:.35rem 0}
 <li><a href="https://docs.langchain.com/oss/python/langchain/multi-agent/index" rel="noopener">Multi-agent (LangChain, md)</a><br><span class="u">https://docs.langchain.com/oss/python/langchain/multi-agent/index</span></li>
 <li><a href="https://docs.langchain.com/oss/python/langchain/context-engineering" rel="noopener">Context engineering in agents (LangChain, md)</a><br><span class="u">https://docs.langchain.com/oss/python/langchain/context-engineering</span></li>
 <li><a href="https://docs.langchain.com/oss/python/langchain/guardrails" rel="noopener">Guardrails (LangChain, md)</a><br><span class="u">https://docs.langchain.com/oss/python/langchain/guardrails</span></li>
-</ol></section><section id="t-aside"><h2>🧭 Aside (aside)</h2><p class="meta">원문 34쪽 · 수집일 2026-11-09</p><ol>
+</ol></section><section id="t-aside"><h2>Aside (aside)</h2><p class="meta">원문 34쪽 · 수집일 2026-11-09</p><ol>
 <li><a href="https://docs.aside.com" rel="noopener">문서 — Get help with Aside</a><br><span class="u">https://docs.aside.com</span></li>
 <li><a href="https://docs.aside.com/help/get-started" rel="noopener">문서 — Get started</a><br><span class="u">https://docs.aside.com/help/get-started</span></li>
 <li><a href="https://docs.aside.com/help/browser-basics" rel="noopener">문서 — Use Aside as your browser</a><br><span class="u">https://docs.aside.com/help/browser-basics</span></li>
@@ -861,7 +894,7 @@ li{margin:.35rem 0}
 <li><a href="https://aside.com/blog/operations" rel="noopener">사이트 — Aside for Operations</a><br><span class="u">https://aside.com/blog/operations</span></li>
 <li><a href="https://aside.com/blog/researchers" rel="noopener">사이트 — Aside for Researchers</a><br><span class="u">https://aside.com/blog/researchers</span></li>
 <li><a href="https://aside.com/blog/sales" rel="noopener">사이트 — Aside for Sales</a><br><span class="u">https://aside.com/blog/sales</span></li>
-</ol></section><section id="t-ego-lite"><h2>🪞 ego(lite) (ego-lite)</h2><p class="meta">원문 20쪽 · 수집일 2026-11-09</p><ol>
+</ol></section><section id="t-ego-lite"><h2>ego(lite) (ego-lite)</h2><p class="meta">원문 20쪽 · 수집일 2026-11-09</p><ol>
 <li><a href="https://lite.ego.app" rel="noopener">사이트 첫 화면 — 소개·성능 비교·기능·비교표·FAQ</a><br><span class="u">https://lite.ego.app</span></li>
 <li><a href="https://lite.ego.app/document/en/docs/product-introduce" rel="noopener">What is ego(lite)</a><br><span class="u">https://lite.ego.app/document/en/docs/product-introduce</span></li>
 <li><a href="https://lite.ego.app/document/en/docs/quick-start" rel="noopener">Quick start</a><br><span class="u">https://lite.ego.app/document/en/docs/quick-start</span></li>
@@ -882,7 +915,7 @@ li{margin:.35rem 0}
 <li><a href="https://lite.ego.app/document/en/docs/qwen-local" rel="noopener">How to use ego(lite) with local model</a><br><span class="u">https://lite.ego.app/document/en/docs/qwen-local</span></li>
 <li><a href="https://lite.ego.app/use-cases" rel="noopener">What you can automate — 활용 사례 8가지</a><br><span class="u">https://lite.ego.app/use-cases</span></li>
 <li><a href="https://lite.ego.app/changelog" rel="noopener">Changelog — 버전별 변경 내역 (macOS)</a><br><span class="u">https://lite.ego.app/changelog</span></li>
-</ol></section><section id="t-git-basics"><h2>📦 git 기초 (git-basics)</h2><p class="meta">원문 8쪽 · 수집일 2026-11-09</p><ol>
+</ol></section><section id="t-git-basics"><h2>git 기초 (git-basics)</h2><p class="meta">원문 8쪽 · 수집일 2026-11-09</p><ol>
 <li><a href="https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control" rel="noopener">1.1 About Version Control</a><br><span class="u">https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control</span></li>
 <li><a href="https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F" rel="noopener">1.3 What is Git?</a><br><span class="u">https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F</span></li>
 <li><a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository" rel="noopener">2.2 Recording Changes to the Repository</a><br><span class="u">https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository</span></li>
@@ -891,7 +924,7 @@ li{margin:.35rem 0}
 <li><a href="https://git-scm.com/docs/git-commit" rel="noopener">git-commit</a><br><span class="u">https://git-scm.com/docs/git-commit</span></li>
 <li><a href="https://git-scm.com/docs/git-push" rel="noopener">git-push</a><br><span class="u">https://git-scm.com/docs/git-push</span></li>
 <li><a href="https://git-scm.com/docs/git-status" rel="noopener">git-status</a><br><span class="u">https://git-scm.com/docs/git-status</span></li>
-</ol></section><section id="t-hermes-agent"><h2>🪽 Hermes Agent 가이드</h2><p class="meta">원문 20쪽 · 수집일 2026-11-09</p><ol>
+</ol></section><section id="t-hermes-agent"><h2>Hermes Agent 가이드</h2><p class="meta">원문 20쪽 · 수집일 2026-11-09</p><ol>
 <li><a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation" rel="noopener">Installation</a><br><span class="u">https://hermes-agent.nousresearch.com/docs/getting-started/installation</span></li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/getting-started/quickstart" rel="noopener">Hermes Agent Quickstart</a><br><span class="u">https://hermes-agent.nousresearch.com/docs/getting-started/quickstart</span></li>
 <li><a href="https://hermes-agent.nousresearch.com/docs" rel="noopener">Hermes Agent</a><br><span class="u">https://hermes-agent.nousresearch.com/docs</span></li>
@@ -912,7 +945,7 @@ li{margin:.35rem 0}
 <li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram" rel="noopener">Telegram Setup</a><br><span class="u">https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram</span></li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/security" rel="noopener">Security</a><br><span class="u">https://hermes-agent.nousresearch.com/docs/user-guide/security</span></li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/sessions" rel="noopener">Sessions</a><br><span class="u">https://hermes-agent.nousresearch.com/docs/user-guide/sessions</span></li>
-</ol></section><section id="t-opensandbox"><h2>🏖️ OpenSandbox</h2><p class="meta">원문 138쪽 · 수집일 2026-12-29</p><ol>
+</ol></section><section id="t-opensandbox"><h2>OpenSandbox</h2><p class="meta">원문 138쪽 · 수집일 2026-12-29</p><ol>
 <li><a href="https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/README.md" rel="noopener">OpenSandbox Docs Site</a><br><span class="u">https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/README.md</span></li>
 <li><a href="https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/index.md" rel="noopener">Run AI agents on your own infrastructure</a><br><span class="u">https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/index.md</span></li>
 <li><a href="https://github.com/opensandbox-group/OpenSandbox/blob/main/README.md" rel="noopener">Start the local server. Because example.config.toml leaves server.api_key unset,</a><br><span class="u">https://github.com/opensandbox-group/OpenSandbox/blob/main/README.md</span></li>
@@ -1051,7 +1084,7 @@ li{margin:.35rem 0}
 <li><a href="https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/releases/1.3.2-rc.2.md" rel="noopener">Platform (Kubernetes) — render the chart at this tag and apply</a><br><span class="u">https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/releases/1.3.2-rc.2.md</span></li>
 <li><a href="https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/releases/1.3.2-rc.3.md" rel="noopener">Platform (Kubernetes) — render the chart at this tag and apply</a><br><span class="u">https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/releases/1.3.2-rc.3.md</span></li>
 <li><a href="https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/releases/TEMPLATE.md" rel="noopener">Platform (Kubernetes) — render the chart at this tag and apply</a><br><span class="u">https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/releases/TEMPLATE.md</span></li>
-</ol></section><section id="t-orca"><h2>🐋 Orca 가이드</h2><p class="meta">원문 65쪽 · 수집일 2026-11-04, 2026-11-22</p><ol>
+</ol></section><section id="t-orca"><h2>Orca 가이드</h2><p class="meta">원문 65쪽 · 수집일 2026-11-04, 2026-11-22</p><ol>
 <li><a href="https://www.onorca.dev/docs/activity" rel="noopener">Agents feed</a><br><span class="u">https://www.onorca.dev/docs/activity</span></li>
 <li><a href="https://www.onorca.dev/docs/android-apk" rel="noopener">Install Orca Mobile on Android</a><br><span class="u">https://www.onorca.dev/docs/android-apk</span></li>
 <li><a href="https://www.onorca.dev/docs/first-session" rel="noopener">Your first 3-agent session</a><br><span class="u">https://www.onorca.dev/docs/first-session</span></li>
@@ -1117,7 +1150,7 @@ li{margin:.35rem 0}
 <li><a href="https://orca.dev/docs/bots/security" rel="noopener">Bot security</a><br><span class="u">https://orca.dev/docs/bots/security</span></li>
 <li><a href="https://orca.dev/docs/bots/use-cases" rel="noopener">Bot use cases</a><br><span class="u">https://orca.dev/docs/bots/use-cases</span></li>
 <li><a href="https://orca.dev/bots" rel="noopener">Orca Bots (사이트 소개 쪽)</a><br><span class="u">https://orca.dev/bots</span></li>
-</ol></section><section id="t-paseo"><h2>🎛️ Paseo (paseo)</h2><p class="meta">원문 73쪽 · 수집일 2026-11-09</p><ol>
+</ol></section><section id="t-paseo"><h2>Paseo (paseo)</h2><p class="meta">원문 73쪽 · 수집일 2026-11-09</p><ol>
 <li><a href="https://paseo.sh" rel="noopener">Paseo – Run Claude Code, Codex, Copilot, OpenCode from anywhere (사이트 첫 화면)</a><br><span class="u">https://paseo.sh</span></li>
 <li><a href="https://paseo.sh/docs" rel="noopener">Getting started</a><br><span class="u">https://paseo.sh/docs</span></li>
 <li><a href="https://paseo.sh/docs/agent-profiles" rel="noopener">Agent profiles</a><br><span class="u">https://paseo.sh/docs/agent-profiles</span></li>
@@ -1191,7 +1224,7 @@ li{margin:.35rem 0}
 <li><a href="https://paseo.sh/docs/worktrees" rel="noopener">Git worktrees</a><br><span class="u">https://paseo.sh/docs/worktrees</span></li>
 <li><a href="https://paseo.sh/docs/worktrees/worktreeinclude" rel="noopener">.worktreeinclude</a><br><span class="u">https://paseo.sh/docs/worktrees/worktreeinclude</span></li>
 <li><a href="https://paseo.sh/changelog" rel="noopener">Changelog</a><br><span class="u">https://paseo.sh/changelog</span></li>
-</ol></section><section id="t-web-server"><h2>🌐 웹 서버 (web-server)</h2><p class="meta">원문 17쪽 · 수집일 2026-11-09</p><ol>
+</ol></section><section id="t-web-server"><h2>웹 서버 (web-server)</h2><p class="meta">원문 17쪽 · 수집일 2026-11-09</p><ol>
 <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works" rel="noopener">클라이언트·서버, 주소를 치면 일어나는 4단계, 패킷, 자주 보는 상태 코드</a><br><span class="u">https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works</span></li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" rel="noopener">HTTP 요청·응답 메시지 구성, 상태 없음(stateless)과 쿠키, 프록시</a><br><span class="u">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview</span></li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server" rel="noopener">웹 서버의 두 뜻(하드웨어·소프트웨어), 전용 서버를 쓰는 이유, 정적·동적, 404</a><br><span class="u">https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server</span></li>
@@ -1211,5 +1244,6 @@ li{margin:.35rem 0}
 <li><a href="https://www.cloudflare.com/learning/ssl/what-is-https" rel="noopener">HTTPS = TLS 로 암호화한 HTTP, 포트 443, 인증서</a><br><span class="u">https://www.cloudflare.com/learning/ssl/what-is-https</span></li>
 </ol></section>
 </main>
+<script>(function(){var r=document.documentElement,K='docs-site-theme',bs=document.querySelectorAll('.theme-switch button');function apply(t){if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);try{localStorage.setItem(K,t)}catch(e){}bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t))})}var s='auto';try{s=localStorage.getItem(K)||localStorage.getItem('docs-index-theme')||'auto'}catch(e){}apply(s);bs.forEach(function(b){b.onclick=function(){apply(b.dataset.t)}})})();</script>
 </body>
 </html>
